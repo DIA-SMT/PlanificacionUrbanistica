@@ -36,7 +36,9 @@ export function textoDerivacion(info: InfoInstitucional): string {
 /** Usa el turno anterior del usuario para completar preguntas de seguimiento muy cortas ("R2a", "kiosco"). */
 export function resolverConHistorial(pregunta: string, historial: TurnoHistorial[] = []): { intencion: Intencion; consulta: string } {
   const intencion = clasificarIntencion(pregunta);
-  const previa = [...historial].reverse().find((t) => t.rol === "usuario")?.texto;
+  // El turno anterior también se limpia de saludos y vocativos ("che, ¿puedo poner un kiosco en R2a?").
+  const ultimo = [...historial].reverse().find((t) => t.rol === "usuario")?.texto;
+  const previa = ultimo ? analizarCharla(ultimo).resto : undefined;
   const palabras = pregunta.trim().split(/\s+/).length;
   if (!previa || palabras > 4 || intencion.tipo === "fuera_de_alcance") return { intencion, consulta: pregunta };
   const anterior = clasificarIntencion(previa);

@@ -6,7 +6,7 @@ import { analizarCharla, RESPUESTAS_CHARLA, validarInterpretacion } from "@/lib/
 import { clasificarIntencion } from "@/lib/migue/intencion";
 import { crearLimitador } from "@/lib/migue/limite";
 import { buscarLexico, fusionarRRF } from "@/lib/migue/recuperacion";
-import { responder, validarGenerada } from "@/lib/migue/responder";
+import { resolverConHistorial, responder, validarGenerada } from "@/lib/migue/responder";
 
 const preguntar = (q: string) => responder(q, { registrar: false, soloExtractivo: true });
 
@@ -141,6 +141,11 @@ describe("Migue — lenguaje natural", () => {
     expect(analizarCharla("che migue, sos de tucuman vos?").resto).toBe("sos de tucuman vos?");
     expect(analizarCharla("¿Puedo poner un kiosco en R2a?")).toEqual({ charla: null, resto: "¿Puedo poner un kiosco en R2a?" });
     expect(analizarCharla("ayuda con la factibilidad").charla).toBeNull();
+  });
+
+  it("entiende un seguimiento aunque la pregunta anterior empezara con un vocativo", () => {
+    const { intencion } = resolverConHistorial("¿y en R1?", [{ rol: "usuario", texto: "che, ¿puedo poner un kiosco en R2a?" }]);
+    expect(intencion).toMatchObject({ tipo: "uso_en_distrito", distrito: "R1" });
   });
 
   it("las respuestas de charla no llevan datos", () => {
