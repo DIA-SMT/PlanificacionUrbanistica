@@ -1,0 +1,314 @@
+[
+ {
+  "modulo": "general",
+  "ref": "diapositiva 168",
+  "nivel": "aviso",
+  "detalle": "Diapositiva de relleno (“XXXX…”) sin contenido normativo. No se digitaliza."
+ },
+ {
+  "modulo": "general",
+  "ref": "diapositiva 169",
+  "nivel": "aviso",
+  "detalle": "Diapositiva de relleno (“XXXX…”) sin contenido normativo. No se digitaliza."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Aráoz, Benjamín” (diapositiva 163)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “EE” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Avellaneda, Nicolás” (diapositiva 163)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “N” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Avenida de Circunvalación” (diapositiva 163)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“De las Palmeras” (diapositiva 164)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“De las Tipas” (diapositiva 164)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Justo, Juan Bautista” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “N” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Las Rosas” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Las Tipas” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Los Tarcos” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Marina Alfaro, Francisco” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “S” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Mate de Luna, Fernando” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “O” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Pacará” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Paz Posse, Ramón” (diapositiva 165)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Perón, Juan Domingo” (diapositiva 166)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Sáenz Peña, Roque” (diapositiva 166)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “S” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“Thays, Carlos” (diapositiva 166)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante vacío en el original."
+ },
+ {
+  "modulo": "nomenclador",
+  "ref": "“24 de Setiembre de 1812” (diapositiva 167)",
+  "nivel": "aviso",
+  "detalle": "Cuadrante “OO” no coincide con NO/NE/SO/SE."
+ },
+ {
+  "modulo": "usos",
+  "ref": "hoja 34/63 (diapositiva 103)",
+  "nivel": "aviso",
+  "detalle": "Encabezado de la columna R2b: se lee “R2c R2b” y se esperaba “R2b”."
+ },
+ {
+  "modulo": "usos",
+  "ref": "general",
+  "nivel": "aviso",
+  "detalle": "242 de 536 actividades tienen el nombre repartido en varias líneas de la planilla y fueron reconstruidas automáticamente. Requieren cotejo visual con el original."
+ },
+ {
+  "modulo": "usos",
+  "ref": "general",
+  "nivel": "aviso",
+  "detalle": "La leyenda de las planillas asigna “no permitido” a la celda sin símbolo. El portal muestra esas celdas como “sin símbolo en la planilla” y cita la leyenda, sin convertirlas en una prohibición hasta que la Dirección valide el criterio."
+ },
+ {
+  "modulo": "usos",
+  "ref": "índice (diapositiva 69)",
+  "nivel": "aviso",
+  "detalle": "Entrada del índice con signos de pregunta en el original: “Transporte??????”."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 8/34 (diapositiva 139)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 10/34 (diapositiva 141)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 11/34 (diapositiva 142)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 13/34 (diapositiva 144)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 14/34 (diapositiva 145)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 16/34 (diapositiva 147)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 17/34 (diapositiva 148)",
+  "nivel": "aviso",
+  "detalle": "Perfil o gráfico técnico dibujado con formas: se conserva el texto de las cotas, pero el dibujo sólo está disponible en el documento original."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 3/34",
+  "nivel": "aviso",
+  "detalle": "Hoja eliminada según nota del propio documento; no existe en la presentación."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 5/34",
+  "nivel": "aviso",
+  "detalle": "Hoja eliminada según nota del propio documento; no existe en la presentación."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 20/34",
+  "nivel": "aviso",
+  "detalle": "Hoja eliminada según nota del propio documento; no existe en la presentación."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 22/34",
+  "nivel": "aviso",
+  "detalle": "Hoja eliminada según nota del propio documento; no existe en la presentación."
+ },
+ {
+  "modulo": "edificacion",
+  "ref": "hoja 25/34",
+  "nivel": "aviso",
+  "detalle": "Hoja eliminada según nota del propio documento; no existe en la presentación."
+ },
+ {
+  "modulo": "distritos",
+  "ref": "índice de edificación (diapositiva 133)",
+  "nivel": "aviso",
+  "detalle": "Errata en el original: “EXCLUISVOS”. Se muestra “EXCLUSIVOS”."
+ },
+ {
+  "modulo": "distritos",
+  "ref": "índice de edificación (diapositiva 133)",
+  "nivel": "aviso",
+  "detalle": "El índice dice “Distrito Residencial Mixto 2a (R2b)”; por el código corresponde a 2b."
+ },
+ {
+  "modulo": "distritos",
+  "ref": "R3b",
+  "nivel": "aviso",
+  "detalle": "No figura en el índice de planillas de edificación (diapositiva 133). La denominación se tomó del texto del Código."
+ },
+ {
+  "modulo": "distritos",
+  "ref": "PU",
+  "nivel": "aviso",
+  "detalle": "No figura en el índice de planillas de edificación (diapositiva 133). La denominación se tomó del texto del Código."
+ },
+ {
+  "modulo": "distritos",
+  "ref": "PU",
+  "nivel": "aviso",
+  "detalle": "No tiene planilla de edificación en la presentación (el Art. 17 remite a una reglamentación particular)."
+ },
+ {
+  "modulo": "codigo",
+  "ref": "diapositiva 57",
+  "nivel": "aviso",
+  "detalle": "4 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original."
+ },
+ {
+  "modulo": "codigo",
+  "ref": "diapositiva 58",
+  "nivel": "aviso",
+  "detalle": "2 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original."
+ },
+ {
+  "modulo": "codigo",
+  "ref": "diapositiva 59",
+  "nivel": "aviso",
+  "detalle": "1 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original."
+ },
+ {
+  "modulo": "cartografia",
+  "ref": "Parque 9 de Julio (diapositiva 1)",
+  "nivel": "aviso",
+  "detalle": "El menú principal rotula “Parque 9 de Julio” sobre el plano de cuadrantes, pero el rótulo no enlaza a ninguna diapositiva propia: la presentación no incluye una lámina específica del parque."
+ },
+ {
+  "modulo": "cartografia",
+  "ref": "planos de distritos",
+  "nivel": "aviso",
+  "detalle": "Los planos de distritos son imágenes (PNG) sin coordenadas geográficas. Se publican en un visor de planos con coordenadas locales; no se superponen sobre un mapa georreferenciado."
+ },
+ {
+  "modulo": "circular",
+  "ref": "Circular N.º 01",
+  "nivel": "aviso",
+  "detalle": "El documento no tiene fecha de emisión. Falta confirmar su vigencia."
+ },
+ {
+  "modulo": "circular",
+  "ref": "Circular N.º 01",
+  "nivel": "aviso",
+  "detalle": "La circular nombra a la autoridad destinataria de la nota. El nombre se deja configurable desde administración para cuando cambie."
+ },
+ {
+  "modulo": "circular",
+  "ref": "Circular N.º 01",
+  "nivel": "aviso",
+  "detalle": "El teléfono figura como “4-242140”, sin característica. Falta confirmar el número completo."
+ },
+ {
+  "modulo": "cartografia",
+  "ref": "Plano base octubre 2023 (PDF)",
+  "nivel": "aviso",
+  "detalle": "PDF de una lámina (36×48 pulgadas) ploteado desde AutoCAD con 29 capas. Contiene dibujo vectorial pero ninguna georreferencia (sin sistema de coordenadas ni puntos de control): no se puede ubicar sobre un mapa sin datos adicionales."
+ },
+ {
+  "modulo": "cartografia",
+  "ref": "Plano base octubre 2023 (PDF)",
+  "nivel": "aviso",
+  "detalle": "El nombre del archivo indica octubre de 2023 y los metadatos indican que se ploteó el 29/05/2025. Falta confirmar la fecha de vigencia de la cartografía."
+ },
+ {
+  "modulo": "general",
+  "ref": "vigencia",
+  "nivel": "aviso",
+  "detalle": "La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: todo el contenido se publica como “pendiente de validación”."
+ },
+ {
+  "modulo": "general",
+  "ref": "atención presencial",
+  "nivel": "aviso",
+  "detalle": "Dirección exacta, horarios y coordenadas de la oficina no figuran en ningún documento entregado. Quedan como “pendiente de confirmación” y se cargan desde administración."
+ }
+]

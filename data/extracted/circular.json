@@ -1,0 +1,36 @@
+{
+ "fuente": "circular-01",
+ "encabezado": [
+  "MUNICIPALIDAD DE SAN MIGUEL DE TUCUMAN",
+  "“Ciudad Histórica”",
+  "SECRETARIA DE OBRAS PUBLICAS",
+  "DIRECCION DE PLANIFICACION URBANISTICA",
+  "CIRCULAR N° 01",
+  "DOCUMENTACION A PRESENTAR PARA SOLICITAR FACTIBILIDAD DE USO PERMITIDO PARA HABILITACION DE ACTIVIDAD COMERCIAL"
+ ],
+ "numero": "01",
+ "titulo": "DOCUMENTACION A PRESENTAR PARA SOLICITAR FACTIBILIDAD DE USO PERMITIDO PARA HABILITACION DE ACTIVIDAD COMERCIAL",
+ "requisitosGenerales": [
+  "Nota por Triplicado dirigida a la Sra. Directora de la Dirección de Planificación Urbanística de la Municipalidad de San Miguel de Tucumán, Arq. María Guadalupe Rearte. Consignar Número de Celular para contacto.",
+  "Sellado Administrativo para presentación de nota (en la Dirección de Ingresos Municipales – 24 de Setiembre N° 334).",
+  "Copia de D.N.I. del Titular de la Propiedad.",
+  "Número de Padrón Municipal y/o Provincial.",
+  "Croquis de Ubicación de la Propiedad.",
+  "Croquis de la Propiedad (construcción –con sus respectivas medidas- y/o terreno –con medidas generales- y denominación de locales).",
+  "Descripción de la Actividad a realizar."
+ ],
+ "requisitosCondicionales": [
+  "En caso de Pedido de Traslado de la Actividad: Presentar Habilitación Vigente.",
+  "En caso de Pedido de Transferencia de Titularidad: Presentar Antecedentes de Habilitación.",
+  "En caso que el pedido no sea realizado por el Titular, se deberá presentar Autorización escrita del mismo para la tramitación de la factibilidad.",
+  "Si el pedido lo realiza el Titular de la propiedad deberá presentar también Título de Propiedad.",
+  "Si la actividad se realiza en una propiedad alquilada debe presentar fotocopia de Contrato."
+ ],
+ "contacto": {
+  "textoOriginal": "Consultas al Teléfono N°: 4-242140 o al Correo Electrónico: dpuanormativa@gmail.com",
+  "telefono": "4-242140",
+  "email": "dpuanormativa@gmail.com"
+ },
+ "autoridadDestinataria": "Sra. Directora de la Dirección de Planificación Urbanística de la Municipalidad de San Miguel de Tucumán, Arq. María Guadalupe Rearte",
+ "estado": "pendiente_revision"
+}

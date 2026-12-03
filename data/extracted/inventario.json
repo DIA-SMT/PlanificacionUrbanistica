@@ -1,0 +1,92 @@
+{
+ "generado": "2026-12-03",
+ "documentos": [
+  {
+   "id": "codigo-2017",
+   "archivo": "CODIGO 2017 planificacionUrbana.ppsx",
+   "titulo": "Código de Planeamiento Urbano — Ordenanza N.º 2648/98 (texto ordenado a mayo de 2014)",
+   "version": "Presentación “Código de Planeamiento Urbano 2017”",
+   "bytes": 57259910
+  },
+  {
+   "id": "plano-base-2023",
+   "archivo": "PLANO BASE OCTUBRE 2023-Model planificacion urbana.pdf",
+   "titulo": "Plano base — octubre de 2023",
+   "version": "Octubre 2023 (archivo ploteado el 29/05/2025)",
+   "bytes": 11902186
+  },
+  {
+   "id": "circular-01",
+   "archivo": "CIRCULAR planificacionUrbana.docx",
+   "titulo": "Circular N.º 01 — Documentación para solicitar factibilidad de uso permitido",
+   "version": "Sin fecha en el documento",
+   "bytes": 37757
+  }
+ ],
+ "secciones": [
+  {
+   "id": "menu",
+   "desde": 1,
+   "hasta": 1,
+   "titulo": "Menú principal"
+  },
+  {
+   "id": "cartografia",
+   "desde": 2,
+   "hasta": 46,
+   "titulo": "Navegación cartográfica por cuadrantes"
+  },
+  {
+   "id": "codigo",
+   "desde": 47,
+   "hasta": 65,
+   "titulo": "Introducción, índice y texto del Código"
+  },
+  {
+   "id": "anexos",
+   "desde": 66,
+   "hasta": 68,
+   "titulo": "Anexo de ordenanzas"
+  },
+  {
+   "id": "usos",
+   "desde": 69,
+   "hasta": 132,
+   "titulo": "Índice y planillas de uso del suelo"
+  },
+  {
+   "id": "edificacion",
+   "desde": 133,
+   "hasta": 162,
+   "titulo": "Índice y planillas de edificación y perfiles"
+  },
+  {
+   "id": "nomenclador",
+   "desde": 163,
+   "hasta": 167,
+   "titulo": "Nomenclador de calles"
+  },
+  {
+   "id": "sin-contenido",
+   "desde": 168,
+   "hasta": 169,
+   "titulo": "Diapositivas sin contenido"
+  }
+ ],
+ "totales": {
+  "diapositivas": 169,
+  "tablas": 219,
+  "calles": 677,
+  "hojasUsos": 63,
+  "actividades": 536,
+  "categoriasUsos": 12,
+  "hojasEdificacion": 29,
+  "distritos": 29,
+  "capitulos": 9,
+  "articulos": 50,
+  "ordenanzasAnexas": 6,
+  "planosCuadrante": 4,
+  "planosSector": 41,
+  "inconsistencias": 52
+ }
+}

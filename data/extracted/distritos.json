@@ -1,0 +1,366 @@
+{
+ "fuente": "codigo-2017",
+ "distritos": [
+  {
+   "codigo": "R1",
+   "nombre": "Distrito Residencial Exclusivo 1",
+   "grupo": "RESIDENCIALES EXCLUSIVOS",
+   "columnaUsos": "R1",
+   "hojasEdificacion": [
+    "e151"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "R3a",
+   "nombre": "Distrito Residencial Exclusivo 3a",
+   "grupo": "RESIDENCIALES EXCLUSIVOS",
+   "columnaUsos": "R3a",
+   "hojasEdificacion": [
+    "e152"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "R4a",
+   "nombre": "Distrito Residencial Exclusivo 4a",
+   "grupo": "RESIDENCIALES EXCLUSIVOS",
+   "columnaUsos": "R4a",
+   "hojasEdificacion": [
+    "e154"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "R4b",
+   "nombre": "Distrito Residencial Exclusivo 4b",
+   "grupo": "RESIDENCIALES EXCLUSIVOS",
+   "columnaUsos": "R4b",
+   "hojasEdificacion": [
+    "e154"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "R2a",
+   "nombre": "Distrito Residencial Mixto 2a",
+   "grupo": "RESIDENCIALES MIXTOS",
+   "columnaUsos": "R2a",
+   "hojasEdificacion": [
+    "e155"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "R2b",
+   "nombre": "Distrito Residencial Mixto 2b",
+   "grupo": "RESIDENCIALES MIXTOS",
+   "columnaUsos": "R2b",
+   "hojasEdificacion": [
+    "e156"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "S1",
+   "nombre": "Distrito de Servicios 1",
+   "grupo": "DE SERVICIOS",
+   "columnaUsos": "S1",
+   "hojasEdificacion": [
+    "e157"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 13
+  },
+  {
+   "codigo": "S2",
+   "nombre": "Distrito de Servicios 2",
+   "grupo": "DE SERVICIOS",
+   "columnaUsos": "S2",
+   "hojasEdificacion": [
+    "e139",
+    "e157"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 13
+  },
+  {
+   "codigo": "S3a",
+   "nombre": "Distrito de Servicios 3a",
+   "grupo": "DE SERVICIOS",
+   "columnaUsos": "S3a",
+   "hojasEdificacion": [
+    "e158"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 13
+  },
+  {
+   "codigo": "S3b",
+   "nombre": "Distrito de Servicios 3b",
+   "grupo": "DE SERVICIOS",
+   "columnaUsos": "S3b",
+   "hojasEdificacion": [
+    "e158"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 13
+  },
+  {
+   "codigo": "C1a",
+   "nombre": "Distrito Comercial 1a",
+   "grupo": "COMERCIALES",
+   "columnaUsos": "C1",
+   "hojasEdificacion": [
+    "e134"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 10
+  },
+  {
+   "codigo": "C1b",
+   "nombre": "Distrito Comercial 1b",
+   "grupo": "COMERCIALES",
+   "columnaUsos": "C1",
+   "hojasEdificacion": [
+    "e135"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 10
+  },
+  {
+   "codigo": "C2",
+   "nombre": "Distrito Comercial 2",
+   "grupo": "COMERCIALES",
+   "columnaUsos": "C2",
+   "hojasEdificacion": [
+    "e136"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 10
+  },
+  {
+   "codigo": "C3",
+   "nombre": "Distrito Comercial 3",
+   "grupo": "COMERCIALES",
+   "columnaUsos": "C3",
+   "hojasEdificacion": [
+    "e137"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 10
+  },
+  {
+   "codigo": "C4a",
+   "nombre": "Distrito Comercial 4a",
+   "grupo": "COMERCIALES",
+   "columnaUsos": "C4",
+   "hojasEdificacion": [
+    "e138",
+    "e139"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 10
+  },
+  {
+   "codigo": "C4b",
+   "nombre": "Distrito Comercial 4b",
+   "grupo": "COMERCIALES",
+   "columnaUsos": "C4",
+   "hojasEdificacion": [
+    "e138",
+    "e139"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 10
+  },
+  {
+   "codigo": "AE1",
+   "nombre": "Distrito Area Especial 1",
+   "grupo": "AREAS ESPECIALES",
+   "columnaUsos": "AE1",
+   "hojasEdificacion": [
+    "e140",
+    "e141",
+    "e142",
+    "e143",
+    "e144",
+    "e145"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 11
+  },
+  {
+   "codigo": "AE2",
+   "nombre": "Distrito Area Especial 2",
+   "grupo": "AREAS ESPECIALES",
+   "columnaUsos": "AE2",
+   "hojasEdificacion": [
+    "e146",
+    "e147",
+    "e148"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 11
+  },
+  {
+   "codigo": "AE3",
+   "nombre": "Distrito Area Especial 3",
+   "grupo": "AREAS ESPECIALES",
+   "columnaUsos": "AE3",
+   "hojasEdificacion": [
+    "e149"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 11
+  },
+  {
+   "codigo": "AE4",
+   "nombre": "Distrito Area Especial 4",
+   "grupo": "AREAS ESPECIALES",
+   "columnaUsos": "AE4",
+   "hojasEdificacion": [
+    "e150"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 11
+  },
+  {
+   "codigo": "AE5",
+   "nombre": "Distrito Area Especial 5",
+   "grupo": "AREAS ESPECIALES",
+   "columnaUsos": "AE5",
+   "hojasEdificacion": [
+    "e150"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 11
+  },
+  {
+   "codigo": "LE1",
+   "nombre": "Localizaciones Especiales 1",
+   "grupo": "LOCALIZACIONES ESPECIALES",
+   "columnaUsos": null,
+   "hojasEdificacion": [
+    "e162"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 15,
+   "notaUsos": "Este distrito no figura como columna en las planillas de usos del suelo. Según la introducción a las planillas, sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección."
+  },
+  {
+   "codigo": "LE2",
+   "nombre": "Localizaciones Especiales 2",
+   "grupo": "LOCALIZACIONES ESPECIALES",
+   "columnaUsos": null,
+   "hojasEdificacion": [
+    "e162"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 15,
+   "notaUsos": "Este distrito no figura como columna en las planillas de usos del suelo. Según la introducción a las planillas, sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección."
+  },
+  {
+   "codigo": "I1",
+   "nombre": "Distrito Industrial I1",
+   "grupo": "INDUSTRIAL",
+   "columnaUsos": "I1",
+   "hojasEdificacion": [
+    "e159"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 14
+  },
+  {
+   "codigo": "I2",
+   "nombre": "Distrito Industrial I2",
+   "grupo": "INDUSTRIAL",
+   "columnaUsos": "I2",
+   "hojasEdificacion": [
+    "e159"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 14
+  },
+  {
+   "codigo": "CC",
+   "nombre": "Corredor Costanera",
+   "grupo": "CORREDOR COSTANERO",
+   "columnaUsos": null,
+   "hojasEdificacion": [
+    "e160"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 18,
+   "notaUsos": "Este distrito no figura como columna en las planillas de usos del suelo. Según la introducción a las planillas, sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección."
+  },
+  {
+   "codigo": "GE",
+   "nombre": "Grandes Equipamientos",
+   "grupo": "GRANDES EQUIPAMIENTOS",
+   "columnaUsos": null,
+   "hojasEdificacion": [
+    "e161"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 16,
+   "notaUsos": "Este distrito no figura como columna en las planillas de usos del suelo. Según la introducción a las planillas, sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección."
+  },
+  {
+   "codigo": "R3b",
+   "nombre": "Distrito Residencial Exclusivo 3b",
+   "grupo": "RESIDENCIAL EXCLUSIVO",
+   "columnaUsos": "R3b",
+   "hojasEdificacion": [
+    "e153"
+   ],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 12
+  },
+  {
+   "codigo": "PU",
+   "nombre": "Distrito Parque Urbano",
+   "grupo": "PARQUE URBANO",
+   "columnaUsos": null,
+   "hojasEdificacion": [],
+   "slideIndice": null,
+   "estado": "pendiente_revision",
+   "articulo": 17,
+   "notaUsos": "Este distrito no figura como columna en las planillas de usos del suelo. Según la introducción a las planillas, sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección."
+  }
+ ]
+}

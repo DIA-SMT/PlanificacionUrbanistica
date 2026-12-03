@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { MapPinned } from "lucide-react";
+import { TarjetaAtencion } from "@/components/institucional/TarjetaAtencion";
+import { Aviso, btn, Container, PageHeader, Pendiente, tarjeta } from "@/components/ui/primitivas";
+import { getInfoInstitucional } from "@/lib/config/institucional";
+import { leerNovedades } from "@/lib/supabase/contenidos";
+
+export const metadata: Metadata = {
+  title: "Atención y contacto",
+  description: "Consultas presenciales los martes y viernes. Teléfono, correo y ubicación de la Dirección de Planificación Urbanística de San Miguel de Tucumán.",
+};
+
+export default async function ContactoPage() {
+  const info = await getInfoInstitucional();
+  const avisos = (await leerNovedades(10).catch(() => [])).filter((n) => n.tipo !== "novedad");
+  const coords = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
+  return (
+    <>
+      <PageHeader eyebrow="Contacto" title="Atención y contacto" description={`${info.nombre} · ${info.dependencia} · ${info.municipio}`} />
+      <Container className="pt-8">
+        <TarjetaAtencion enlaceContacto={false} />
+
+        {avisos.length > 0 && (
+          <section aria-labelledby="avisos-title" className="pt-8">
+            <h2 id="avisos-title" className="sr-only">Avisos de atención</h2>
+            <div className="grid gap-3">
+              {avisos.map((a) => (
+                <Aviso key={a.id} tipo="advertencia">
+                  <strong>{a.titulo}.</strong> {a.cuerpo}
+                </Aviso>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="grid gap-6 pt-8 lg:grid-cols-2">
+          <section className={tarjeta} aria-labelledby="ubic-title">
+            <h2 id="ubic-title" className="flex items-center gap-2 text-xl font-extrabold text-ink">
+              <MapPinned className="size-5 text-primary" aria-hidden /> Cómo llegar
+            </h2>
+            {coords ? (
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`} target="_blank" rel="noopener noreferrer" className={`${btn.azul} mt-4`}>
+                Abrir indicaciones
+              </a>
+            ) : (
+              <div className="textura-plano mt-4 grid min-h-48 place-items-center rounded-2xl border border-dashed border-line bg-canvas p-6 text-center">
+                <div>
+                  <p className="font-bold text-ink">{info.zona}</p>
+                  <p className="mt-2">
+                    <Pendiente>Mapa de ubicación: pendiente de confirmación</Pendiente>
+                  </p>
+                  <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">El mapa y el botón “Cómo llegar” se habilitan cuando la Dirección confirme la dirección exacta. No mostramos una ubicación estimada.</p>
+                </div>
+              </div>
+            )}
+          </section>
+          <section className={tarjeta} aria-labelledby="antes-title">
+            <h2 id="antes-title" className="text-xl font-extrabold text-ink">Antes de acercarte</h2>
+            <ul className="mt-3 grid gap-3 text-[0.95rem] leading-relaxed text-ink-soft">
+              <li>
+                <strong className="text-ink">Días de atención.</strong> Las consultas presenciales se atienden los {info.diasAtencion}. Este portal no gestiona turnos.
+              </li>
+              <li>
+                <strong className="text-ink">Llevá la documentación completa.</strong> Si vas por una factibilidad de uso, armá antes tu listado con el{" "}
+                <Link href="/tramites/factibilidad-comercial" className="font-bold text-primary hover:underline">
+                  asistente de la Circular N.º 01
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="text-ink">El sellado se paga en otro lugar:</strong> {info.sellado.organismo}, {info.sellado.direccion}.
+              </li>
+              <li>
+                <strong className="text-ink">Teléfono y correo</strong> figuran en la Circular N.º 01; la Dirección todavía no los confirmó para este portal.
+              </li>
+            </ul>
+          </section>
+        </div>
+      </Container>
+    </>
+  );
+}

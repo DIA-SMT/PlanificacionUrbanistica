@@ -1,0 +1,124 @@
+{
+ "image1.png": {
+  "archivo": "image1.webp",
+  "w": 1100,
+  "h": 1530
+ },
+ "image7.png": {
+  "archivo": "image7.webp",
+  "w": 1449,
+  "h": 1531
+ },
+ "image8.png": {
+  "archivo": "image8.webp",
+  "w": 3292,
+  "h": 2392
+ },
+ "image9.png": {
+  "archivo": "image9.webp",
+  "w": 3292,
+  "h": 2392
+ },
+ "image10.png": {
+  "archivo": "image10.webp",
+  "w": 4562,
+  "h": 2992
+ },
+ "image11.png": {
+  "archivo": "image11.webp",
+  "w": 4562,
+  "h": 2992
+ },
+ "image12.png": {
+  "archivo": "image12.webp",
+  "w": 4562,
+  "h": 2992
+ },
+ "image13.png": {
+  "archivo": "image13.webp",
+  "w": 1457,
+  "h": 1537
+ },
+ "image14.png": {
+  "archivo": "image14.webp",
+  "w": 3700,
+  "h": 2435
+ },
+ "image15.png": {
+  "archivo": "image15.webp",
+  "w": 3197,
+  "h": 2155
+ },
+ "image16.png": {
+  "archivo": "image16.webp",
+  "w": 1082,
+  "h": 1537
+ },
+ "image17.png": {
+  "archivo": "image17.webp",
+  "w": 3509,
+  "h": 2527
+ },
+ "image18.png": {
+  "archivo": "image18.webp",
+  "w": 4057,
+  "h": 4519
+ },
+ "image19.png": {
+  "archivo": "image19.webp",
+  "w": 1456,
+  "h": 1358
+ },
+ "image20.png": {
+  "archivo": "image20.webp",
+  "w": 2521,
+  "h": 1601
+ },
+ "image21.png": {
+  "archivo": "image21.webp",
+  "w": 3110,
+  "h": 1605
+ },
+ "image22.png": {
+  "archivo": "image22.webp",
+  "w": 2746,
+  "h": 1623
+ },
+ "plano-base-2023": {
+  "archivo": "plano-base-2023.webp",
+  "w": 5184,
+  "h": 6912,
+  "capasPdf": [
+   "1-Relleno Plazas",
+   "1-Borde plazas",
+   "1-Manzanas-cerradas",
+   "1-Canales",
+   "1 - parque relleno",
+   "3-Ríos-Canales",
+   "1-Nombres calles",
+   "1-Ríos",
+   "1 - parque manzana",
+   "1-Puentes-Túneles",
+   "1-Vías-ferreas-eje 2010",
+   "1 - pàrque caminerias internas",
+   "1 - parque edificios",
+   "1 - parque veredas",
+   "1 - parque juegos",
+   "1 - parque Texto",
+   "1 - parque vias-ferreas",
+   "1-Rutas-Autopistas",
+   "Rutas",
+   "4-texto rios",
+   "1-Límites",
+   "1-Numeración",
+   "1-Puntos de referencia",
+   "4-Limites de Comunas",
+   "4-limite departamental",
+   "0",
+   "7-TEXTO CODIGO",
+   "7-CODIGO-POLIGONO",
+   "LINEA DISTRITO"
+  ],
+  "paginas": 1
+ }
+}
