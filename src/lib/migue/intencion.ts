@@ -10,6 +10,7 @@ export type TipoIntencion =
   | "articulo"
   | "atencion"
   | "calle"
+  | "proyecto_obra"
   | "fuera_de_alcance"
   | "general";
 
@@ -25,6 +26,8 @@ export interface Intencion {
   calle?: string;
   /** Texto de la actividad consultada, ya sin el distrito ni las palabras de relleno. */
   actividad?: string;
+  /** Lo que se quiere construir, tal como lo dijo la persona ("departamentos", "una casa"). */
+  obra?: string;
   /** Por qué quedó fuera de alcance. */
   motivo?: "acto_administrativo" | "tema_ajeno";
 }
@@ -97,6 +100,22 @@ const RE_EDIFICACION =
 // Palabras de edificación demasiado generales: sólo cuentan si además se nombra un distrito.
 const RE_EDIFICACION_DEBIL = /\b(pisos?|edificar|edificacion|construir|construccion|edificio)\b/;
 
+// Consultas amplias sobre un proyecto de obra ("tengo un terreno y quiero hacer departamentos, ¿qué tengo que mirar?").
+const RE_TERRENO = /\b(terren\w*|lotes?|lotecito|parcelas?|baldio)\b/;
+const RE_OBRA_VERBO = /\b(construir|construyo|construccion|edificar|levantar|hacer|armar|proyectar|ampliar|ampliacion|refaccionar|remodelar|obra)\b/;
+const RE_OBRA_OBJETO =
+  /\b(departamentos?|deptos?|dptos?|monoambientes?|edificios?|duplex|casas?|casitas?|viviendas?|chalet|cabanas?|galpon(es)?|locales? comerciales?|cocheras?|planta alta|complejo|pisos?)\b/;
+const RE_ORIENTACION = /\b(que (tengo|hay|debo|tendria) que|que necesito|que puedo|por donde (empiezo|arranco|empezar)|como (empiezo|arranco|hago)|que normas?|que normativa|que se puede)\b/;
+
+/** Proyecto de obra: terreno + qué hacer, o "construir / hacer" + qué. Devuelve lo que se quiere construir (o "" si no lo dice). */
+function detectarProyecto(q: string): string | undefined {
+  const objeto = q.match(RE_OBRA_OBJETO)?.[0];
+  const verbo = RE_OBRA_VERBO.test(q);
+  if (RE_TERRENO.test(q) && (verbo || objeto || RE_ORIENTACION.test(q))) return objeto ?? "";
+  if (verbo && objeto) return objeto;
+  return undefined;
+}
+
 const RE_USO =
   /\b(se permite[n]?|esta permitid\w+|estan permitid\w+|permitid\w+|permiten|se puede[n]?|puedo (poner|abrir|instalar|habilitar|tener|montar|radicar|funcionar)|podria (poner|abrir|instalar)|usos? del suelo|usos? permitidos?|que usos|que actividades|que se puede|esta prohibid\w+|prohibid\w+|radicar|radicacion|estacionamiento|carga y descarga)\b/;
 
@@ -141,10 +160,17 @@ export function clasificarIntencion(pregunta: string): Intencion {
     if (termino && termino.split(" ").length <= 6) return { tipo: "definicion", termino };
   }
 
-  // 6. Edificación (planillas de disposiciones particulares).
-  if ((RE_EDIFICACION.test(q) || (distrito && RE_EDIFICACION_DEBIL.test(q))) && !RE_USO.test(q)) return { ...base, tipo: "edificacion_distrito" };
+  // 6. Edificación puntual (FOS, altura, retiros…).
+  if (RE_EDIFICACION.test(q) && !RE_USO.test(q)) return { ...base, tipo: "edificacion_distrito" };
 
-  // 7. Usos del suelo.
+  // 7. Proyecto de obra: una guía con el distrito, el uso, la edificación y el trámite.
+  const obra = detectarProyecto(q);
+  if (obra !== undefined) return { ...base, tipo: "proyecto_obra", ...(obra ? { obra } : {}) };
+
+  // 8. Edificación con palabras generales ("pisos", "construir") cuando se nombra un distrito.
+  if (distrito && RE_EDIFICACION_DEBIL.test(q) && !RE_USO.test(q)) return { ...base, tipo: "edificacion_distrito" };
+
+  // 9. Usos del suelo.
   if (RE_USO.test(q) || (distrito && !RE_CALLE.test(q))) {
     const actividad = q
       .replace(RE_DISTRITO, " ")
@@ -155,7 +181,7 @@ export function clasificarIntencion(pregunta: string): Intencion {
     return { ...base, tipo: "uso_en_distrito", ...(actividad ? { actividad } : {}) };
   }
 
-  // 8. Nomenclador de calles.
+  // 10. Nomenclador de calles.
   const calle = q.match(RE_CALLE);
   if (calle || RE_NOMENCLADOR.test(q)) {
     const nombre = (calle?.[1] ?? "").replace(/\b(en el nomenclador|nomenclador|que codigo tiene|codigo|al \d+|\d+|altura)\b/g, " ").replace(/\s+/g, " ").trim();

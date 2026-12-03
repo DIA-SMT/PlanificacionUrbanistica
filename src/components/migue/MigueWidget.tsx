@@ -120,7 +120,8 @@ export function MigueWidget() {
   const descripcionId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const campoRef = useRef<HTMLTextAreaElement>(null);
-  const finRef = useRef<HTMLDivElement>(null);
+  const listaRef = useRef<HTMLDivElement>(null);
+  const ultimaPreguntaRef = useRef<HTMLDivElement>(null);
   const lanzadorRef = useRef<HTMLButtonElement>(null);
   const volverA = useRef<HTMLElement | null>(null);
   const contador = useRef(0);
@@ -213,9 +214,19 @@ export function MigueWidget() {
     return () => document.removeEventListener("keydown", alTeclear);
   }, [abierto, cerrar]);
 
-  // Mantener a la vista el último mensaje. Sin conversación no se baja: así se lee el saludo completo.
+  // Mientras Migue busca, se baja hasta el final. Cuando responde, queda arriba la última pregunta y debajo el
+  // comienzo de la respuesta (en una guía larga, bajar hasta el final mostraba sólo la lista de fuentes).
+  // Sin conversación no se baja: así se lee el saludo completo.
+  // Se mueve sólo la lista (no scrollIntoView, que también desplazaba el panel y escondía el encabezado).
   useEffect(() => {
-    if (abierto && (mensajes.length > 0 || cargando)) finRef.current?.scrollIntoView({ block: "end" });
+    const lista = listaRef.current;
+    if (!abierto || !lista || (!mensajes.length && !cargando)) return;
+    const pregunta = ultimaPreguntaRef.current;
+    if (!cargando && mensajes.at(-1)?.rol !== "usuario" && pregunta) {
+      lista.scrollTop += pregunta.getBoundingClientRect().top - lista.getBoundingClientRect().top - 8;
+    } else {
+      lista.scrollTop = lista.scrollHeight;
+    }
   }, [mensajes, cargando, abierto]);
 
   const alEnviar = (e: FormEvent) => {
@@ -277,7 +288,7 @@ export function MigueWidget() {
             </button>
           </header>
 
-          <div className="flex-1 overflow-y-auto overscroll-contain bg-canvas px-3.5 py-4" tabIndex={-1}>
+          <div ref={listaRef} className="flex-1 overflow-y-auto overscroll-contain bg-canvas px-3.5 py-4" tabIndex={-1}>
             <div className="mb-3 max-w-[92%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[0.94rem] leading-relaxed text-ink shadow-[var(--shadow-soft)] ring-1 ring-line/70">
               <p>
                 Hola, soy Migue. Te oriento con la normativa urbanística de San Miguel de Tucumán: respondo sólo con lo que figura en la documentación de la Dirección y te muestro siempre la fuente.
@@ -313,9 +324,13 @@ export function MigueWidget() {
 
             {/* Región viva: los lectores de pantalla anuncian cada respuesta nueva. */}
             <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversación con Migue" className="flex flex-col gap-3">
-              {mensajes.map((m) =>
+              {mensajes.map((m, i) =>
                 m.rol === "usuario" ? (
-                  <div key={m.id} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-institucional px-4 py-2.5 text-[0.94rem] leading-relaxed text-white">
+                  <div
+                    key={m.id}
+                    ref={mensajes.slice(i + 1).some((x) => x.rol === "usuario") ? undefined : ultimaPreguntaRef}
+                    className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-institucional px-4 py-2.5 text-[0.94rem] leading-relaxed text-white"
+                  >
                     <span className="sr-only">Vos: </span>
                     <p className="whitespace-pre-wrap break-words">{m.texto}</p>
                   </div>
@@ -356,7 +371,6 @@ export function MigueWidget() {
                 </p>
               )}
             </div>
-            <div ref={finRef} />
           </div>
 
           <form onSubmit={alEnviar} className="shrink-0 border-t border-line bg-white px-3.5 pb-2 pt-3">

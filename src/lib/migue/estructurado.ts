@@ -320,6 +320,109 @@ function registroCalle(nombre: string | undefined): Registro {
   };
 }
 
+// ---------- Proyecto de obra (consultas amplias) ----------
+
+// Qué filas de la planilla de usos corresponden a lo que la persona dice que quiere construir.
+// Sólo vivienda, con los nombres de la hoja «RESIDENCIA» (definidos en el Art. 7.º). Lo demás se busca por nombre.
+const OBRAS_RESIDENCIALES: [RegExp, string[]][] = [
+  [/\b(casas?|casitas?|chalet|vivienda)\b/, ["Vivienda individual"]],
+  [/\b(departamentos?|deptos?|dptos?|monoambientes?|edificios?|duplex|viviendas|complejo|cabanas?)\b/, ["Vivienda colectiva", "Vivienda agrupada"]],
+];
+
+function actividadesDeObra(obra: string | undefined): Actividad[] {
+  if (!obra) return [];
+  const o = expandir(obra);
+  const nombres = OBRAS_RESIDENCIALES.find(([re]) => re.test(o))?.[1];
+  if (nombres) return nombres.map((n) => usos.actividades.find((a) => a.nombre.trim() === n)).filter((a): a is Actividad => Boolean(a));
+  return buscarActividades(o, 2);
+}
+
+/** El texto de un artículo como registro (todos sus fragmentos unidos), con un resumen propio. */
+function registroArticuloCon(n: number, resumen: string, extra: Partial<Registro> = {}): Registro | null {
+  const a = getArticulo(n);
+  const chunk = getChunk(`art-${n}`) ?? getChunk(`art-${n}-p1`);
+  if (!a || !chunk) return null;
+  return { ...chunk, ref: `art-${n}`, titulo: `Artículo ${n}.º — ${a.titulo.trim()}`, contenido: a.parrafos.map((p) => p.text).join("\n"), resumen, ...extra };
+}
+
+/** Resumen corto de una actividad sin distrito: cuántas columnas llevan «*», los otros valores y las celdas en blanco. */
+function resumenCompactoActividad(a: Actividad): string {
+  const valor = (c: ColumnaUso) => (a.celdas[c.clave] ?? "").trim();
+  const conAsterisco = usos.columnas.filter((c) => valor(c) === "*");
+  const otros = usos.columnas.filter((c) => valor(c) && valor(c) !== "*");
+  const sinValor = usos.columnas.filter((c) => !valor(c));
+  return [
+    `En la hoja ${a.hoja} de la planilla de usos, «${a.nombre.trim()}» figura con «*» en ${conAsterisco.length} de las ${usos.columnas.length} columnas de distritos.`,
+    otros.length ? `Con otro valor: ${otros.map((c) => `${c.etiqueta}: ${valor(c)}`).join("; ")}.` : "",
+    sinValor.length ? `Sin símbolo para: ${sinValor.map((c) => c.etiqueta).join(", ")} (según la leyenda de la hoja, la celda en blanco corresponde a «no permitido»; confirmalo con la Dirección).` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+const minuscula = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** Guía para un proyecto de obra: distrito, uso del suelo, edificación y trámite, cada paso con su fuente. */
+function registrosProyecto(d: Distrito | undefined, obra: string | undefined): Registro[] {
+  const out: Registro[] = [];
+
+  // 1. Distrito.
+  if (d) {
+    const r = registroDistrito(d);
+    out.push({ ...r, resumen: `Distrito: ${minuscula(r.resumen)}` });
+  } else {
+    const r = registroArticuloCon(
+      19,
+      "Distrito: todo depende del distrito donde está el terreno. Según el Art. 19.º del Código, los distritos se delimitan en los Planos de Zonificación; en la sección Mapa del portal están esos planos por cuadrante, y el nomenclador de calles te dice en qué cuadrante está tu calle. Si no te queda claro, la Dirección te lo confirma.",
+      { url: "/mapa" },
+    );
+    if (r) out.push(r);
+  }
+
+  // 2. Uso del suelo: la actividad (vivienda colectiva, individual…) tiene que estar admitida en el distrito.
+  const actividades = actividadesDeObra(obra);
+  if (actividades.length) {
+    const definicion = buscarDefiniciones(actividades[0].nombre.trim())[0];
+    const def = definicion ? ` El ${definicion.titulo.split(" — ")[0]} del Código la define así: "${recortar(definicion.contenido, 360)}"` : "";
+    actividades.forEach((a, i) => {
+      const r = d ? registroActividadEnDistrito(a, d) : registroActividad(a);
+      const resumen = d ? r.resumen : resumenCompactoActividad(a);
+      out.push({ ...r, contenido: i === 0 ? r.contenido + def : r.contenido, resumen: `Uso del suelo: ${minuscula(resumen)}${i === 0 ? def : ""}` });
+    });
+  } else {
+    const intro = getChunk("usos-intro");
+    if (intro)
+      out.push({
+        ...intro,
+        url: "/uso-del-suelo",
+        resumen: `Uso del suelo: el destino de la obra tiene que figurar como admitido para el distrito en las planillas de usos del suelo (Art. 20.º).${obra ? ` No encontré en las planillas una actividad que coincida con «${obra}»: buscala en la sección Uso del suelo o decime qué uso le vas a dar.` : " Contame qué vas a construir (vivienda, local, depósito…) y te busco la fila de la planilla."}`,
+      });
+  }
+
+  // 3. Edificación: los indicadores (FOS, altura, retiros…) están en la planilla de cada distrito.
+  if (d) {
+    out.push(...registrosEdificacion(d, "planilla").slice(0, 1).map((r) => ({ ...r, resumen: `Edificación: ${minuscula(r.resumen)}` })));
+  } else {
+    const r = registroArticuloCon(
+      36,
+      "Edificación: cada distrito tiene su planilla de disposiciones particulares (Art. 36.º), que regula el factor de ocupación del suelo (FOS), la parcela y el frente mínimos, la altura de edificación, los retiros, los cuerpos salientes y los perfiles edilicios. Cuando sepas el distrito, te paso el enlace a su planilla.",
+      { url: "/edificacion" },
+    );
+    if (r) out.push(r);
+  }
+
+  // 4. Trámite: el Certificado de Uso Conforme es requisito para iniciar el expediente de obra.
+  const tramite = registroArticuloCon(
+    35,
+    "Trámite: según el Art. 35.º, para iniciar todo expediente de obra hay que adjuntar el Certificado de Uso Conforme. La solicitud especifica, entre otros datos, la ubicación de la parcela, sus medidas y superficie, la superficie cubierta y proyectada y la actividad a desarrollar. Plazos, costos y la evaluación de tu caso los define la Dirección.",
+    { requiereDireccion: true },
+  );
+  if (tramite) out.push(tramite);
+
+  // Como máximo cinco registros: el generativo suma después el fragmento de atención.
+  return out.slice(0, 5);
+}
+
 // ---------- Entrada principal ----------
 
 export function recuperarEstructurado(pregunta: string, intencion: Intencion, info: InfoInstitucional): Registro[] {
@@ -339,6 +442,8 @@ export function recuperarEstructurado(pregunta: string, intencion: Intencion, in
       return registrosEdificacion(d, pregunta);
     case "calle":
       return [registroCalle(intencion.calle)];
+    case "proyecto_obra":
+      return registrosProyecto(d, intencion.obra);
     case "uso_en_distrito": {
       const actividades = intencion.actividad ? buscarActividades(intencion.actividad) : [];
       // Distrito sin columna en las planillas: un solo registro, no uno por actividad.

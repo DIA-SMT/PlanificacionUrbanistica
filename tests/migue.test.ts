@@ -176,6 +176,44 @@ describe("Migue — lenguaje natural", () => {
   });
 });
 
+describe("Migue — consultas amplias de un proyecto de obra", () => {
+  it("reconoce el proyecto y lo que se quiere construir", () => {
+    expect(clasificarIntencion("tengo un terrenito y quiero hacer unos departamentos, que tengo que mirar?")).toMatchObject({ tipo: "proyecto_obra", obra: "departamentos" });
+    expect(clasificarIntencion("¿Puedo construir una casa en R2a?")).toMatchObject({ tipo: "proyecto_obra", obra: "casa", distrito: "R2a" });
+    expect(clasificarIntencion("compré un lote, ¿por dónde empiezo?")).toMatchObject({ tipo: "proyecto_obra" });
+    // Las consultas puntuales siguen yendo a su lugar.
+    expect(clasificarIntencion("¿Cuántos pisos puedo construir en R2a?").tipo).toBe("edificacion_distrito");
+    expect(clasificarIntencion("¿Qué es una vivienda colectiva?").tipo).toBe("definicion");
+    expect(clasificarIntencion("¿Puedo poner un kiosco en R2a?").tipo).toBe("uso_en_distrito");
+  });
+
+  it("sin distrito, arma la guía de cuatro pasos con fuentes y deriva", async () => {
+    const r = await preguntar("tengo un terrenito y quiero hacer unos departamentos, que tengo que mirar?");
+    expect(r.modo).toBe("extractivo");
+    expect(r.derivar).toBe(true);
+    const titulos = r.fuentes.map((f) => f.titulo).join(" | ");
+    for (const t of ["Artículo 19.º", "Vivienda colectiva", "Artículo 36.º", "Artículo 35.º"]) expect(titulos).toContain(t);
+    expect(r.respuesta).toMatch(/^Para un proyecto así/);
+    expect(r.respuesta).toMatch(/Certificado de Uso Conforme/);
+    // No elige un distrito ni transcribe indicadores sueltos.
+    expect(r.respuesta).not.toMatch(/en el distrito [A-Z]{1,2}\d/);
+  });
+
+  it("con distrito, trae la celda de la planilla y la planilla de edificación de ese distrito", async () => {
+    const r = await preguntar("quiero construir departamentos en un terreno en R2a, qué tengo que tener en cuenta?");
+    const titulos = r.fuentes.map((f) => f.titulo).join(" | ");
+    expect(titulos).toContain("Distrito R2a");
+    expect(titulos).toContain("Vivienda colectiva en el distrito R2a");
+    expect(r.fuentes.some((f) => f.url.startsWith("/edificacion/"))).toBe(true);
+    expect(titulos).toContain("Artículo 35.º");
+  });
+
+  it("completa el proyecto con el distrito que la persona dice después", () => {
+    const { intencion } = resolverConHistorial("está en R2a", [{ rol: "usuario", texto: "tengo un terreno y quiero hacer departamentos" }]);
+    expect(intencion).toMatchObject({ tipo: "proyecto_obra", obra: "departamentos", distrito: "R2a" });
+  });
+});
+
 describe("Migue — salvaguardas", () => {
   it("descarta una respuesta generada sin la marca de derivación", () => {
     expect(validarGenerada("Según la planilla figura con asterisco [1].", 3)).toBeNull();

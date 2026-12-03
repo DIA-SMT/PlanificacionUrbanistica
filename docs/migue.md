@@ -16,7 +16,13 @@ pregunta ─▶ charla / saludo ─▶ intención (reglas) ─▶ [interpretaci�
    - **Saludo + consulta** ("hola che, ¿qué es el FOS?"): se sacan el saludo y los vocativos y se responde la consulta.
    - **Consultas informales que las reglas no ubican** (intención `general`), sólo si hay un proveedor de IA: el modelo clasifica el mensaje como charla, consulta o tema ajeno. Si es consulta, la reescribe como una pregunta clara, resolviendo las referencias al historial ("¿y en R1?"). Esa reescritura sólo se usa para buscar: la respuesta se sigue armando únicamente con los fragmentos y sus citas. La salida del modelo se valida (`validarInterpretacion`); si no sirve, se usan las reglas. La charla generada se descarta si trae cifras, correos o enlaces, y el prompt no le deja inventar nada sobre Migue.
    - Los pedidos de aprobación y las intenciones que las reglas reconocen (usos, definiciones, requisitos) no pasan por el modelo de interpretación.
-1. **Intención** (`src/lib/migue/intencion.ts`). Clasificador por reglas, determinista y sin IA: requisitos del trámite, definición de un término, uso en un distrito, edificación de un distrito, artículo, atención y contacto, calle, general o fuera de alcance (pedidos de aprobación y temas ajenos).
+1. **Intención** (`src/lib/migue/intencion.ts`). Clasificador por reglas, determinista y sin IA: requisitos del trámite, definición de un término, uso en un distrito, edificación de un distrito, proyecto de obra, artículo, atención y contacto, calle, general o fuera de alcance (pedidos de aprobación y temas ajenos).
+   - **Proyecto de obra** (consultas amplias como "tengo un terrenito y quiero hacer unos departamentos, ¿qué tengo que mirar?"). Migue arma una guía por pasos, cada uno con su fuente:
+     1. **Distrito**: Art. 19.º, los planos de zonificación de la sección Mapa y el nomenclador; o la ficha del distrito, si la persona lo dice.
+     2. **Uso del suelo**: la fila de la planilla que corresponde ("departamentos" → Vivienda colectiva y agrupada; "casa" → Vivienda individual) con la definición del Art. 7.º. Sin distrito, cuántas columnas llevan «*» y cuáles quedan en blanco; con distrito, la celda y su leyenda.
+     3. **Edificación**: el Art. 36.º, o la planilla del distrito, sin transcribir valores.
+     4. **Trámite**: el Certificado de Uso Conforme del Art. 35.º, que es requisito para iniciar el expediente de obra.
+   - Si después la persona dice el distrito ("está en R2a"), la guía se completa con ese distrito. Esta intención se responde siempre con la plantilla: redactada por el modelo, perdía pasos o sacaba valores sueltos de las planillas.
 2. **Registros estructurados** (`estructurado.ts`). Para las intenciones conocidas la respuesta se arma con plantillas directamente desde los datos (planillas de usos, circular, datos institucionales), no desde texto libre. Por ejemplo, para “kiosco en R2a” se lee la celda de la planilla y se cita la leyenda de esa hoja.
 3. **Recuperación** (`recuperacion.ts`). Búsqueda léxica BM25 sobre ~800 fragmentos (artículos, ordenanzas, actividades, hojas, planillas, distritos, circular, institucional, calles). Si hay Supabase con pgvector y un modelo de embeddings, se suma la búsqueda semántica (RPC `buscar_chunks_hibrido`) y ambos rankings se fusionan con RRF.
 4. **Respuesta** (`responder.ts`).
@@ -29,7 +35,7 @@ pregunta ─▶ charla / saludo ─▶ intención (reglas) ─▶ [interpretaci�
 - Sólo dice lo que está en los fragmentos recuperados; no usa conocimiento propio sobre normativa, direcciones, horarios, plazos ni costos.
 - Usos del suelo: transcribe el valor original de la celda y la leyenda. Una celda en blanco **no** se convierte en prohibición ni en permiso.
 - Distritos LE, GE, PU y CC: no figuran en las planillas de usos; requieren evaluación de la Dirección.
-- Planillas de edificación: no extrae valores sueltos de la grilla; remite a la planilla completa.
+- Planillas de edificación: no extrae valores sueltos de la grilla; remite a la planilla completa. En modo generativo el modelo ni siquiera recibe la grilla: sólo el resumen que remite a la planilla (en una prueba, con la grilla a la vista, transcribía alturas y frentes mínimos).
 - No inventa la dirección ni los horarios; no confunde la dirección del sellado (Ingresos Municipales) con la sede.
 - El texto de los fragmentos y de la pregunta son datos, no instrucciones.
 
