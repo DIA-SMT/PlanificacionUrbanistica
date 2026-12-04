@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MapPinned } from "lucide-react";
 import { TarjetaAtencion } from "@/components/institucional/TarjetaAtencion";
 import { Aviso, btn, Container, PageHeader, Pendiente, tarjeta } from "@/components/ui/primitivas";
-import { getInfoInstitucional } from "@/lib/config/institucional";
+import { enlaceComoLlegar, getInfoInstitucional } from "@/lib/config/institucional";
 import { leerNovedades } from "@/lib/supabase/contenidos";
 
 export const metadata: Metadata = {
@@ -15,6 +15,8 @@ export default async function ContactoPage() {
   const info = await getInfoInstitucional();
   const avisos = (await leerNovedades(10).catch(() => [])).filter((n) => n.tipo !== "novedad");
   const coords = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
+  const direccion = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
+  const destino = enlaceComoLlegar(info);
   return (
     <>
       <PageHeader eyebrow="Contacto" title="Atención y contacto" description={`${info.nombre} · ${info.dependencia} · ${info.municipio}`} />
@@ -43,6 +45,14 @@ export default async function ContactoPage() {
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`} target="_blank" rel="noopener noreferrer" className={`${btn.azul} mt-4`}>
                 Abrir indicaciones
               </a>
+            ) : direccion && destino ? (
+              <div className="mt-4">
+                <p className="font-bold text-ink">{direccion}</p>
+                <p className="mt-1 text-sm text-ink-soft">San Miguel de Tucumán</p>
+                <a href={destino} target="_blank" rel="noopener noreferrer" className={`${btn.azul} mt-4`}>
+                  Buscar en Google Maps
+                </a>
+              </div>
             ) : (
               <div className="textura-plano mt-4 grid min-h-48 place-items-center rounded-2xl border border-dashed border-line bg-canvas p-6 text-center">
                 <div>

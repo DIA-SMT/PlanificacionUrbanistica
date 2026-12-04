@@ -415,6 +415,39 @@ issue('cartografia', 'Plano base octubre 2023 (PDF)', 'El nombre del archivo ind
 issue('general', 'vigencia', 'La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: todo el contenido se publica como “pendiente de validación”.');
 issue('general', 'atención presencial', 'Dirección exacta, horarios y coordenadas de la oficina no figuran en ningún documento entregado. Quedan como “pendiente de confirmación” y se cargan desde administración.');
 
+// ───────────────────────────── Páginas de cada documento (texto literal por diapositiva / página)
+// Sirve para document_pages: buscar y citar "diapositiva N" sin volver a abrir el original.
+// Se copia el texto tal cual; sólo se quitan los botones de navegación de la presentación.
+{
+  const NAVEGACION = /^(INICIO|SIGUIENTE|ANTERIOR|VOLVER|NO|NE|SE|SO)$/i;
+  const esNavegacion = (s) => {
+    const t = clean(s.text);
+    return !t || NAVEGACION.test(t) || (s.link?.slide && t.length <= 60);
+  };
+  const seccionDe = (n) => SECCIONES.find((s) => n >= s.desde && n <= s.hasta)?.id ?? null;
+  const planoPublico = (media) => {
+    const base = media?.replace(/\.[a-z]+$/i, '');
+    return base && fs.existsSync(path.join(ROOT, 'public', 'planos', `${base}.webp`)) ? `/planos/${base}.webp` : null;
+  };
+  const paginas = [];
+  for (const s of raw.slides) {
+    const formas = s.shapes.filter((f) => !esNavegacion(f));
+    const titulo = clean(formas.find((f) => f.paragraphs?.[0]?.bold && clean(f.text).length <= 120)?.text) || null;
+    const bloques = formas.map((f) => f.text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim());
+    for (const t of s.tables) bloques.push(t.rows.map((r) => r.map((c) => clean(c.t)).join(' | ')).filter((l) => l.replace(/[\s|]/g, '')).join('\n'));
+    const imagen = [...s.pictures].filter((p) => p.media !== 'image4.png').sort((a, b) => b.pos.w * b.pos.h - a.pos.w * a.pos.h)[0];
+    paginas.push({
+      documento: SOURCES.ppsx.id, numero: s.n, tipo: 'diapositiva', seccion: seccionDe(s.n), titulo,
+      texto: bloques.filter(Boolean).join('\n\n') || null, imagen: planoPublico(imagen?.media),
+    });
+  }
+  const zip = await JSZip.loadAsync(fs.readFileSync(SOURCES.docx.path));
+  const parrafos = parseDocxParagraphs(await zip.file('word/document.xml').async('string'));
+  paginas.push({ documento: SOURCES.docx.id, numero: 1, tipo: 'pagina', seccion: 'circular', titulo: SOURCES.docx.title, texto: parrafos.map((p) => (p.list ? `• ${p.text}` : p.text)).join('\n'), imagen: null });
+  paginas.push({ documento: SOURCES.pdf.id, numero: 1, tipo: 'pagina', seccion: 'plano-base', titulo: SOURCES.pdf.title, texto: null, imagen: '/planos/plano-base-2023.webp' });
+  write('paginas.json', paginas);
+}
+
 // ───────────────────────────── Inventario e informe
 const inventario = {
   generado: new Date().toISOString().slice(0, 10),

@@ -11,12 +11,12 @@ export interface DatoInstitucional {
 }
 
 export const DATOS_INSTITUCIONALES: DatoInstitucional[] = [
-  { clave: "direccion", etiqueta: "Dirección exacta", ayuda: "Calle, número, piso y oficina de la Dirección. Hoy el portal sólo indica la zona.", tipo: "texto" },
+  { clave: "direccion", etiqueta: "Dirección exacta", ayuda: "Calle, número, piso y oficina de la Dirección.", tipo: "texto" },
   { clave: "horarios", etiqueta: "Horarios de atención", ayuda: "Texto que se muestra en el portal, por ejemplo el rango horario de atención al público.", tipo: "texto_largo" },
   { clave: "diasAtencion", etiqueta: "Días de atención", ayuda: "Se muestra tal cual en la barra de atención del portal.", tipo: "texto", simple: true },
   { clave: "zona", etiqueta: "Zona de referencia", ayuda: "Referencia general de ubicación mientras no esté confirmada la dirección exacta.", tipo: "texto", simple: true },
-  { clave: "telefono", etiqueta: "Teléfono", ayuda: "El valor inicial proviene de la Circular N.º 01.", tipo: "texto" },
-  { clave: "email", etiqueta: "Correo electrónico", ayuda: "El valor inicial proviene de la Circular N.º 01.", tipo: "email" },
+  { clave: "telefono", etiqueta: "Teléfono", ayuda: "Todavía no hay un teléfono habilitado (está en trámite). El de la Circular N.º 01 no se publica.", tipo: "texto" },
+  { clave: "email", etiqueta: "Correo electrónico", ayuda: "Correo informado por la Dirección. Reemplaza al de la Circular N.º 01.", tipo: "email" },
   { clave: "autoridadNota", etiqueta: "Autoridad destinataria de la nota", ayuda: "A quién se dirige la nota de factibilidad. Cambia con cada gestión: confirmalo antes de publicarlo.", tipo: "texto_largo" },
   { clave: "coordenadas", etiqueta: "Coordenadas de la oficina", ayuda: "Latitud y longitud en grados decimales, para ubicar la oficina en el mapa.", tipo: "coordenadas" },
 ];

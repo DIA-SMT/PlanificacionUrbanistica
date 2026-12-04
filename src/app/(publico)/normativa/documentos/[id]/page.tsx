@@ -73,6 +73,13 @@ export default async function DocumentoPage({ params }: Props) {
                 </ul>
                 <p>{circular.contacto.textoOriginal}</p>
               </div>
+              <Aviso>
+                El teléfono y el correo de esta circular no están actualizados. Los datos de contacto actualizados están en{" "}
+                <Link href="/contacto" className="font-semibold text-primary underline">
+                  Atención y contacto
+                </Link>
+                .
+              </Aviso>
             </article>
           ) : (
             <Aviso>

@@ -33,11 +33,13 @@ export const INFO_POR_DEFECTO: InfoInstitucional = {
   municipio: "Municipalidad de San Miguel de Tucumán",
   diasAtencion: "martes y viernes",
   zona: "Zona del Bajo, San Miguel de Tucumán",
-  direccion: { valor: null, estado: "pendiente" },
+  // Dirección y correo: informados por la Dirección el 04/12/2026 (reemplazan al correo de la Circular N.º 01).
+  direccion: { valor: "Av. Sáenz Peña 56, 2.º piso (ex Terminal de Ómnibus)", estado: "confirmado", fuente: "la Dirección de Planificación Urbanística" },
   horarios: { valor: null, estado: "pendiente" },
   coordenadas: { valor: null, estado: "pendiente" },
-  telefono: { valor: "4-242140", estado: "pendiente", fuente: "Circular N.º 01" },
-  email: { valor: "dpuanormativa@gmail.com", estado: "pendiente", fuente: "Circular N.º 01" },
+  // La Dirección todavía no tiene teléfono (está en trámite). El número de la Circular N.º 01 no se publica.
+  telefono: { valor: null, estado: "pendiente" },
+  email: { valor: "smt.dpu@gmail.com", estado: "confirmado", fuente: "la Dirección de Planificación Urbanística" },
   autoridadNota: {
     valor: "Sra. Directora de la Dirección de Planificación Urbanística de la Municipalidad de San Miguel de Tucumán",
     estado: "pendiente",
@@ -56,6 +58,20 @@ export async function getInfoInstitucional(): Promise<InfoInstitucional> {
   } catch {
     return INFO_POR_DEFECTO;
   }
+}
+
+/**
+ * Enlace "Cómo llegar": con coordenadas confirmadas, indicaciones a ese punto; si no, búsqueda de la dirección
+ * confirmada como texto en Google Maps (no se estiman coordenadas). Sin dirección confirmada, null.
+ */
+export function enlaceComoLlegar(info: InfoInstitucional): string | null {
+  const c = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
+  if (c) return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
+  const d = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
+  if (!d) return null;
+  // Para la búsqueda alcanzan calle y número: se quitan el piso y las aclaraciones entre paréntesis.
+  const calle = d.replace(/\s*\(.*?\)/g, "").replace(/,?\s*\d+\s*\.?º?\s*piso\b.*$/i, "").trim();
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${calle}, San Miguel de Tucumán`)}`;
 }
 
 export const AVISO_ORIENTATIVO = "La información brindada es orientativa y no sustituye la evaluación técnica ni los procedimientos administrativos correspondientes.";

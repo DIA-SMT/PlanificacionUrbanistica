@@ -256,13 +256,13 @@ function registroCircular(pregunta: string, info: InfoInstitucional): Registro {
     ...lista,
     "La circular no indica plazos ni costos: consultalos con la Dirección.",
   ].join("\n");
-  return { ...chunk, contenido: [chunk.contenido.split("\n")[0], "Requisitos generales:", ...generales.map((r, i) => `${i + 1}. ${r}`), "Requisitos según el caso:", ...condicionales.map((c) => `- ${c}`), circular.contacto?.textoOriginal ?? ""].join("\n"), resumen };
+  return { ...chunk, contenido: [chunk.contenido.split("\n")[0], "Requisitos generales:", ...generales.map((r, i) => `${i + 1}. ${r}`), "Requisitos según el caso:", ...condicionales.map((c) => `- ${c}`)].join("\n"), resumen };
 }
 
 export function registroAtencion(info: InfoInstitucional): Registro {
   const chunk = chunkInstitucional(info);
   const direccion = info.direccion.valor && info.direccion.estado === "confirmado" ? `Dirección: ${info.direccion.valor}.` : "La dirección exacta todavía está pendiente de confirmación por la Dirección, así que no puedo indicártela.";
-  const horarios = info.horarios.valor && info.horarios.estado === "confirmado" ? `Horarios: ${info.horarios.valor}.` : "Los horarios también están pendientes de confirmación.";
+  const horarios = info.horarios.valor && info.horarios.estado === "confirmado" ? `Horarios: ${info.horarios.valor}.` : "Los horarios todavía están pendientes de confirmación.";
   const contacto = textoContacto(info);
   return {
     ...chunk,
@@ -277,9 +277,9 @@ export function textoContacto(info: InfoInstitucional): string {
   if (info.telefono.valor) partes.push(`teléfono ${info.telefono.valor}`);
   if (info.email.valor) partes.push(`correo ${info.email.valor}`);
   if (!partes.length) return "";
-  const sinConfirmar = info.telefono.estado !== "confirmado" || info.email.estado !== "confirmado";
-  const origen = info.telefono.fuente ?? info.email.fuente;
-  return `Contacto: ${partes.join(" · ")}${sinConfirmar ? ` (${origen ? `datos de la ${origen}, ` : ""}pendientes de confirmación)` : ""}.`;
+  const sinConfirmar = [info.telefono, info.email].filter((d) => d.valor && d.estado !== "confirmado");
+  const origen = sinConfirmar.find((d) => d.fuente)?.fuente;
+  return `Contacto: ${partes.join(" · ")}${sinConfirmar.length ? ` (${origen ? `según ${origen}, ` : ""}pendiente de confirmación)` : ""}.`;
 }
 
 function registroCalle(nombre: string | undefined): Registro {

@@ -83,6 +83,7 @@ const nomenclador = leer("nomenclador.json");
 const planos = leer("planos.json");
 const medios = leer("medios.json");
 const inconsistencias = leer("inconsistencias.json");
+const paginas = leer("paginas.json");
 
 // ---------------------------------------------------------------------------
 // 3. Sincronización genérica
@@ -196,6 +197,19 @@ const idDocumentos = await sincronizar(
 );
 const docCodigo = idDe(idDocumentos, codigo.fuente, "el documento");
 const docCircular = idDe(idDocumentos, circular.fuente, "el documento");
+
+// 4.1 bis Páginas de cada documento: texto literal por diapositiva (PPSX) o página (circular, plano base).
+// No tienen estado propio: heredan la visibilidad del documento.
+await sincronizar(
+  "document_pages",
+  "paginas.json",
+  paginas.map((p) => ({
+    document_id: idDe(idDocumentos, p.documento, "el documento"), numero: p.numero, tipo: p.tipo, seccion: p.seccion ?? null,
+    titulo: p.titulo ?? null, texto: p.texto ?? null, imagen: p.imagen ?? null,
+  })),
+  ["document_id", "numero"],
+  { lote: 50 },
+);
 
 // 4.2 Normas: el Código, las ordenanzas anexas y la circular.
 const numeroCodigo = /(\d+\/\d+)/.exec(codigo.norma ?? "")?.[1] ?? null;
@@ -421,7 +435,7 @@ console.log("  sin tocar   ya existían en tablas donde el seed sólo agrega lo 
 console.log("\n[seed] Datos de data/extracted que NO se cargan y por qué:");
 const noCargado = [
   [`inconsistencias.json (${inconsistencias.length} observaciones de la extracción)`, "no hay una tabla para ellas en el esquema. Las observaciones por registro sí viajan en la columna “revisar” de cada tabla."],
-  ["inventario.json → secciones y totales", "no hay tabla. Las páginas/diapositivas (document_pages) no se cargan porque los JSON no traen el texto por diapositiva."],
+  ["inventario.json → secciones y totales", "no hay tabla (las secciones sí viajan en document_pages.seccion)."],
   ["medios.json → dimensiones de las imágenes", "no hay tabla (sólo la lista de capas del plano base va a map_layers)."],
   ["usos.json → simbología general, introducción e índice", "no hay tabla; la leyenda de cada hoja sí va en land_use_sheets.leyenda."],
   ["edificacion.json → índice · planos.json → plano general · codigo.json → índice del anexo", "no hay tabla para esos índices."],

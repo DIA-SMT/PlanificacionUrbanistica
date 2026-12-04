@@ -62,7 +62,8 @@ docs/originales/*            (PPSX, PDF, DOCX entregados por la Dirección)
 1. Crear el proyecto y completar `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` en `.env.local`.
 2. Aplicar las migraciones de `supabase/migrations/` en orden (`supabase db push` con la CLI, o pegándolas en el editor SQL).
 3. Cargar los datos digitalizados: `node scripts/seed-supabase.mjs`.
-4. Opcional, búsqueda semántica de Migue: `node scripts/indexar-chunks.mjs`.
+4. Subir los originales al bucket privado: `node scripts/subir-originales.mjs`.
+5. Opcional, búsqueda semántica de Migue: `node scripts/indexar-chunks.mjs`.
 
 Modelo de datos, roles, RLS y flujo de publicación: [docs/base-de-datos.md](docs/base-de-datos.md).
 

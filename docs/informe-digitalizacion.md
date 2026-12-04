@@ -1,6 +1,6 @@
 # Informe de digitalización e inconsistencias
 
-Generado automáticamente por `scripts/build-data.mjs` el 2026-12-03. No editar a mano: volver a correr `npm run datos`.
+Generado automáticamente por `scripts/build-data.mjs` el 2026-12-04. No editar a mano: volver a correr `npm run datos`.
 
 ## Inventario
 

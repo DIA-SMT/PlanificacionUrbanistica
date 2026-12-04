@@ -30,7 +30,9 @@ const aFuente = (c: Chunk, n: number): FuenteCitada => ({ n, titulo: c.titulo, d
 /** Mensaje de derivación al personal de la Dirección, sólo con datos confirmados o marcados como pendientes. */
 export function textoDerivacion(info: InfoInstitucional): string {
   const contacto = textoContacto(info);
-  return `Podés consultarlo con el personal de la ${info.nombre}: atienden de manera presencial los ${info.diasAtencion} (la dirección exacta y los horarios están pendientes de confirmación).${contacto ? ` ${contacto}` : ""}`;
+  const direccion = info.direccion.estado === "confirmado" && info.direccion.valor ? info.direccion.valor : null;
+  const pendientes = direccion ? "los horarios están pendientes de confirmación" : "la dirección exacta y los horarios están pendientes de confirmación";
+  return `Podés consultarlo con el personal de la ${info.nombre}: atienden de manera presencial los ${info.diasAtencion}${direccion ? ` en ${direccion}` : ""} (${pendientes}).${contacto ? ` ${contacto}` : ""}`;
 }
 
 /** Usa el turno anterior del usuario para completar preguntas de seguimiento muy cortas ("R2a", "kiosco"). */
@@ -202,7 +204,8 @@ async function respuestaGenerativa(pregunta: string, registros: Registro[], pasa
   const derivar = valida.derivar || registros.some((r) => r.requiereDireccion);
   const fuentes = valida.citas.sort((a, b) => a - b).map((n) => aFuente(fragmentos[n - 1], n));
   let respuesta = valida.respuesta;
-  if (derivar && info.telefono.valor && !respuesta.includes(info.telefono.valor)) respuesta += `\n\n${textoDerivacion(info)}`;
+  const datoContacto = info.telefono.valor ?? info.email.valor;
+  if (derivar && datoContacto && !respuesta.includes(datoContacto)) respuesta += `\n\n${textoDerivacion(info)}`;
   if (!fuentes.length) fuentes.push(aFuente(chunkInstitucional(info), fragmentos.length));
   return { respuesta, fuentes, derivar };
 }

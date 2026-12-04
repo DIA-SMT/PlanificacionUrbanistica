@@ -346,7 +346,8 @@ export function textoCircular(circular, autoridadNota) {
       ...generales.map((r, i) => `${i + 1}. ${r}`),
       "Requisitos según el caso:",
       ...condicionales.map((r) => `- ${r}`),
-      circular.contacto?.textoOriginal ?? "",
+      // El contacto de la circular (teléfono y correo) quedó desactualizado: el vigente sale de los datos
+      // institucionales (fragmento "Atención presencial y contacto"), así Migue no repite el viejo.
     ]
       .filter(Boolean)
       .join("\n"),

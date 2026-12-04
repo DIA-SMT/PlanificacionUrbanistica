@@ -33,11 +33,13 @@ export interface PreguntaFrecuente {
 export async function leerInfoInstitucional(): Promise<Partial<InfoInstitucional> | null> {
   const db = clientePublico();
   if (!db) return null;
-  const { data, error } = await db.from("office_information").select("clave, valor, estado").eq("publicado", true);
+  const { data, error } = await db.from("office_information").select("clave, valor, estado, fuente").eq("publicado", true);
   if (error || !data) return null;
   const out: Record<string, unknown> = {};
   for (const fila of data) {
-    if (["direccion", "horarios", "coordenadas", "telefono", "email", "autoridadNota"].includes(fila.clave)) out[fila.clave] = { valor: fila.valor, estado: fila.estado === "confirmado" ? "confirmado" : "pendiente" };
+    if (["direccion", "horarios", "coordenadas", "telefono", "email", "autoridadNota"].includes(fila.clave)) {
+      out[fila.clave] = { valor: fila.valor, estado: fila.estado === "confirmado" ? "confirmado" : "pendiente", ...(fila.fuente ? { fuente: fila.fuente } : {}) };
+    }
     else if (["diasAtencion", "zona"].includes(fila.clave) && typeof fila.valor === "string") out[fila.clave] = fila.valor;
   }
   return out as Partial<InfoInstitucional>;

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { CalendarDays, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
-import { getInfoInstitucional } from "@/lib/config/institucional";
+import { enlaceComoLlegar, getInfoInstitucional } from "@/lib/config/institucional";
 import { btn, Pendiente } from "@/components/ui/primitivas";
 
 /** Componente destacado de atención presencial. Se usa en la portada y en /contacto. */
 export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContacto?: boolean }) {
   const info = await getInfoInstitucional();
   const tel = info.telefono.valor;
-  const coords = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
+  const direccion = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
+  const destino = enlaceComoLlegar(info);
   return (
     <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70 lg:grid-cols-[1fr_1.1fr]">
       <div className="on-dark bg-[linear-gradient(160deg,var(--smt-institucional),var(--deco-azul))] p-7 text-white sm:p-10">
@@ -35,7 +36,7 @@ export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContact
           <div>
             <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">Ubicación</dt>
             <dd className="mt-1 font-semibold text-ink">{info.zona}</dd>
-            <dd className="mt-1.5 text-sm text-ink-soft">{info.direccion.estado === "confirmado" && info.direccion.valor ? info.direccion.valor : <Pendiente>Dirección exacta: pendiente de confirmación</Pendiente>}</dd>
+            <dd className="mt-1.5 text-sm text-ink-soft">{direccion ?? <Pendiente>Dirección exacta: pendiente de confirmación</Pendiente>}</dd>
           </div>
         </div>
         <div className="flex gap-3">
@@ -50,7 +51,7 @@ export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContact
           <Phone className="mt-0.5 size-[18px] shrink-0 text-primary" aria-hidden />
           <div>
             <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">Teléfono</dt>
-            <dd className="mt-1 font-semibold text-ink">{tel ?? <span aria-label="Sin dato">—</span>}</dd>
+            <dd className="mt-1 font-semibold text-ink">{tel ?? <Pendiente>Todavía no hay un teléfono habilitado</Pendiente>}</dd>
             {info.telefono.fuente && <dd className="text-xs text-ink-soft">Según {info.telefono.fuente}</dd>}
           </div>
         </div>
@@ -73,8 +74,8 @@ export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContact
               <Mail className="size-4" aria-hidden /> Escribir un correo
             </a>
           )}
-          {coords && (
-            <a href={`https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`} target="_blank" rel="noopener noreferrer" className={btn.neutro}>
+          {destino && (
+            <a href={destino} target="_blank" rel="noopener noreferrer" className={btn.neutro}>
               <Navigation className="size-4" aria-hidden /> Cómo llegar
             </a>
           )}

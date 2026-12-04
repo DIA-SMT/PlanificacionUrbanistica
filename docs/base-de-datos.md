@@ -256,13 +256,15 @@ Lee `NEXT_PUBLIC_SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` del entorno o de `.
 
 Qué hace:
 
-- Carga `documents`, `regulations`, `regulation_versions`, `regulation_articles`, `districts`, `quadrants`, `streets`, `map_layers`, `activity_categories`, `land_use_columns`, `land_use_sheets`, `activities`, `land_use_rules`, `building_rules`, `procedures` y `procedure_requirements`.
+- Carga `documents`, `document_pages` (texto literal de cada diapositiva del PPSX y una página por la circular y el plano base, desde `paginas.json`), `regulations`, `regulation_versions`, `regulation_articles`, `districts`, `quadrants`, `streets`, `map_layers`, `activity_categories`, `land_use_columns`, `land_use_sheets`, `activities`, `land_use_rules`, `building_rules`, `procedures` y `procedure_requirements`.
 - Todo registro nuevo entra en `pendiente_revision`. El seed no valida ni publica nada.
 - Es idempotente: identifica cada registro por su clave natural y no duplica. En una nueva corrida refresca el contenido de lo que sigue en `borrador` o `pendiente_revision`, sin cambiarle el estado, y **no toca** lo que ya está `validado`, `publicado` o `archivado`. En `procedure_requirements` sólo agrega los que faltan.
 - Al final imprime un resumen por tabla y la lista de datos que no cargó y por qué (por ejemplo, `inconsistencias.json` no tiene tabla en el esquema).
 - Deja asentada la corrida en `audit_logs` como `app:carga_inicial`.
 
-Después, opcionalmente, `node scripts/indexar-chunks.mjs` carga los fragmentos de Migue en `document_chunks`. La búsqueda sólo los devuelve cuando el documento al que pertenecen está validado o publicado.
+Después, `node scripts/subir-originales.mjs` sube los tres originales de `docs/originales/` al bucket privado (`originales/<clave>.<ext>`) y completa en `documents` la ruta, el tamaño y el SHA-256. No cambia estados. Es idempotente. En el plan gratuito de Supabase el tamaño máximo por archivo es 50 MB, así que el PPSX (54,6 MB) no entra hasta que se suba ese límite (Storage → Settings, plan pago).
+
+También opcionalmente, `node scripts/indexar-chunks.mjs` carga los fragmentos de Migue en `document_chunks`. La búsqueda sólo los devuelve cuando el documento al que pertenecen está validado o publicado.
 
 ## Cómo crear el primer superadministrador
 
