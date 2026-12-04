@@ -9,6 +9,30 @@ export const NAV_PRINCIPAL = [
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
+/** Navegación agrupada del encabezado. Incluye todos los destinos de NAV_PRINCIPAL. */
+export type EntradaNav = { href: string; label: string; detalle?: string } | { grupo: string; items: { href: string; label: string; detalle?: string }[] };
+
+export const NAV_GRUPOS: EntradaNav[] = [
+  {
+    grupo: "Territorio",
+    items: [
+      { href: "/mapa", label: "Mapa urbanístico", detalle: "Planos de distritos por cuadrante y plano base" },
+      { href: "/distritos", label: "Distritos", detalle: "Qué es cada distrito y sus planillas" },
+      { href: "/nomenclador", label: "Nomenclador de calles", detalle: "Calles, pasajes y avenidas con su código" },
+    ],
+  },
+  {
+    grupo: "Consultas urbanísticas",
+    items: [
+      { href: "/uso-del-suelo", label: "Usos del suelo", detalle: "Actividades por distrito" },
+      { href: "/edificacion", label: "Indicadores de edificación", detalle: "Alturas, retiros, tipologías y perfiles" },
+    ],
+  },
+  { href: "/normativa", label: "Normativa" },
+  { href: "/tramites", label: "Trámites" },
+  { href: "/contacto", label: "Contacto" },
+];
+
 export const NAV_SECUNDARIA = [
   { href: "/consultas", label: "Consultas y preguntas frecuentes" },
   { href: "/institucional", label: "La Dirección" },

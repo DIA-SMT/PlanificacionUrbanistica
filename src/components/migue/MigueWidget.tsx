@@ -2,6 +2,7 @@
 
 import { type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ExternalLink, FileText, Info, LoaderCircle, SendHorizontal, TriangleAlert, X } from "lucide-react";
 import { type DetalleAbrirMigue, EVENTO_ABRIR_MIGUE } from "./AbrirMigue";
 import { MigueAvatar } from "./MigueAvatar";
@@ -109,6 +110,19 @@ function ListaFuentes({ fuentes }: { fuentes: Fuente[] }) {
 
 export function MigueWidget() {
   const [abierto, setAbierto] = useState(false);
+  // En la portada, mientras el hero está a la vista, el botón flotante se oculta: el encabezado ya tiene
+  // el acceso a Migue y el flotante taparía el buscador en el celular.
+  const pathname = usePathname();
+  // Se guarda junto con la ruta: al pasar a otra página, el valor viejo deja de aplicar solo.
+  const [hero, setHero] = useState<{ ruta: string; visible: boolean } | null>(null);
+  const heroVisible = hero?.ruta === pathname && hero.visible;
+  useEffect(() => {
+    const el = document.querySelector("[data-hero]");
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setHero({ ruta: pathname, visible: e.isIntersecting }), { rootMargin: "0px 0px -35% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [entrada, setEntrada] = useState("");
   const [cargando, setCargando] = useState(false);
@@ -243,7 +257,7 @@ export function MigueWidget() {
 
   return (
     <>
-      {!abierto && (
+      {!abierto && !heroVisible && (
         <button
           ref={lanzadorRef}
           type="button"
@@ -252,7 +266,7 @@ export function MigueWidget() {
           aria-expanded={false}
           aria-label="Preguntale a Migue, el asistente de Planificación Urbanística"
           title="Preguntale a Migue"
-          className="migue-launcher migue-degrade fixed bottom-4 right-4 z-40 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amarillo sm:bottom-6 sm:right-6 print:hidden"
+          className="migue-launcher migue-degrade fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amarillo sm:bottom-6 sm:right-6 print:hidden"
         >
           <MigueAvatar src={avatar} />
           <span className="migue-launcher-label">Migue</span>

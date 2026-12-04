@@ -50,6 +50,23 @@
   --glow-amarillo-sm: 0 8px 20px -8px rgb(255 223 0 / 0.9);
   --glow-amarillo-hover: 0 12px 24px -10px rgb(255 223 0 / 1);
   --header-h: 72px;
+
+  /* Portada "Estudio urbano": estudio de arquitectura llevado a un portal municipal.
+     Sólo la usan los componentes de src/components/inicio (clase .eu). */
+  --eu-marfil: #faf9f6;
+  --eu-tinta: #09244a;
+  --eu-accion: #0750df;
+  --eu-amarillo: #f7d900;
+  --eu-trazo: #d7e2ed;
+  --eu-trazo-fuerte: #9db1c7;
+  --eu-sombra: 0 1px 2px rgb(9 36 74 / 0.04), 0 10px 24px -18px rgb(9 36 74 / 0.35);
+  /* Fondo de la página: el pie lo usa para empalmar su borde ondulado. */
+  --fondo-pagina: var(--smt-bg);
+}
+
+body:has(.eu) {
+  --fondo-pagina: var(--eu-marfil);
+  background: var(--eu-marfil);
 }
 
 @theme inline {
@@ -93,6 +110,15 @@
   --color-deco-azul: var(--deco-azul);
   --color-deco-amarillo: var(--deco-amarillo);
   --color-deco-azul-profundo: var(--deco-azul-profundo);
+
+  --color-marfil: var(--eu-marfil);
+  --color-tinta: var(--eu-tinta);
+  --color-accion: var(--eu-accion);
+  --color-amarillo-eu: var(--eu-amarillo);
+  --color-trazo: var(--eu-trazo);
+  --color-trazo-fuerte: var(--eu-trazo-fuerte);
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --shadow-eu: var(--eu-sombra);
 
   /* Con @fontsource la familia es "… Variable"; con Google Fonts, sin "Variable". */
   --font-sans: "Manrope Variable", "Manrope", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
@@ -236,6 +262,146 @@
 }
 
 @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+/* ── Portada "Estudio urbano": movimiento. Cada animación define sólo su punto de partida:
+   el estado final es el normal, así que si no corre (sin soporte, sin JS, menos movimiento)
+   todo queda visible. */
+@layer components {
+  .eu-titular {
+    font-family: var(--font-serif);
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+    color: var(--eu-tinta);
+  }
+  .eu-regla {
+    display: block;
+    height: 3px;
+    width: 3.25rem;
+    background: var(--eu-accion);
+  }
+  .eu-entrada {
+    animation: eu-sube 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+  /* Ciudad del hero (HeroCiudad): --retardo viene de cada pieza, en segundos sin unidad.
+     Guías y plataforma se trazan y se rellenan; los edificios salen del piso; los árboles brotan. */
+  .eu-hero-ciudad {
+    --ritmo: 0.85s;
+  }
+  .eu-hc-trazo {
+    animation: eu-dibuja 900ms cubic-bezier(0.33, 0, 0.2, 1) both;
+    animation-delay: calc(var(--retardo, 0) * var(--ritmo));
+  }
+  .eu-hc-relleno {
+    animation: eu-aparece 500ms ease-out both;
+    animation-delay: calc(var(--retardo, 0) * var(--ritmo) + 550ms);
+  }
+  .eu-hc-emerge {
+    animation: eu-emerge 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--retardo, 0) * var(--ritmo));
+  }
+  .eu-hc-brota {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: eu-brota 650ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--retardo, 0) * var(--ritmo));
+  }
+  .eu-paralaje {
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--pr, 0deg));
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Revelado al entrar en pantalla (una sola vez). Sólo se oculta lo que JS marcó y que
+     todavía no se vio: sin JS, nada queda oculto. */
+  [data-revelar] {
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  [data-revelar="oculto"] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  /* Tarjetas: borde azul, elevación leve y flecha que avanza. */
+  .eu-tarjeta {
+    transition:
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .eu-tarjeta:hover,
+  .eu-tarjeta:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--eu-accion);
+    box-shadow: 0 14px 28px -20px rgb(9 36 74 / 0.45);
+  }
+  .eu-flecha {
+    transition: transform 220ms ease;
+  }
+  :is(a, button, .eu-tarjeta):hover > .eu-flecha,
+  :is(a, button, .eu-tarjeta):focus-visible > .eu-flecha,
+  .eu-tarjeta:hover .eu-flecha-tarjeta,
+  .eu-tarjeta:focus-within .eu-flecha-tarjeta {
+    transform: translateX(4px);
+  }
+  /* Subrayado como regla de arquitecto. */
+  .eu-subrayado {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 260ms ease;
+  }
+  .eu-subrayado:hover,
+  .eu-subrayado:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Esquema de capas */
+  .eu-capa {
+    transform: translateY(var(--desplazo, 0px));
+    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .eu-capa-contenido {
+    transition: opacity 420ms ease;
+  }
+  .eu-esquema[data-revelar="oculto"] .eu-capa {
+    transform: translateY(var(--junta, 0px));
+  }
+}
+
+@keyframes eu-sube {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes eu-aparece {
+  from { opacity: 0; }
+}
+@keyframes eu-emerge {
+  from { transform: translateY(var(--alto, 200px)); }
+  to { transform: none; }
+}
+@keyframes eu-brota {
+  from { transform: scale(0); }
+  to { transform: none; }
+}
+@keyframes eu-dibuja {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eu-entrada,
+  .eu-hc-trazo,
+  .eu-hc-relleno,
+  .eu-hc-emerge,
+  .eu-hc-brota { animation: none; }
+  .eu-paralaje { transform: none; transition: none; }
+  [data-revelar="oculto"] { opacity: 1; transform: none; }
+  .eu-esquema[data-revelar="oculto"] .eu-capa { transform: none; }
+  .eu-tarjeta:hover,
+  .eu-tarjeta:focus-within { transform: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

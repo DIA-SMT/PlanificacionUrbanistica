@@ -8,7 +8,7 @@ export async function Footer() {
   return (
     <footer className="on-dark relative mt-24 overflow-hidden bg-institucional text-white sm:mt-32">
       <svg aria-hidden className="absolute inset-x-0 top-0 h-6 w-full" viewBox="0 0 1440 24" preserveAspectRatio="none">
-        <path d="M0 0h1440v6C1000 22 450 22 0 8z" className="fill-canvas" />
+        <path d="M0 0h1440v6C1000 22 450 22 0 8z" className="fill-[var(--fondo-pagina)]" />
         <path d="M0 8c450 14 1000 14 1440-2v4C1000 26 450 26 0 12z" className="fill-deco-amarillo" />
       </svg>
       <div className="mx-auto grid max-w-[88rem] gap-10 px-4 pb-10 pt-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-10">
