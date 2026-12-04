@@ -130,6 +130,8 @@ export interface Articulo {
   parrafos: Parrafo[];
   tablas?: { slide: number; grid: CeldaPlanilla[][] }[];
   graficosPendientes?: { slide: number; cantidad: number }[];
+  /** Esquemas del original convertidos desde WMF (public/esquemas). `media` es la clave en medios.json. */
+  esquemas?: { slide: number; media: string; titulo: string }[];
   revisar?: string[];
   estado: EstadoContenido;
 }

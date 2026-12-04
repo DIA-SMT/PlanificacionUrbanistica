@@ -49,9 +49,13 @@ Producción: `npm run build && npm run start`.
 ```
 docs/originales/*            (PPSX, PDF, DOCX entregados por la Dirección)
    └─ npm run datos:extraer      → data/raw/slides.json + imágenes        (scripts/extract-raw.mjs)
+   └─ scripts/convertir-wmf.ps1  → esquemas WMF del Código a PNG          (sólo Windows, GDI+)
    └─ npm run datos:estructurar  → data/extracted/*.json + informe        (scripts/build-data.mjs)
-   └─ npm run datos:medios       → public/planos/*.webp                   (scripts/build-media.mjs)
+   └─ npm run datos:medios       → public/planos/*.webp, public/esquemas  (scripts/build-media.mjs)
 ```
+
+- Los cinco esquemas del Código que la presentación trae en WMF (diapositivas 57 a 59) se convierten con `powershell -ExecutionPolicy Bypass -File scripts/convertir-wmf.ps1` (después de `datos:extraer`) y se muestran como opción desplegable en los Art. 25 y 26. Si no se convirtieron, esos artículos vuelven a mostrar el aviso de gráficos pendientes.
+- `datos:medios` no regenera las imágenes que ya existen; con `node scripts/build-media.mjs --forzar` rehace todo (incluido el render del plano base).
 
 - `data/extracted/` se versiona: es la fuente del portal público y la semilla de la base de datos.
 - `docs/informe-digitalizacion.md` lista el inventario y las inconsistencias detectadas (celdas dudosas, gráficos que sólo están en el original, hojas eliminadas).

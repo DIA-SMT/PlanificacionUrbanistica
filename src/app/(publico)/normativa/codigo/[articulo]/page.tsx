@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { EsquemasArticulo } from "@/components/normativa/EsquemasArticulo";
 import { TextoOficial, VigenciaBadge } from "@/components/normativa/TextoOficial";
 import { PlanillaTabla } from "@/components/planillas/PlanillaTabla";
 import { BotonImprimir } from "@/components/ui/BotonImprimir";
@@ -59,6 +60,7 @@ export default async function ArticuloPage({ params }: Props) {
               <p className="mt-1 text-xs text-ink-soft">Tabla de la diapositiva {t.slide}.</p>
             </div>
           ))}
+          {a.esquemas && a.esquemas.length > 0 && <EsquemasArticulo esquemas={a.esquemas} />}
           {a.graficosPendientes && a.graficosPendientes.length > 0 && (
             <Aviso tipo="advertencia" className="mt-6">
               Este artículo incluye gráficos en el original (diapositiva{a.graficosPendientes.length > 1 ? "s" : ""} {a.graficosPendientes.map((g) => g.slide).join(", ")}) que no pudieron reproducirse acá.{" "}

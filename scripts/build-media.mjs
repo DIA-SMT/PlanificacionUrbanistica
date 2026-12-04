@@ -1,5 +1,6 @@
-// Paso 3: imágenes de planos → public/planos (WebP) y render del plano base PDF.
-// Uso: node scripts/build-media.mjs [--sin-pdf]
+// Paso 3: imágenes de planos → public/planos (WebP), esquemas WMF → public/esquemas y render del plano base PDF.
+// Uso: node scripts/build-media.mjs [--sin-pdf] [--forzar]
+// Sin --forzar no regenera las imágenes que ya existen (ni vuelve a renderizar el PDF).
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -10,17 +11,40 @@ const src = path.join(ROOT, 'data/raw/media');
 const out = path.join(ROOT, 'public/planos');
 fs.mkdirSync(out, { recursive: true });
 const medios = new Set([planos.general.media, ...planos.cuadrantes.flatMap((q) => [q.media, ...q.sectores.map((s) => s.media)])]);
+const archivoMedios = path.join(ROOT, 'data/extracted/medios.json');
+const anteriores = fs.existsSync(archivoMedios) ? JSON.parse(fs.readFileSync(archivoMedios, 'utf8')) : {};
+const forzar = process.argv.includes('--forzar');
 const dimensiones = {};
 for (const m of medios) {
   const name = m.replace(/\.png$/, '');
+  const destino = path.join(out, `${name}.webp`);
   const img = sharp(path.join(src, m), { limitInputPixels: false });
   const meta = await img.metadata();
   dimensiones[m] = { archivo: `${name}.webp`, w: meta.width, h: meta.height };
-  await img.webp({ quality: 80, effort: 5 }).toFile(path.join(out, `${name}.webp`));
+  // Sin --forzar no se regeneran las láminas que ya existen.
+  if (!forzar && fs.existsSync(destino)) continue;
+  await img.webp({ quality: 80, effort: 5 }).toFile(destino);
   await sharp(path.join(src, m)).resize({ width: 640 }).webp({ quality: 70 }).toFile(path.join(out, `${name}-mini.webp`));
 }
 
-if (!process.argv.includes('--sin-pdf')) {
+// Esquemas del Código que en el PPSX están en WMF: scripts/convertir-wmf.ps1 los deja en PNG
+// (imageNN.wmf.png) y acá pasan a WebP sin pérdida (son dibujos de línea en blanco y negro).
+const esquemas = path.join(ROOT, 'public/esquemas');
+const pngsWmf = fs.readdirSync(src).filter((f) => f.endsWith('.wmf.png'));
+if (pngsWmf.length) fs.mkdirSync(esquemas, { recursive: true });
+else console.warn('Sin PNG de los WMF: corré scripts/convertir-wmf.ps1 (Windows) para publicar los esquemas del Código.');
+for (const f of pngsWmf) {
+  const wmf = f.replace(/\.png$/, '');
+  const name = wmf.replace(/\.wmf$/, '');
+  const img = sharp(path.join(src, f));
+  const meta = await img.metadata();
+  await img.webp({ lossless: true, effort: 6 }).toFile(path.join(esquemas, `${name}.webp`));
+  dimensiones[wmf] = { archivo: `${name}.webp`, w: meta.width, h: meta.height };
+}
+
+const pdfAnterior = anteriores['plano-base-2023'];
+if (!forzar && pdfAnterior?.archivo && fs.existsSync(path.join(out, pdfAnterior.archivo))) dimensiones['plano-base-2023'] = pdfAnterior;
+else if (!process.argv.includes('--sin-pdf')) {
   try {
     const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
     const { createCanvas } = await import('@napi-rs/canvas');

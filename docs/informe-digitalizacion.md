@@ -36,7 +36,7 @@ Generado automáticamente por `scripts/build-data.mjs` el 2026-12-04. No editar 
 | ordenanzasAnexas | 6 |
 | planosCuadrante | 4 |
 | planosSector | 41 |
-| inconsistencias | 52 |
+| inconsistencias | 54 |
 
 ## Inconsistencias y datos pendientes de revisión
 
@@ -97,11 +97,13 @@ Generado automáticamente por `scripts/build-data.mjs` el 2026-12-04. No editar 
 - **PU** — No figura en el índice de planillas de edificación (diapositiva 133). La denominación se tomó del texto del Código.
 - **PU** — No tiene planilla de edificación en la presentación (el Art. 17 remite a una reglamentación particular).
 
-### codigo (3)
+### codigo (5)
 
-- **diapositiva 57** — 4 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original.
-- **diapositiva 58** — 2 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original.
-- **diapositiva 59** — 1 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original.
+- **diapositiva 57** — Gráfico “Trazado del espacio centro de manzana: manzanas con lados de 120 a 160 m” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original.
+- **diapositiva 57** — Gráfico “Trazado del espacio centro de manzana: manzanas con lados de 75 a 120 m” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original.
+- **diapositiva 58** — Gráfico “Dimensionado de patios principales” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original.
+- **diapositiva 58** — Gráfico “Patio principal interior y edificio de perímetro libre dentro de una misma parcela” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original.
+- **diapositiva 59** — Gráfico “Dimensionado de patios auxiliares y patio auxiliar interior” convertido desde WMF y publicado en el Art. 26.º. Cotejar con el original.
 
 ### cartografia (4)
 

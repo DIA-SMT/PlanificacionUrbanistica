@@ -243,19 +243,31 @@
   "modulo": "codigo",
   "ref": "diapositiva 57",
   "nivel": "aviso",
-  "detalle": "4 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original."
+  "detalle": "Gráfico “Trazado del espacio centro de manzana: manzanas con lados de 120 a 160 m” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original."
+ },
+ {
+  "modulo": "codigo",
+  "ref": "diapositiva 57",
+  "nivel": "aviso",
+  "detalle": "Gráfico “Trazado del espacio centro de manzana: manzanas con lados de 75 a 120 m” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original."
  },
  {
   "modulo": "codigo",
   "ref": "diapositiva 58",
   "nivel": "aviso",
-  "detalle": "2 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original."
+  "detalle": "Gráfico “Dimensionado de patios principales” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original."
+ },
+ {
+  "modulo": "codigo",
+  "ref": "diapositiva 58",
+  "nivel": "aviso",
+  "detalle": "Gráfico “Patio principal interior y edificio de perímetro libre dentro de una misma parcela” convertido desde WMF y publicado en el Art. 25.º. Cotejar con el original."
  },
  {
   "modulo": "codigo",
   "ref": "diapositiva 59",
   "nivel": "aviso",
-  "detalle": "1 gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original."
+  "detalle": "Gráfico “Dimensionado de patios auxiliares y patio auxiliar interior” convertido desde WMF y publicado en el Art. 26.º. Cotejar con el original."
  },
  {
   "modulo": "cartografia",

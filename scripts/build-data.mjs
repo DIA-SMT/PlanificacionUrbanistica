@@ -22,6 +22,15 @@ const slug = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 const ESTADO = 'pendiente_revision';
+// Esquemas del Código dibujados en WMF (diapositivas 57 a 59). Están en hojas sueltas, después de los
+// artículos que los citan: la asignación se hizo leyendo el texto (el Art. 26 termina con “Ver gráficos.”).
+const ESQUEMAS_CODIGO = {
+  'image23.wmf': { articulo: 25, titulo: 'Trazado del espacio centro de manzana: manzanas con lados de 120 a 160 m' },
+  'image24.wmf': { articulo: 25, titulo: 'Trazado del espacio centro de manzana: manzanas con lados de 75 a 120 m' },
+  'image25.wmf': { articulo: 25, titulo: 'Dimensionado de patios principales' },
+  'image26.wmf': { articulo: 25, titulo: 'Patio principal interior y edificio de perímetro libre dentro de una misma parcela' },
+  'image27.wmf': { articulo: 26, titulo: 'Dimensionado de patios auxiliares y patio auxiliar interior' },
+};
 const issues = [];
 const issue = (modulo, ref, detalle, nivel = 'aviso') => issues.push({ modulo, ref, nivel, detalle });
 
@@ -301,10 +310,23 @@ const articulos = [];
       (abierto.tablas ||= []).push(...tablas.map((t) => ({ slide: n, grid: gridOf(t) })));
       abierto.revisar = ['Las tablas se ubican por diapositiva: su posición exacta dentro del artículo debe cotejarse con el original.'];
     }
-    const wmf = S(n).pictures.filter((p) => /\.wmf$/i.test(p.media || ''));
-    if (wmf.length) {
-      issue('codigo', `diapositiva ${n}`, `${wmf.length} gráfico(s) en formato WMF que no se pueden mostrar en la web sin conversión. Consultar el documento original.`);
-      if (abierto) (abierto.graficosPendientes ||= []).push({ slide: n, cantidad: wmf.length });
+    // Gráficos WMF: los que tienen esquema convertido (scripts/convertir-wmf.ps1) se asocian al artículo
+    // que los cita; el resto queda como gráfico pendiente del artículo abierto en esa diapositiva.
+    const wmf = [...new Set(S(n).pictures.map((p) => p.media).filter((m) => /\.wmf$/i.test(m || '')))];
+    for (const media of wmf) {
+      const e = ESQUEMAS_CODIGO[media];
+      const destino = e && articulos.find((a) => a.numero === e.articulo);
+      if (destino && fs.existsSync(path.join(ROOT, 'data', 'raw', 'media', `${media}.png`))) {
+        (destino.esquemas ||= []).push({ slide: n, media, titulo: e.titulo });
+        issue('codigo', `diapositiva ${n}`, `Gráfico “${e.titulo}” convertido desde WMF y publicado en el Art. ${e.articulo}.º. Cotejar con el original.`);
+      } else {
+        issue('codigo', `diapositiva ${n}`, `Gráfico en formato WMF (${media}) que no se puede mostrar en la web sin conversión. Consultar el documento original.`);
+        if (abierto) {
+          const pendiente = (abierto.graficosPendientes ||= []).find((g) => g.slide === n);
+          if (pendiente) pendiente.cantidad++;
+          else abierto.graficosPendientes.push({ slide: n, cantidad: 1 });
+        }
+      }
     }
   }
   const nums = articulos.map((a) => a.numero);
@@ -427,7 +449,9 @@ issue('general', 'atención presencial', 'Dirección exacta, horarios y coordena
   const seccionDe = (n) => SECCIONES.find((s) => n >= s.desde && n <= s.hasta)?.id ?? null;
   const planoPublico = (media) => {
     const base = media?.replace(/\.[a-z]+$/i, '');
-    return base && fs.existsSync(path.join(ROOT, 'public', 'planos', `${base}.webp`)) ? `/planos/${base}.webp` : null;
+    if (!base) return null;
+    for (const carpeta of ['planos', 'esquemas']) if (fs.existsSync(path.join(ROOT, 'public', carpeta, `${base}.webp`))) return `/${carpeta}/${base}.webp`;
+    return null;
   };
   const paginas = [];
   for (const s of raw.slides) {

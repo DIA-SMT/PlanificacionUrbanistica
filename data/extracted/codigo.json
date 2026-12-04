@@ -2602,6 +2602,28 @@
    ],
    "revisar": [
     "Las tablas se ubican por diapositiva: su posición exacta dentro del artículo debe cotejarse con el original."
+   ],
+   "esquemas": [
+    {
+     "slide": 57,
+     "media": "image23.wmf",
+     "titulo": "Trazado del espacio centro de manzana: manzanas con lados de 120 a 160 m"
+    },
+    {
+     "slide": 57,
+     "media": "image24.wmf",
+     "titulo": "Trazado del espacio centro de manzana: manzanas con lados de 75 a 120 m"
+    },
+    {
+     "slide": 58,
+     "media": "image25.wmf",
+     "titulo": "Dimensionado de patios principales"
+    },
+    {
+     "slide": 58,
+     "media": "image26.wmf",
+     "titulo": "Patio principal interior y edificio de perímetro libre dentro de una misma parcela"
+    }
    ]
   },
   {
@@ -2716,6 +2738,13 @@
    ],
    "revisar": [
     "Las tablas se ubican por diapositiva: su posición exacta dentro del artículo debe cotejarse con el original."
+   ],
+   "esquemas": [
+    {
+     "slide": 59,
+     "media": "image27.wmf",
+     "titulo": "Dimensionado de patios auxiliares y patio auxiliar interior"
+    }
    ]
   },
   {
@@ -2901,13 +2930,7 @@
      "slide": 60
     }
    ],
-   "estado": "pendiente_revision",
-   "graficosPendientes": [
-    {
-     "slide": 59,
-     "cantidad": 1
-    }
-   ]
+   "estado": "pendiente_revision"
   },
   {
    "numero": 29,
