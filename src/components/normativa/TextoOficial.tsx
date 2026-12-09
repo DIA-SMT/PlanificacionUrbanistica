@@ -19,7 +19,12 @@ export const VIGENCIA = {
   derogado: { label: "Derogado", cls: "bg-pendiente-bg text-pendiente" },
 } as const;
 
-export function VigenciaBadge({ vigencia = "sin_confirmar" }: { vigencia?: keyof typeof VIGENCIA }) {
+/**
+ * Estado de vigencia de un documento. Sólo se muestra cuando la Dirección lo marcó (vigente o derogado):
+ * "sin confirmar" no se rotula en el portal público.
+ */
+export function VigenciaBadge({ vigencia }: { vigencia: keyof typeof VIGENCIA }) {
+  if (vigencia === "sin_confirmar") return null;
   const v = VIGENCIA[vigencia];
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${v.cls}`}>

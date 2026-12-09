@@ -34,11 +34,7 @@ export default async function NormativaPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow="Normativa" title="Biblioteca normativa" description="El texto del Código de Planeamiento Urbano, sus ordenanzas anexas y los documentos originales entregados por la Dirección, con búsqueda en el texto completo.">
-        <div className="flex flex-wrap gap-2">
-          <VigenciaBadge />
-        </div>
-      </PageHeader>
+      <PageHeader eyebrow="Normativa" title="Biblioteca normativa" description="El texto del Código de Planeamiento Urbano, sus ordenanzas anexas y los documentos originales entregados por la Dirección, con búsqueda en el texto completo." />
       <Container className="pt-8">
         <form action="/normativa" role="search" className="rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
           <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_auto]">
@@ -162,10 +158,7 @@ export default async function NormativaPage({ searchParams }: Props) {
               </li>
             ))}
           </ul>
-          <Aviso tipo="advertencia" className="mt-6">
-            <strong>Vigencia sin confirmar.</strong> El portal no presume que estos documentos reflejen la normativa vigente: el texto del Código está ordenado a mayo de 2014 y pueden existir ordenanzas posteriores. La Dirección confirma la vigencia de cada norma desde el panel de administración.
-          </Aviso>
-          <Aviso className="mt-3">{AVISO_ORIENTATIVO}</Aviso>
+          <Aviso className="mt-6">{AVISO_ORIENTATIVO}</Aviso>
         </section>
       </Container>
     </>

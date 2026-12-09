@@ -3,7 +3,7 @@
 ## Principios
 
 1. **La fuente es el documento.** Ningún dato normativo se escribe a mano en el código: sale de `docs/originales/` a través del pipeline de `scripts/` y conserva la referencia a su hoja o diapositiva.
-2. **Nada se presume.** Todo contenido digitalizado nace en estado `pendiente_revision`; la vigencia de las normas figura “sin confirmar”; los datos de contacto no confirmados se rotulan como pendientes.
+2. **Nada se presume.** Todo contenido digitalizado nace en estado `pendiente_revision` y la vigencia de las normas “sin confirmar” (estados internos de administración: el portal público no los rotula, sólo muestra “Vigente” o “Derogado” cuando la Dirección lo marca); los datos de contacto no confirmados se rotulan como pendientes.
 3. **El sitio público no depende de servicios externos.** Lee JSON versionado; Supabase y el proveedor de IA son opcionales y, si faltan, cada función degrada de forma explícita (sin métricas ficticias, Migue en modo extractivo, panel con aviso de configuración).
 4. **Texto oficial y explicación del portal nunca se mezclan.** El texto oficial se muestra en bloques rotulados; las aclaraciones en lenguaje sencillo llevan la leyenda “Explicación del portal — no es texto normativo”.
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EsquemasArticulo } from "@/components/normativa/EsquemasArticulo";
-import { TextoOficial, VigenciaBadge } from "@/components/normativa/TextoOficial";
+import { TextoOficial } from "@/components/normativa/TextoOficial";
 import { PlanillaTabla } from "@/components/planillas/PlanillaTabla";
 import { BotonImprimir } from "@/components/ui/BotonImprimir";
 import { Aviso, btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
@@ -43,7 +43,6 @@ export default async function ArticuloPage({ params }: Props) {
         ]}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <VigenciaBadge />
           <span className="no-print">
             <BotonImprimir />
           </span>

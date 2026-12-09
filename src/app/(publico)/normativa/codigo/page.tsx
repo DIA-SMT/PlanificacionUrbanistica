@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { TextoOficial, VigenciaBadge } from "@/components/normativa/TextoOficial";
+import { TextoOficial } from "@/components/normativa/TextoOficial";
 import { btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { codigo } from "@/lib/data";
 
@@ -15,7 +15,6 @@ export default function CodigoPage() {
     <>
       <PageHeader eyebrow={codigo.norma} title={codigo.titulo} description={codigo.version} migas={[{ href: "/normativa", label: "Normativa" }]}>
         <div className="flex flex-wrap items-center gap-2">
-          <VigenciaBadge />
           <a href="/api/documentos/codigo-2017" className={btn.suave}>
             <Download className="size-4" aria-hidden /> Documento original
           </a>
