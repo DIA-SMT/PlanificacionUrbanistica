@@ -307,6 +307,35 @@ body:has(.eu) {
     animation: eu-brota 650ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
     animation-delay: calc(var(--retardo, 0) * var(--ritmo));
   }
+  /* Juego del hero (CiudadInteractiva): cuadraditos de fachada que cambian de color y árboles que se
+     ponen verdes. Las celdas son transparentes pero reciben el toque; la grilla queda por encima. */
+  .eu-hero-ciudad {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .eu-hc-celda {
+    fill: transparent;
+    cursor: pointer;
+    transition: fill 220ms ease-out;
+  }
+  .eu-hc-celda:not([data-color]):hover { fill: rgb(7 80 223 / 0.1); }
+  .eu-hc-celda[data-color="1"] { fill: var(--eu-amarillo); }
+  .eu-hc-celda[data-color="2"] { fill: var(--smt-celeste); }
+  .eu-hc-celda[data-color="3"] { fill: #3dbb7d; }
+  .eu-hc-celda[data-color="4"] { fill: #ff7a59; }
+  .eu-hc-celda[data-color="5"] { fill: #8b6cf6; }
+  .eu-hc-arbol {
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .eu-hc-arbol path { transition: fill 300ms ease-out, stroke 300ms ease-out; }
+  .eu-hc-arbol:hover .eu-hc-copa { fill: #e3f3e8; }
+  .eu-hc-arbol[data-verde="si"] { animation: eu-sacude-a 480ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .eu-hc-arbol[data-verde="no"] { animation: eu-sacude-b 480ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .eu-hc-arbol[data-verde="si"] .eu-hc-copa { fill: #6fcf8f; }
+  .eu-hc-arbol[data-verde="si"] .eu-hc-copa-borde { stroke: #1f7a46; }
+  .eu-hc-arbol[data-verde="si"] .eu-hc-tronco { stroke: #7a5a3a; }
   .eu-paralaje {
     transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--pr, 0deg));
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -385,6 +414,15 @@ body:has(.eu) {
   from { transform: scale(0); }
   to { transform: none; }
 }
+/* Dos copias iguales: al alternar el nombre, la animación vuelve a correr en cada toque. */
+@keyframes eu-sacude-a {
+  40% { transform: scale(1.18, 0.9); }
+  70% { transform: scale(0.95, 1.06); }
+}
+@keyframes eu-sacude-b {
+  40% { transform: scale(1.18, 0.9); }
+  70% { transform: scale(0.95, 1.06); }
+}
 @keyframes eu-dibuja {
   from { stroke-dasharray: 1; stroke-dashoffset: 1; }
   to { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -395,7 +433,10 @@ body:has(.eu) {
   .eu-hc-trazo,
   .eu-hc-relleno,
   .eu-hc-emerge,
-  .eu-hc-brota { animation: none; }
+  .eu-hc-brota,
+  .eu-hc-arbol[data-verde] { animation: none; }
+  .eu-hc-celda,
+  .eu-hc-arbol path { transition: none; }
   .eu-paralaje { transform: none; transition: none; }
   [data-revelar="oculto"] { opacity: 1; transform: none; }
   .eu-esquema[data-revelar="oculto"] .eu-capa { transform: none; }
