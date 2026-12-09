@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ExploradorUsos } from "@/components/usos/ExploradorUsos";
-import { Aviso, Container, EstadoBadge, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { Aviso, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { distritos, usos } from "@/lib/data";
 
@@ -19,7 +19,6 @@ export default function UsosPage() {
     <>
       <PageHeader eyebrow="Usos del suelo" title="¿Qué actividades contempla cada distrito?" description={`Buscá entre las ${usos.actividades.length} actividades de las ${usos.totalHojas} hojas de las Planillas de Usos del Suelo. Mostramos el símbolo original de la planilla y lo que dice su leyenda.`}>
         <div className="flex flex-wrap items-center gap-3">
-          <EstadoBadge estado="pendiente_revision" />
           <Link href="/uso-del-suelo/hoja/1" className="text-sm font-bold text-primary hover:underline">
             Recorrer las planillas hoja por hoja
           </Link>
@@ -48,7 +47,7 @@ export default function UsosPage() {
           </div>
           <div className="grid content-start gap-4">
             <Aviso tipo="advertencia">
-              <strong>Celdas sin símbolo.</strong> La leyenda de las planillas asigna “no permitido” a la celda en blanco. El portal no convierte esas celdas en una prohibición: las muestra como “sin símbolo en la planilla” hasta que la Dirección valide la digitalización.
+              <strong>Celdas sin símbolo.</strong> La leyenda de las planillas asigna “no permitido” a la celda en blanco. El portal no convierte esas celdas en una prohibición: las muestra como “sin símbolo en la planilla”, junto con lo que dice la leyenda.
             </Aviso>
             <Aviso>
               <strong>Distritos sin columna.</strong> {fuera.map((d) => d.codigo).join(", ")} no figuran en las planillas de usos: sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección (Art. 20.º).

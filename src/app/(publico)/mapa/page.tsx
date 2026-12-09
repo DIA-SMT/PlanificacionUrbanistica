@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VisorPlanos, type VistaPlano } from "@/components/mapa/VisorPlanos";
-import { Aviso, Container, EstadoBadge, PageHeader } from "@/components/ui/primitivas";
+import { Aviso, Container, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { cuadrantes, gruposDistritos, medios, planoGeneral, urlPlano } from "@/lib/data";
 
@@ -52,9 +52,7 @@ export default function MapaPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Mapa urbanístico" title="Planos de distritos de la ciudad" description="Recorré los planos oficiales por cuadrante y sector, o abrí el plano base de 2023. Son las láminas originales, sin alterar.">
-        <EstadoBadge estado="pendiente_revision" />
-      </PageHeader>
+      <PageHeader eyebrow="Mapa urbanístico" title="Planos de distritos de la ciudad" description="Recorré los planos oficiales por cuadrante y sector, o abrí el plano base de 2023. Son las láminas originales, sin alterar." />
       <Container className="pt-6">
         <VisorPlanos vistas={vistas} inicial="general" capasPdf={base?.capasPdf ?? []} />
         <div className="mt-6 grid gap-4 lg:grid-cols-2">

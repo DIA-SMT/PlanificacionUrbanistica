@@ -315,7 +315,7 @@
   "modulo": "general",
   "ref": "vigencia",
   "nivel": "aviso",
-  "detalle": "La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: todo el contenido se publica como “pendiente de validación”."
+  "detalle": "La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: la vigencia se muestra como “sin confirmar”."
  },
  {
   "modulo": "general",

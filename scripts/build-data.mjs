@@ -434,7 +434,7 @@ write('planos.json', planos);
 // ───────────────────────────── Plano base (PDF)
 issue('cartografia', 'Plano base octubre 2023 (PDF)', 'PDF de una lámina (36×48 pulgadas) ploteado desde AutoCAD con 29 capas. Contiene dibujo vectorial pero ninguna georreferencia (sin sistema de coordenadas ni puntos de control): no se puede ubicar sobre un mapa sin datos adicionales.');
 issue('cartografia', 'Plano base octubre 2023 (PDF)', 'El nombre del archivo indica octubre de 2023 y los metadatos indican que se ploteó el 29/05/2025. Falta confirmar la fecha de vigencia de la cartografía.');
-issue('general', 'vigencia', 'La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: todo el contenido se publica como “pendiente de validación”.');
+issue('general', 'vigencia', 'La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: la vigencia se muestra como “sin confirmar”.');
 issue('general', 'atención presencial', 'Dirección exacta, horarios y coordenadas de la oficina no figuran en ningún documento entregado. Quedan como “pendiente de confirmación” y se cargan desde administración.');
 
 // ───────────────────────────── Páginas de cada documento (texto literal por diapositiva / página)

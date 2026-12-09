@@ -52,7 +52,7 @@ export const FAQ_INICIALES: Faq[] = [
   {
     id: "vigencia",
     pregunta: "¿La normativa publicada acá es la vigente?",
-    respuesta: "El portal publica el Código de Planeamiento Urbano (Ordenanza N.º 2648/98) según el texto ordenado a mayo de 2014 incluido en la presentación identificada como 2017. La Dirección está validando el contenido digitalizado; hasta entonces cada ficha se muestra como “pendiente de validación”. Ante cualquier duda, consultá a la Dirección.",
+    respuesta: "El portal publica el Código de Planeamiento Urbano (Ordenanza N.º 2648/98) según el texto ordenado a mayo de 2014 incluido en la presentación identificada como 2017, tal como figura en los documentos entregados por la Dirección. Ante cualquier duda, consultá a la Dirección.",
     fuente: "Portal de Planificación Urbanística",
     enlace: { href: "/normativa", label: "Ir a la biblioteca normativa" },
   },

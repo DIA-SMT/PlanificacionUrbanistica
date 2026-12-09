@@ -1,6 +1,6 @@
 # Informe de digitalización e inconsistencias
 
-Generado automáticamente por `scripts/build-data.mjs` el 2026-12-04. No editar a mano: volver a correr `npm run datos`.
+Generado automáticamente por `scripts/build-data.mjs` el 2026-12-09. No editar a mano: volver a correr `npm run datos`.
 
 ## Inventario
 
@@ -44,7 +44,7 @@ Generado automáticamente por `scripts/build-data.mjs` el 2026-12-04. No editar 
 
 - **diapositiva 168** — Diapositiva de relleno (“XXXX…”) sin contenido normativo. No se digitaliza.
 - **diapositiva 169** — Diapositiva de relleno (“XXXX…”) sin contenido normativo. No se digitaliza.
-- **vigencia** — La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: todo el contenido se publica como “pendiente de validación”.
+- **vigencia** — La presentación se identifica como “2017” y contiene el texto ordenado a mayo de 2014. No se verificó si existen ordenanzas posteriores: la vigencia se muestra como “sin confirmar”.
 - **atención presencial** — Dirección exacta, horarios y coordenadas de la oficina no figuran en ningún documento entregado. Quedan como “pendiente de confirmación” y se cargan desde administración.
 
 ### nomenclador (17)

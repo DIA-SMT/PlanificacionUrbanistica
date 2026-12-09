@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TextoOficial, VigenciaBadge } from "@/components/normativa/TextoOficial";
 import { BotonImprimir } from "@/components/ui/BotonImprimir";
-import { Container, EstadoBadge, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { codigo } from "@/lib/data";
 
 type Props = { params: Promise<{ id: string }> };
@@ -25,7 +25,6 @@ export default async function OrdenanzaPage({ params }: Props) {
     <>
       <PageHeader eyebrow="Anexo de ordenanzas" title={`Ordenanza N.º ${o.numero}`} migas={[{ href: "/normativa", label: "Normativa" }]}>
         <div className="flex flex-wrap items-center gap-2">
-          <EstadoBadge estado={o.estado} />
           <VigenciaBadge />
           <span className="no-print">
             <BotonImprimir />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Aviso, Container, EstadoBadge, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { Aviso, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { distritos, gruposDistritos } from "@/lib/data";
 
@@ -16,9 +16,7 @@ export default function DistritosPage() {
   const grupos = gruposDistritos();
   return (
     <>
-      <PageHeader eyebrow="Zonificación" title="Distritos urbanísticos" description={`El Código divide la ciudad en distritos (Capítulo III). El portal reúne los ${distritos.length} que figuran en la documentación entregada, con sus planillas.`}>
-        <EstadoBadge estado="pendiente_revision" />
-      </PageHeader>
+      <PageHeader eyebrow="Zonificación" title="Distritos urbanísticos" description={`El Código divide la ciudad en distritos (Capítulo III). El portal reúne los ${distritos.length} que figuran en la documentación entregada, con sus planillas.`} />
       <Container className="pt-8">
         <Aviso className="mb-2">
           Para saber en qué distrito está un inmueble, consultá los <Link href="/mapa" className="font-bold text-primary hover:underline">planos de distritos</Link>. El portal todavía no ubica direcciones ni padrones: la delimitación oficial es la del Art. 19.º del Código.

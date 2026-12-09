@@ -79,7 +79,7 @@ export async function Footer() {
       </div>
       <div className="border-t border-white/15">
         <p className="mx-auto max-w-[88rem] px-4 py-5 text-sm text-white/65 sm:px-6 lg:px-10">
-          © {new Date().getFullYear()} {info.municipio}. Contenido normativo en proceso de validación por la Dirección.
+          © {new Date().getFullYear()} {info.municipio}.
         </p>
       </div>
     </footer>

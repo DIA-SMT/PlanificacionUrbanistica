@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Building2, LayoutGrid, Map as MapIcon, ScrollText } from "lucide-react";
 import { tituloHoja } from "@/components/planillas/FichaEdificacion";
 import { BotonImprimir } from "@/components/ui/BotonImprimir";
-import { Aviso, btn, Container, EstadoBadge, Fuente, PageHeader, tarjeta } from "@/components/ui/primitivas";
+import { Aviso, btn, Container, Fuente, PageHeader, tarjeta } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { distritos, getArticulo, getDistrito, hojasEdificacion, usos } from "@/lib/data";
 import { parametrosDe } from "@/lib/data/glosario";
@@ -46,7 +46,6 @@ export default async function DistritoPage({ params }: Props) {
     <>
       <PageHeader eyebrow={d.grupo ?? "Distrito"} title={`${d.codigo} — ${d.nombre}`} migas={[{ href: "/distritos", label: "Distritos" }]}>
         <div className="flex flex-wrap items-center gap-2.5">
-          <EstadoBadge estado={d.estado} />
           <span className="no-print contents">
             <Link href="/mapa" className={btn.suave}>
               <MapIcon className="size-4" aria-hidden /> Ver en los planos
@@ -107,7 +106,7 @@ export default async function DistritoPage({ params }: Props) {
                   <dt className="text-xs font-semibold text-ink-soft">sin símbolo en la planilla</dt>
                 </div>
               </dl>
-              <p className="mt-3 text-xs text-ink-soft">Conteo sobre la digitalización pendiente de validación. La celda sin símbolo no se interpreta como prohibición.</p>
+              <p className="mt-3 text-xs text-ink-soft">Conteo sobre las planillas de usos del Código. La celda sin símbolo no se interpreta como prohibición.</p>
               <Link href={`/uso-del-suelo?distrito=${d.codigo}`} className={`${btn.azul} mt-4`}>
                 Consultar actividades en {d.codigo}
               </Link>

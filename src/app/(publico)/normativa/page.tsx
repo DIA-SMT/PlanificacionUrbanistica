@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Download, FileText, Search } from "lucide-react";
 import { VigenciaBadge } from "@/components/normativa/TextoOficial";
-import { Aviso, btn, campo, Container, EmptyState, EstadoBadge, PageHeader, SectionHeading } from "@/components/ui/primitivas";
+import { Aviso, btn, campo, Container, EmptyState, PageHeader, SectionHeading } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { codigo } from "@/lib/data";
 import { DOCUMENTOS } from "@/lib/data/fuentes";
@@ -36,7 +36,6 @@ export default async function NormativaPage({ searchParams }: Props) {
     <>
       <PageHeader eyebrow="Normativa" title="Biblioteca normativa" description="El texto del Código de Planeamiento Urbano, sus ordenanzas anexas y los documentos originales entregados por la Dirección, con búsqueda en el texto completo.">
         <div className="flex flex-wrap gap-2">
-          <EstadoBadge estado="pendiente_revision" />
           <VigenciaBadge />
         </div>
       </PageHeader>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TarjetaAtencion } from "@/components/institucional/TarjetaAtencion";
 import { TextoOficial } from "@/components/normativa/TextoOficial";
-import { Aviso, Container, EmptyState, Fuente, PageHeader, Pendiente, SectionHeading, tarjeta } from "@/components/ui/primitivas";
+import { Container, EmptyState, Fuente, PageHeader, Pendiente, SectionHeading, tarjeta } from "@/components/ui/primitivas";
 import { getInfoInstitucional } from "@/lib/config/institucional";
-import { getArticulo, inconsistencias, inventario } from "@/lib/data";
+import { getArticulo, inventario } from "@/lib/data";
 import { DOCUMENTOS } from "@/lib/data/fuentes";
 
 export const metadata: Metadata = {
@@ -82,9 +82,6 @@ export default async function InstitucionalPage() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <Aviso tipo="advertencia">
-              <strong>Contenido en validación.</strong> La digitalización registró {inconsistencias.length} observaciones para revisar (celdas dudosas, gráficos que sólo están en el original, datos faltantes). Hasta que la Dirección valide cada ficha, se muestra como “pendiente de validación”.
-            </Aviso>
             <Fuente>Documentos entregados por la Dirección de Planificación Urbanística</Fuente>
           </div>
         </section>

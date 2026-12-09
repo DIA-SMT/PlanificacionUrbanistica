@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, FileText, Info, TriangleAlert } from "lucide-react";
-import type { EstadoContenido } from "@/lib/data/types";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>;
@@ -54,24 +53,6 @@ export function PageHeader({ eyebrow, title, description, children, migas = [] }
         {children}
       </Container>
     </div>
-  );
-}
-
-const ESTADOS: Record<EstadoContenido, { label: string; cls: string }> = {
-  borrador: { label: "Borrador", cls: "bg-canvas text-ink-soft" },
-  pendiente_revision: { label: "Pendiente de validación", cls: "bg-ejecucion-bg text-ejecucion" },
-  validado: { label: "Validado por la Dirección", cls: "bg-finalizado-bg text-finalizado" },
-  publicado: { label: "Publicado", cls: "bg-finalizado-bg text-finalizado" },
-  archivado: { label: "Archivado", cls: "bg-canvas text-ink-soft" },
-};
-
-export function EstadoBadge({ estado, className = "" }: { estado: EstadoContenido; className?: string }) {
-  const e = ESTADOS[estado];
-  return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${e.cls} ${className}`}>
-      <span className="size-1.5 rounded-full bg-current" aria-hidden />
-      {e.label}
-    </span>
   );
 }
 

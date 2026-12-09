@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PlanillaTabla } from "./PlanillaTabla";
-import { Aviso, EstadoBadge, Fuente } from "@/components/ui/primitivas";
+import { Aviso, Fuente } from "@/components/ui/primitivas";
 import { parametrosDe } from "@/lib/data/glosario";
 import type { HojaEdificacion } from "@/lib/data/types";
 
@@ -24,7 +24,6 @@ export function FichaEdificacion({ hoja, compacta = false, encabezado = true }: 
               {hoja.hoja ? ` · hoja ${hoja.hoja}/34` : ""}
             </p>
           </div>
-          <EstadoBadge estado={hoja.estado} />
         </header>
       )}
       {params.length > 0 && (

@@ -11,7 +11,7 @@ import { HeroIlustracion } from "@/components/inicio/HeroIlustracion";
 import { Revelar } from "@/components/inicio/Revelar";
 import { AbrirMigue } from "@/components/migue/AbrirMigue";
 import { MigueAvatar } from "@/components/migue/MigueAvatar";
-import { EstadoBadge, Pendiente } from "@/components/ui/primitivas";
+import { Pendiente } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO, enlaceComoLlegar, getInfoInstitucional } from "@/lib/config/institucional";
 import { FAQ_INICIALES } from "@/lib/config/faq";
 import { inventario } from "@/lib/data";
@@ -289,7 +289,6 @@ export default async function Inicio() {
                   <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-soft">{corto.uso}</p>
                   <p className="mt-3 text-xs text-ink-soft">{d.version}</p>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
-                    <EstadoBadge estado="pendiente_revision" />
                     <Link href={`/normativa/documentos/${d.id}`} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-accion after:absolute after:inset-0 after:rounded-lg">
                       Ver ficha
                       <ArrowRight className="eu-flecha-tarjeta eu-flecha size-4" aria-hidden />

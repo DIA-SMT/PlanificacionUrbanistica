@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { btn, Container, EstadoBadge, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { usos } from "@/lib/data";
 
 type Props = { params: Promise<{ n: string }> };
@@ -25,7 +25,6 @@ export default async function HojaUsosPage({ params }: Props) {
     <>
       <PageHeader eyebrow="Planillas de usos del suelo" title={`Hoja ${hoja.hoja} de ${usos.totalHojas}`} description={hoja.categoria ? `Categoría: ${hoja.categoria}` : undefined} migas={[{ href: "/uso-del-suelo", label: "Usos del suelo" }]}>
         <div className="flex flex-wrap items-center gap-3">
-          <EstadoBadge estado={hoja.estado} />
           {hoja.hoja > 1 && (
             <Link href={`/uso-del-suelo/hoja/${hoja.hoja - 1}`} className={btn.neutro}>
               <ChevronLeft className="size-4" aria-hidden /> Hoja anterior

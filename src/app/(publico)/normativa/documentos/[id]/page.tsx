@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
 import { VigenciaBadge } from "@/components/normativa/TextoOficial";
-import { Aviso, btn, Container, EstadoBadge, PageHeader, tarjeta } from "@/components/ui/primitivas";
+import { Aviso, btn, Container, PageHeader, tarjeta } from "@/components/ui/primitivas";
 import { circular, inventario } from "@/lib/data";
 import { DOCUMENTOS, getDocumento } from "@/lib/data/fuentes";
 
@@ -38,7 +38,6 @@ export default async function DocumentoPage({ params }: Props) {
     <>
       <PageHeader eyebrow={d.tipo} title={d.titulo} description={d.descripcion} migas={[{ href: "/normativa", label: "Normativa" }]}>
         <div className="flex flex-wrap items-center gap-2">
-          <EstadoBadge estado="pendiente_revision" />
           <VigenciaBadge vigencia={d.vigencia} />
           <a href={d.descarga} className={btn.azul}>
             <Download className="size-4" aria-hidden /> Descargar original

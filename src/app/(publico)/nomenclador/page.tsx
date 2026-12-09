@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BuscadorCalles } from "@/components/nomenclador/BuscadorCalles";
-import { Aviso, Container, EstadoBadge, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { Aviso, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { calles } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -14,9 +14,7 @@ export default function NomencladorPage() {
   const aRevisar = calles.filter((c) => c.revisar.length).length;
   return (
     <>
-      <PageHeader eyebrow="Nomenclador" title="Calles de la ciudad" description={`${calles.length} registros del nomenclador, con los mismos campos del original: nombre, código, cuadrante, tramo y tipo.`}>
-        <EstadoBadge estado="pendiente_revision" />
-      </PageHeader>
+      <PageHeader eyebrow="Nomenclador" title="Calles de la ciudad" description={`${calles.length} registros del nomenclador, con los mismos campos del original: nombre, código, cuadrante, tramo y tipo.`} />
       <Container className="pt-8">
         <Suspense fallback={<div className="skeleton h-40" aria-busy="true" />}>
           <BuscadorCalles calles={filas} />

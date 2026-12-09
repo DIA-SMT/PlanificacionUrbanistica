@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Scale } from "lucide-react";
 import { tituloHoja } from "@/components/planillas/FichaEdificacion";
-import { Aviso, btn, campo, Container, EstadoBadge, Fuente, PageHeader, SectionHeading } from "@/components/ui/primitivas";
+import { Aviso, btn, campo, Container, Fuente, PageHeader, SectionHeading } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { distritos, gruposDistritos, hojasEdificacion } from "@/lib/data";
 import { definir, parametrosDe, PARAMETROS, REFERENCIAS_PLANILLAS } from "@/lib/data/glosario";
@@ -17,9 +17,7 @@ export default function EdificacionPage() {
   const conPlanilla = distritos.filter((d) => d.hojasEdificacion.length).sort((a, b) => a.codigo.localeCompare(b.codigo, "es", { numeric: true }));
   return (
     <>
-      <PageHeader eyebrow="Edificación" title="Indicadores de edificación por distrito" description="Las planillas de disposiciones particulares del Código, reconstruidas tal como figuran en el original: sólo se muestran los parámetros que cada planilla trae.">
-        <EstadoBadge estado="pendiente_revision" />
-      </PageHeader>
+      <PageHeader eyebrow="Edificación" title="Indicadores de edificación por distrito" description="Las planillas de disposiciones particulares del Código, reconstruidas tal como figuran en el original: sólo se muestran los parámetros que cada planilla trae." />
       <Container className="pt-8">
         <form action="/edificacion/comparar" className="rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink">

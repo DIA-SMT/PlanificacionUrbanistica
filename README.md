@@ -2,7 +2,7 @@
 
 Plataforma web de la **Dirección de Planificación Urbanística** (Secretaría de Obras Públicas, Municipalidad de San Miguel de Tucumán): consulta pública de normativa urbanística, usos del suelo, planillas de edificación, planos de distritos, nomenclador de calles y guía del trámite de factibilidad de uso permitido.
 
-> **Estado del contenido.** Todo lo publicado proviene de los tres documentos entregados por la Dirección (`docs/originales/`) y figura como **pendiente de validación**. El portal no presume vigencia, no inventa datos y deja explícito lo que falta (dirección exacta, horarios, textos institucionales).
+> **Estado del contenido.** Todo lo publicado proviene de los tres documentos entregados por la Dirección (`docs/originales/`) y se muestra tal como figura en ellos, sin etiquetas de validación en el portal público (el flujo de revisión sigue disponible en administración). El portal no presume vigencia, no inventa datos y deja explícito lo que falta (dirección exacta, horarios, textos institucionales).
 
 ## Requisitos
 
