@@ -14,7 +14,7 @@ export function HeroIlustracion() {
           <HeroCiudad className="max-h-[11rem] sm:max-h-[17rem] lg:max-h-none" />
         </CiudadInteractiva>
       </Paralaje>
-      <figcaption className="relative mt-1 text-right text-xs italic text-ink-soft">Ilustración conceptual · tocá las ventanas y los árboles</figcaption>
+      <figcaption className="relative mt-1 text-right text-xs italic text-ink-soft">Ilustración conceptual · tocá ventanas, techos y árboles</figcaption>
     </figure>
   );
 }

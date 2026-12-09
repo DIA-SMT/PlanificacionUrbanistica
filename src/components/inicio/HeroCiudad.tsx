@@ -11,7 +11,7 @@ import { PIEZAS_HERO, type CaminoHero, type PiezaHero } from "./hero-ciudad.dato
  * todavía está "bajo tierra", así sube entero, sin deformarse. Se respeta el orden de pintado del
  * paquete para que las oclusiones queden bien.
  *
- * Para jugar (CiudadInteractiva): cada fachada lleva encima sus cuadraditos (data-celda), transparentes
+ * Para jugar (CiudadInteractiva): cada fachada lleva encima sus cuadraditos y su techo (data-celda), transparentes
  * hasta que se los toca, y cada árbol (data-arbol) se puede poner verde. Las líneas de la grilla se pintan
  * después de las celdas, así siguen viéndose sobre el color.
  */
@@ -34,11 +34,19 @@ function rolDeArbol(caminos: CaminoHero[], c: CaminoHero, i: number): string | u
 function Caminos({ pieza, dibujar }: { pieza: PiezaHero; dibujar: boolean }) {
   const arbol = pieza.tipo === "arbol";
   const clase = (c: CaminoHero, i: number, animada: string) => (dibujar ? animada : arbol ? rolDeArbol(pieza.caminos, c, i) : undefined);
-  // Las celdas de las fachadas van entre los rellenos de las caras y las líneas de la grilla.
-  const celdas = pieza.tipo === "edificio" ? celdasDeEdificio(pieza) : [];
+  // Las celdas de las fachadas y el techo (el tercer relleno) van entre los rellenos de las caras y las
+  // líneas de la grilla, así el contorno sigue viéndose sobre el color.
+  const edificio = pieza.tipo === "edificio";
+  const celdas = edificio ? celdasDeEdificio(pieza) : [];
+  const techo = edificio ? pieza.caminos.filter((c) => c.relleno)[2] : undefined;
   const primerTrazo = pieza.caminos.findIndex((c) => c.trazo);
   return pieza.caminos.flatMap((c, i) => [
-    ...(i === primerTrazo ? celdas.map((puntos, j) => <polygon key={`celda-${j}`} points={puntos} data-celda="" className="eu-hc-celda" />) : []),
+    ...(i === primerTrazo
+      ? [
+          ...celdas.map((puntos, j) => <polygon key={`celda-${j}`} points={puntos} data-celda="" className="eu-hc-celda" />),
+          ...(techo ? [<path key="techo" d={techo.d} data-celda="" className="eu-hc-celda" />] : []),
+        ]
+      : []),
     c.relleno ? (
       <path key={i} d={c.d} fill={c.relleno} className={clase(c, i, "eu-hc-relleno")} />
     ) : (
