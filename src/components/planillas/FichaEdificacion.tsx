@@ -10,11 +10,11 @@ export const tituloHoja = (h: HojaEdificacion) => (h.tipo === "perfil" ? `Perfil
 export function FichaEdificacion({ hoja, compacta = false, encabezado = true }: { hoja: HojaEdificacion; compacta?: boolean; encabezado?: boolean }) {
   const params = parametrosDe(hoja);
   return (
-    <article className="rounded-[1.6rem] bg-white p-4 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
+    <article className="rounded-lg bg-white p-4 shadow-eu border border-trazo sm:p-6">
       {encabezado && (
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-extrabold text-ink">
+            <h2 className="text-xl eu-titular text-ink">
               <Link href={`/edificacion/${hoja.id}`} className="hover:text-primary hover:underline">
                 {tituloHoja(hoja)}
               </Link>
@@ -37,7 +37,7 @@ export function FichaEdificacion({ hoja, compacta = false, encabezado = true }: 
       )}
       <PlanillaTabla grid={hoja.grid} caption={`${tituloHoja(hoja)} — reproducción de la planilla original`} compacta={compacta} />
       {hoja.textosSueltos.length > 0 && (
-        <div className="mt-3 rounded-xl bg-canvas px-4 py-3 text-sm text-ink-soft">
+        <div className="mt-3 rounded-md bg-canvas px-4 py-3 text-sm text-ink-soft">
           <p className="font-bold text-ink">Cotas y textos del gráfico</p>
           <p className="mt-1">{hoja.textosSueltos.join(" · ")}</p>
         </div>

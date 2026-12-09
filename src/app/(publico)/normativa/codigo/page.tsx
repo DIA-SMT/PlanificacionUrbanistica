@@ -26,14 +26,14 @@ export default function CodigoPage() {
           <ol className="mt-2 grid gap-0.5 text-sm">
             {codigo.capitulos.map((c) => (
               <li key={c.numero}>
-                <a href={`#capitulo-${c.numero}`} className="flex gap-2 rounded-xl px-2.5 py-2 font-semibold text-ink hover:bg-tono-azul hover:text-primary">
+                <a href={`#capitulo-${c.numero}`} className="flex gap-2 rounded-md px-2.5 py-2 font-semibold text-ink hover:bg-tono-azul hover:text-primary">
                   <span className="w-7 shrink-0 font-extrabold text-primary">{c.numero}</span>
                   <span className="line-clamp-2">{c.titulo}</span>
                 </a>
               </li>
             ))}
             <li>
-              <a href="#anexo" className="flex gap-2 rounded-xl px-2.5 py-2 font-semibold text-ink hover:bg-tono-azul hover:text-primary">
+              <a href="#anexo" className="flex gap-2 rounded-md px-2.5 py-2 font-semibold text-ink hover:bg-tono-azul hover:text-primary">
                 <span className="w-7 shrink-0 font-extrabold text-primary">+</span> Anexo de ordenanzas
               </a>
             </li>
@@ -41,7 +41,7 @@ export default function CodigoPage() {
         </nav>
         <div className="grid gap-6">
           {codigo.introduccion.length > 0 && (
-            <details className="rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
+            <details className="rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
               <summary className="cursor-pointer text-lg font-extrabold text-ink">Introducción al texto ordenado</summary>
               <div className="mt-3">
                 <TextoOficial parrafos={codigo.introduccion} />
@@ -51,11 +51,11 @@ export default function CodigoPage() {
           {codigo.capitulos.map((c) => {
             const arts = codigo.articulos.filter((a) => a.capitulo === c.numero);
             return (
-              <section key={c.numero} id={`capitulo-${c.numero}`} className="scroll-mt-28 rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
-                <p className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.14em] text-primary">
-                  <span className="leaf h-3 w-5" aria-hidden /> Capítulo {c.numero}
+              <section key={c.numero} id={`capitulo-${c.numero}`} className="scroll-mt-28 rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+                <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-accion">
+                  Capítulo {c.numero}
                 </p>
-                <h2 className="mt-1 text-xl font-extrabold leading-snug text-ink">{c.titulo}</h2>
+                <h2 className="mt-1 text-xl eu-titular leading-snug text-ink">{c.titulo}</h2>
                 {c.preambulo && c.preambulo.length > 0 && (
                   <div className="mt-2 text-ink-soft">
                     <TextoOficial parrafos={c.preambulo} />
@@ -64,7 +64,7 @@ export default function CodigoPage() {
                 <ol className="mt-4 grid gap-1">
                   {arts.map((a) => (
                     <li key={a.numero}>
-                      <Link href={`/normativa/codigo/articulo-${a.numero}`} className="flex gap-3 rounded-xl px-3 py-2.5 hover:bg-canvas">
+                      <Link href={`/normativa/codigo/articulo-${a.numero}`} className="flex gap-3 rounded-md px-3 py-2.5 hover:bg-canvas">
                         <span className="w-16 shrink-0 font-extrabold text-primary">Art. {a.numero}.º</span>
                         <span className="font-semibold text-ink">{a.titulo}</span>
                       </Link>
@@ -74,12 +74,12 @@ export default function CodigoPage() {
               </section>
             );
           })}
-          <section id="anexo" className="scroll-mt-28 rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
-            <h2 className="text-xl font-extrabold text-ink">Anexo de ordenanzas</h2>
+          <section id="anexo" className="scroll-mt-28 rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+            <h2 className="text-xl eu-titular text-ink">Anexo de ordenanzas</h2>
             <ul className="mt-3 grid gap-1">
               {codigo.anexos.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/normativa/ordenanzas/${o.id}`} className="block rounded-xl px-3 py-2.5 font-semibold text-ink hover:bg-canvas">
+                  <Link href={`/normativa/ordenanzas/${o.id}`} className="block rounded-md px-3 py-2.5 font-semibold text-ink hover:bg-canvas">
                     Ordenanza N.º {o.numero}
                   </Link>
                 </li>

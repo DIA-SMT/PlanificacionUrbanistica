@@ -111,11 +111,11 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
   const alternarCompleta = () => (document.fullscreenElement ? document.exitFullscreen() : marco.current?.requestFullscreen?.());
   const cuadrantes = vistas.filter((v) => v.grupo === "cuadrante");
   const hermanos = vista.grupo === "sector" ? vistas.filter((v) => v.padre === vista.padre) : vistas.filter((v) => v.padre === vista.id);
-  const chip = (activo: boolean) => `inline-flex min-h-10 items-center rounded-full px-4 text-sm font-bold transition ${activo ? "bg-primary text-white" : "border border-line bg-white text-ink hover:border-primary/40"}`;
+  const chip = (activo: boolean) => `inline-flex min-h-10 items-center rounded-md px-4 text-sm font-bold transition ${activo ? "bg-accion text-white" : "border border-trazo bg-white text-tinta hover:border-accion"}`;
 
   return (
     // `isolate`: las capas de Leaflet (z-index 400–1000) quedan contenidas y no tapan el encabezado fijo.
-    <div ref={marco} className="isolate flex flex-col overflow-hidden rounded-[1.6rem] bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+    <div ref={marco} className="isolate flex flex-col overflow-hidden rounded-lg bg-white shadow-eu border border-trazo">
       <div className="flex flex-wrap items-center gap-2 border-b border-line p-3">
         <button type="button" className={chip(vista.grupo === "general")} aria-pressed={vista.grupo === "general"} onClick={() => setVistaId("general")}>
           Ciudad
@@ -150,7 +150,7 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
           )}
           <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Sectores</span>
           {hermanos.map((s, i) => (
-            <button key={s.id} type="button" aria-label={s.titulo} aria-pressed={s.id === vista.id} onClick={() => setVistaId(s.id)} className={`grid size-9 place-items-center rounded-full text-sm font-bold ${s.id === vista.id ? "bg-primary text-white" : "bg-white text-ink ring-1 ring-line hover:ring-primary/50"}`}>
+            <button key={s.id} type="button" aria-label={s.titulo} aria-pressed={s.id === vista.id} onClick={() => setVistaId(s.id)} className={`grid size-9 place-items-center rounded-md text-sm font-bold ${s.id === vista.id ? "bg-primary text-white" : "bg-white text-ink border border-trazo hover:ring-primary/50"}`}>
               {i + 1}
             </button>
           ))}
@@ -160,7 +160,7 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
       <div className="relative">
         <div ref={cont} role="application" aria-label={`Visor del plano: ${vista.titulo}. Usá las teclas + y − para acercar y las flechas para desplazarte.`} className={`w-full bg-canvas ${completa ? "h-[calc(100vh-11rem)]" : "h-[68vh] min-h-[26rem]"}`} />
         {panel && (
-          <div className="absolute right-3 top-3 z-[1000] w-[min(20rem,calc(100%-1.5rem))] rounded-2xl bg-white p-4 text-sm shadow-[var(--shadow-lift)] ring-1 ring-line/70">
+          <div className="absolute right-3 top-3 z-[1000] w-[min(20rem,calc(100%-1.5rem))] rounded-md bg-white p-4 text-sm shadow-[var(--shadow-lift)] border border-trazo">
             <p className="font-extrabold text-ink">Capas</p>
             <label className="mt-2 flex items-center gap-2 font-semibold text-ink">
               <input type="checkbox" checked readOnly disabled className="size-4 accent-primary" /> Lámina original (imagen)

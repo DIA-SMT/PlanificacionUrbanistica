@@ -47,7 +47,7 @@ export default async function DocumentoPage({ params }: Props) {
       <Container className="grid gap-6 pt-8 lg:grid-cols-[1fr_20rem]">
         <div className="grid content-start gap-6">
           {esPdf ? (
-            <div className="overflow-hidden rounded-[1.6rem] bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+            <div className="overflow-hidden rounded-lg bg-white shadow-eu border border-trazo">
               <iframe src={`${d.descarga}?ver=1`} title={`Visor del documento: ${d.titulo}`} className="h-[75vh] w-full" loading="lazy" />
               <p className="border-t border-line px-4 py-3 text-sm text-ink-soft">
                 Si tu navegador no muestra el PDF, <a href={d.descarga} className="font-bold text-primary hover:underline">descargalo</a> o abrilo en el <Link href="/mapa" className="font-bold text-primary hover:underline">visor de planos</Link>.
@@ -88,7 +88,7 @@ export default async function DocumentoPage({ params }: Props) {
         </div>
         <aside className="grid content-start gap-4">
           <div className={tarjeta}>
-            <h2 className="font-extrabold text-ink">Datos del documento</h2>
+            <h2 className="eu-titular text-ink">Datos del documento</h2>
             <dl className="mt-3 grid gap-2.5 text-sm">
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">Archivo</dt>
@@ -105,7 +105,7 @@ export default async function DocumentoPage({ params }: Props) {
             </dl>
           </div>
           <nav className={tarjeta} aria-label="Contenido digitalizado de este documento">
-            <h2 className="font-extrabold text-ink">En el portal</h2>
+            <h2 className="eu-titular text-ink">En el portal</h2>
             <ul className="mt-2 grid gap-1.5">
               {(ENLACES[d.id] ?? []).map((e) => (
                 <li key={e.href}>

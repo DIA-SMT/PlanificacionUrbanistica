@@ -30,9 +30,8 @@ export default function UsosPage() {
         </Suspense>
 
         <section aria-labelledby="simbologia-title" className="mt-12 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-[1.6rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-line/70">
-            <h2 id="simbologia-title" className="text-xl font-extrabold text-ink">
-              <span className="leaf mr-3 align-middle" aria-hidden />
+          <div className="rounded-lg bg-white p-6 shadow-eu border border-trazo">
+            <h2 id="simbologia-title" className="text-xl eu-titular text-ink">
               Cómo leer los símbolos
             </h2>
             <p className="mt-2 text-sm text-ink-soft">Simbología general, tal como figura al pie de las planillas. Cada hoja puede sumar llamadas propias, que se muestran en la ficha de la actividad.</p>
@@ -53,7 +52,7 @@ export default function UsosPage() {
               <strong>Distritos sin columna.</strong> {fuera.map((d) => d.codigo).join(", ")} no figuran en las planillas de usos: sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección (Art. 20.º).
             </Aviso>
             <Aviso>{AVISO_ORIENTATIVO} El resultado de esta consulta no es una factibilidad de uso.</Aviso>
-            <blockquote className="texto-oficial rounded-2xl border-l-4 border-primary bg-white p-5 text-sm text-ink ring-1 ring-line/70">
+            <blockquote className="texto-oficial rounded-md border-l-4 border-primary bg-white p-5 text-sm text-ink border border-trazo">
               <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">Texto oficial — introducción a las planillas</p>
               <p>{usos.introduccion}</p>
             </blockquote>

@@ -36,7 +36,7 @@ export default async function NormativaPage({ searchParams }: Props) {
     <>
       <PageHeader eyebrow="Normativa" title="Biblioteca normativa" description="El texto del Código de Planeamiento Urbano, sus ordenanzas anexas y los documentos originales entregados por la Dirección, con búsqueda en el texto completo." />
       <Container className="pt-8">
-        <form action="/normativa" role="search" className="rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
+        <form action="/normativa" role="search" className="rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
           <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_auto]">
             <label className="grid gap-1">
               <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Buscar en el texto</span>
@@ -73,7 +73,7 @@ export default async function NormativaPage({ searchParams }: Props) {
         {filtrando && (
           <section aria-labelledby="res-title" className="pt-8">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 id="res-title" className="text-lg font-extrabold text-ink" role="status">
+              <h2 id="res-title" className="text-lg eu-titular text-ink" role="status">
                 {resultados.length} resultado{resultados.length === 1 ? "" : "s"}
                 {q ? ` para “${q}”` : ""}
               </h2>
@@ -88,7 +88,7 @@ export default async function NormativaPage({ searchParams }: Props) {
             ) : (
               <ul className="grid gap-3">
                 {resultados.slice(0, 60).map((r) => (
-                  <li key={r.href} className="rounded-2xl bg-white p-4 shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+                  <li key={r.href} className="rounded-md bg-white p-4 shadow-eu border border-trazo">
                     <p className="text-xs font-bold uppercase tracking-wide text-primary">{ROTULO[r.tipo]}</p>
                     <Link href={r.href} className="mt-0.5 block font-bold text-ink hover:text-primary hover:underline">
                       {r.titulo}
@@ -107,8 +107,8 @@ export default async function NormativaPage({ searchParams }: Props) {
           <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {codigo.capitulos.map((c) => (
               <li key={c.numero}>
-                <Link href={`/normativa/codigo#capitulo-${c.numero}`} className="flex h-full gap-3 rounded-2xl bg-white p-4 ring-1 ring-line/70 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-tono-azul text-sm font-extrabold text-tono-azul-fg">{c.numero}</span>
+                <Link href={`/normativa/codigo#capitulo-${c.numero}`} className="flex h-full gap-3 rounded-md bg-white p-4 border border-trazo eu-tarjeta">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md border border-trazo bg-marfil font-serif text-base font-semibold text-tinta">{c.numero}</span>
                   <span className="text-sm font-bold leading-snug text-ink">{c.titulo}</span>
                 </Link>
               </li>
@@ -123,7 +123,7 @@ export default async function NormativaPage({ searchParams }: Props) {
               const ref = codigo.anexoIndice.find((l) => l.replace(/\./g, "").includes(o.numero));
               return (
                 <li key={o.id}>
-                  <Link href={`/normativa/ordenanzas/${o.id}`} className="flex h-full flex-col gap-1 rounded-2xl bg-white p-4 ring-1 ring-line/70 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
+                  <Link href={`/normativa/ordenanzas/${o.id}`} className="flex h-full flex-col gap-1 rounded-md bg-white p-4 border border-trazo eu-tarjeta">
                     <span className="font-extrabold text-ink">Ordenanza N.º {o.numero}</span>
                     {ref && <span className="text-sm text-ink-soft">{ref.replace(/[.…]{2,}.*$/, "").replace(/^Ordenanza N°\s*[\d./]+\s*/i, "").replace(/^[–-]\s*/, "")}</span>}
                   </Link>
@@ -137,14 +137,14 @@ export default async function NormativaPage({ searchParams }: Props) {
           <SectionHeading id="doc-title" eyebrow="Documentos" title="Documentos originales" description="Los archivos tal como los entregó la Dirección. Todo lo que muestra el portal sale de acá." />
           <ul className="grid gap-4 lg:grid-cols-3">
             {DOCUMENTOS.map((d) => (
-              <li key={d.id} className="flex flex-col rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+              <li key={d.id} className="flex flex-col rounded-lg bg-white p-5 shadow-eu border border-trazo">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary">
                     <FileText className="size-4" aria-hidden /> {d.tipo}
                   </span>
                   <VigenciaBadge vigencia={d.vigencia} />
                 </div>
-                <h3 className="mt-3 font-extrabold leading-snug text-ink">{d.titulo}</h3>
+                <h3 className="mt-3 eu-titular leading-snug text-ink">{d.titulo}</h3>
                 <p className="mt-1 text-xs font-semibold text-ink-soft">{d.version}</p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{d.descripcion}</p>
                 <div className="mt-4 flex flex-wrap gap-2">

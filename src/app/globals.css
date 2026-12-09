@@ -69,6 +69,20 @@ body:has(.eu) {
   background: var(--eu-marfil);
 }
 
+/* Todo el portal público usa el estilo Estudio urbano (el <main> del layout público lleva .eu):
+   los tokens anteriores apuntan a los nuevos, así las páginas interiores toman la misma paleta,
+   sombra y radios que la portada. El panel de administración no lleva .eu y no cambia. */
+.eu {
+  --smt-bg: var(--eu-marfil);
+  --smt-ink: var(--eu-tinta);
+  --smt-primary: var(--eu-accion);
+  --smt-amarillo: var(--eu-amarillo);
+  --smt-border: var(--eu-trazo);
+  --shadow-soft: var(--eu-sombra);
+  --shadow-lift: 0 14px 28px -20px rgb(9 36 74 / 0.45);
+  --radius-card: 0.5rem;
+}
+
 @theme inline {
   --color-institucional: var(--smt-institucional);
   --color-primary: var(--smt-primary);

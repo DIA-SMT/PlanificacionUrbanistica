@@ -38,7 +38,7 @@ export default async function HojaUsosPage({ params }: Props) {
         </div>
       </PageHeader>
       <Container className="pt-8">
-        <div className="overflow-x-auto rounded-2xl bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+        <div className="overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
           <table className="w-max min-w-full border-collapse text-xs">
             <caption className="sr-only">Planilla de usos del suelo, hoja {hoja.hoja}: actividades por distrito con los símbolos originales</caption>
             <thead>
@@ -91,8 +91,8 @@ export default async function HojaUsosPage({ params }: Props) {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <section aria-labelledby="ref-title" className="rounded-[1.6rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-line/70">
-            <h2 id="ref-title" className="text-lg font-extrabold text-ink">Referencias de la hoja (texto original)</h2>
+          <section aria-labelledby="ref-title" className="rounded-lg bg-white p-6 shadow-eu border border-trazo">
+            <h2 id="ref-title" className="text-lg eu-titular text-ink">Referencias de la hoja (texto original)</h2>
             <dl className="mt-3 grid gap-2.5 text-sm">
               {hoja.leyenda.map((l, i) => (
                 <div key={i} className="grid grid-cols-[5.5rem_1fr] gap-3">
@@ -102,8 +102,8 @@ export default async function HojaUsosPage({ params }: Props) {
               ))}
             </dl>
           </section>
-          <section aria-labelledby="notas-title" className="self-start rounded-[1.6rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-line/70">
-            <h2 id="notas-title" className="text-lg font-extrabold text-ink">Notas y ordenanzas modificatorias</h2>
+          <section aria-labelledby="notas-title" className="self-start rounded-lg bg-white p-6 shadow-eu border border-trazo">
+            <h2 id="notas-title" className="text-lg eu-titular text-ink">Notas y ordenanzas modificatorias</h2>
             {hoja.notas.length ? (
               <ul className="mt-3 grid gap-2 text-sm text-ink">
                 {hoja.notas.map((nota) => (

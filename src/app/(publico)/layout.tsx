@@ -11,7 +11,7 @@ export default function PublicoLayout({ children }: { children: React.ReactNode 
       </a>
       <BarraAtencion />
       <Header />
-      <main id="contenido" className="flex-1">
+      <main id="contenido" className="eu flex-1 text-tinta">
         {children}
       </main>
       <Footer />

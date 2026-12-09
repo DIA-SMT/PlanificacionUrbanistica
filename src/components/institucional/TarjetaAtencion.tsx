@@ -10,15 +10,15 @@ export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContact
   const direccion = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
   const destino = enlaceComoLlegar(info);
   return (
-    <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70 lg:grid-cols-[1fr_1.1fr]">
-      <div className="on-dark bg-[linear-gradient(160deg,var(--smt-institucional),var(--deco-azul))] p-7 text-white sm:p-10">
-        <p className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.14em]">
-          <span className="leaf h-3 w-5" aria-hidden /> Atención presencial
+    <div className="grid overflow-hidden rounded-lg bg-white shadow-eu border border-trazo lg:grid-cols-[1fr_1.1fr]">
+      <div className="on-dark bg-tinta p-7 text-white sm:p-10">
+        <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-amarillo-eu">
+          Atención presencial
         </p>
-        <p className="mt-5 flex items-start gap-3 text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-[2.1rem]">
-          <CalendarDays className="mt-1 size-8 shrink-0 text-amarillo" aria-hidden />
+        <p className="mt-5 flex items-start gap-3 font-serif text-[1.8rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[2.2rem]">
+          <CalendarDays className="mt-1 size-8 shrink-0 text-amarillo-eu" aria-hidden />
           <span>
-            Consultas presenciales: <span className="text-amarillo">{info.diasAtencion}</span>
+            Consultas presenciales: <span className="text-amarillo-eu">{info.diasAtencion}</span>
           </span>
         </p>
         <p className="mt-4 max-w-md leading-relaxed text-white/85">

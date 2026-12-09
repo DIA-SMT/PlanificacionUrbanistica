@@ -81,7 +81,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
 
   return (
     <div>
-      <div className="rounded-[1.6rem] bg-white p-4 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-6">
+      <div className="rounded-lg bg-white p-4 shadow-eu border border-trazo sm:p-6">
         <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr]">
           <label className="grid gap-1">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Actividad, rubro o palabra clave</span>
@@ -128,11 +128,11 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
               <X className="size-4" aria-hidden /> Limpiar
             </button>
           )}
-          <div className="ml-auto flex rounded-full bg-canvas p-1" role="group" aria-label="Tipo de vista">
-            <button type="button" aria-pressed={vista === "simple"} onClick={() => { setVista("simple"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-bold ${vista === "simple" ? "bg-white text-primary shadow-[var(--shadow-soft)]" : "text-ink-soft"}`}>
+          <div className="ml-auto flex rounded-md border border-trazo bg-white p-1" role="group" aria-label="Tipo de vista">
+            <button type="button" aria-pressed={vista === "simple"} onClick={() => { setVista("simple"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-[0.3rem] px-3 text-sm font-bold ${vista === "simple" ? "bg-tinta text-white" : "text-ink-soft"}`}>
               <LayoutList className="size-4" aria-hidden /> Vista simple
             </button>
-            <button type="button" aria-pressed={vista === "matriz"} onClick={() => { setVista("matriz"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-bold ${vista === "matriz" ? "bg-white text-primary shadow-[var(--shadow-soft)]" : "text-ink-soft"}`}>
+            <button type="button" aria-pressed={vista === "matriz"} onClick={() => { setVista("matriz"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-[0.3rem] px-3 text-sm font-bold ${vista === "matriz" ? "bg-tinta text-white" : "text-ink-soft"}`}>
               <Table2 className="size-4" aria-hidden /> Matriz técnica
             </button>
           </div>
@@ -156,8 +156,8 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
             const abiertaAhora = abierta === a.id;
             const r = distrito ? resultado(a, distrito) : null;
             return (
-              <li key={a.id} className="rounded-2xl bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70">
-                <button type="button" aria-expanded={abiertaAhora} onClick={() => setAbierta(abiertaAhora ? null : a.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl p-4 text-left transition hover:bg-canvas/60 sm:p-5">
+              <li key={a.id} className="rounded-md bg-white shadow-eu border border-trazo">
+                <button type="button" aria-expanded={abiertaAhora} onClick={() => setAbierta(abiertaAhora ? null : a.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-md p-4 text-left transition hover:bg-canvas/60 sm:p-5">
                   <span className="min-w-0 flex-1 basis-64">
                     <span className="block font-extrabold text-ink">{a.nombre}</span>
                     <span className="block text-sm text-ink-soft">{[a.categoria, a.rubro].filter(Boolean).join(" · ")}</span>
@@ -173,7 +173,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
                       {columnas.map((c) => {
                         const res = clasificarUso(a.celdas[c.clave], h?.leyenda ?? []);
                         return (
-                          <li key={c.clave} className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 ${distrito && c.distritos.includes(distrito) ? "ring-2 ring-primary" : ""} ${COLOR[res.estado]}`}>
+                          <li key={c.clave} className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 ${distrito && c.distritos.includes(distrito) ? "ring-2 ring-primary" : ""} ${COLOR[res.estado]}`}>
                             <span className="font-bold">{c.etiqueta}</span>
                             <span className="text-right text-xs font-semibold">{res.estado === "permitido" ? "Permitido (*)" : res.estado === "condicionado" ? `Condicionado: ${res.valor}` : "Sin símbolo"}</span>
                           </li>
@@ -195,7 +195,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
                       </div>
                     </dl>
                     {h && h.leyenda.length > 0 && (
-                      <details className="mt-4 rounded-xl bg-canvas px-4 py-3 text-sm">
+                      <details className="mt-4 rounded-md bg-canvas px-4 py-3 text-sm">
                         <summary className="cursor-pointer font-bold text-ink">Referencias y notas de la hoja {a.hoja}/63</summary>
                         <ul className="mt-2 grid gap-1.5 text-ink-soft">
                           {h.leyenda.map((l, i) => (
@@ -225,7 +225,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
           })}
         </ul>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+        <div className="mt-6 overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
           <table className="w-max min-w-full border-collapse text-xs">
             <caption className="sr-only">Matriz de usos del suelo por distrito con los símbolos originales de las planillas</caption>
             <thead>

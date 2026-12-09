@@ -41,10 +41,10 @@ export default async function HojaEdificacionPage({ params }: Props) {
         <FichaEdificacion hoja={hoja} encabezado={false} />
         {params_.length > 0 && (
           <section aria-labelledby="param-title" className="mt-8">
-            <h2 id="param-title" className="text-lg font-extrabold text-ink">Parámetros que trae esta planilla</h2>
+            <h2 id="param-title" className="text-lg eu-titular text-ink">Parámetros que trae esta planilla</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {params_.map((p) => (
-                <li key={p.clave} className="rounded-2xl bg-white p-4 ring-1 ring-line/70">
+                <li key={p.clave} className="rounded-md bg-white p-4 border border-trazo">
                   <p className="font-bold text-ink">{p.nombre}</p>
                   <p className="mt-1 text-sm text-ink-soft">{p.sencillo}</p>
                   {p.articulo && (
@@ -60,7 +60,7 @@ export default async function HojaEdificacionPage({ params }: Props) {
         )}
         {relacionadas.length > 0 && (
           <section aria-labelledby="rel-title" className="mt-8">
-            <h2 id="rel-title" className="text-lg font-extrabold text-ink">Hojas relacionadas</h2>
+            <h2 id="rel-title" className="text-lg eu-titular text-ink">Hojas relacionadas</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {relacionadas.map((h) => (
                 <li key={h.id}>

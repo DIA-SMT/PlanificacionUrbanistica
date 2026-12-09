@@ -56,7 +56,7 @@ export default async function DistritoPage({ params }: Props) {
       </PageHeader>
       <Container className="grid gap-6 pt-8 lg:grid-cols-2">
         <section className={`${tarjeta} lg:col-span-2`} aria-labelledby="def-title">
-          <h2 id="def-title" className="flex items-center gap-2 text-xl font-extrabold text-ink">
+          <h2 id="def-title" className="flex items-center gap-2 text-xl eu-titular text-ink">
             <ScrollText className="size-5 text-primary" aria-hidden /> Qué dice el Código
           </h2>
           {articulo ? (
@@ -83,7 +83,7 @@ export default async function DistritoPage({ params }: Props) {
         </section>
 
         <section className={tarjeta} aria-labelledby="usos-title">
-          <h2 id="usos-title" className="flex items-center gap-2 text-xl font-extrabold text-ink">
+          <h2 id="usos-title" className="flex items-center gap-2 text-xl eu-titular text-ink">
             <LayoutGrid className="size-5 text-primary" aria-hidden /> Usos del suelo
           </h2>
           {columna ? (
@@ -93,15 +93,15 @@ export default async function DistritoPage({ params }: Props) {
                 {columna.distritos.length > 1 ? `, compartida con ${columna.distritos.filter((x) => x !== d.codigo).join(", ")}` : ""}. De las {usos.actividades.length} actividades digitalizadas:
               </p>
               <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-2xl bg-finalizado-bg p-3">
+                <div className="rounded-md bg-finalizado-bg p-3">
                   <dd className="text-2xl font-extrabold text-finalizado">{conAsterisco}</dd>
                   <dt className="text-xs font-semibold text-finalizado">con “*” (permitido según la leyenda)</dt>
                 </div>
-                <div className="rounded-2xl bg-ejecucion-bg p-3">
+                <div className="rounded-md bg-ejecucion-bg p-3">
                   <dd className="text-2xl font-extrabold text-ejecucion">{conOtroValor}</dd>
                   <dt className="text-xs font-semibold text-ejecucion">con condición o llamada</dt>
                 </div>
-                <div className="rounded-2xl bg-canvas p-3">
+                <div className="rounded-md bg-canvas p-3">
                   <dd className="text-2xl font-extrabold text-ink">{sinSimbolo}</dd>
                   <dt className="text-xs font-semibold text-ink-soft">sin símbolo en la planilla</dt>
                 </div>
@@ -119,7 +119,7 @@ export default async function DistritoPage({ params }: Props) {
         </section>
 
         <section className={tarjeta} aria-labelledby="edif-title">
-          <h2 id="edif-title" className="flex items-center gap-2 text-xl font-extrabold text-ink">
+          <h2 id="edif-title" className="flex items-center gap-2 text-xl eu-titular text-ink">
             <Building2 className="size-5 text-primary" aria-hidden /> Edificación
           </h2>
           {hojas.length ? (

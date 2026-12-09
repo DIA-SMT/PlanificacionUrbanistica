@@ -79,7 +79,7 @@ export function Buscador({ autoFocus = false, variante = "panel" }: { autoFocus?
             className={
               estudio
                 ? "h-14 w-full rounded-md border border-trazo-fuerte bg-white pl-12 pr-[4.25rem] text-[1.02rem] text-tinta placeholder:text-ink-soft/80 focus:border-accion focus:outline-none focus:ring-2 focus:ring-accion/25"
-                : `w-full rounded-full border border-line bg-white pl-12 pr-5 text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 ${hero ? "h-14 text-[1.05rem] shadow-[var(--shadow-soft)]" : "h-12"}`
+                : `w-full rounded-md border border-trazo-fuerte bg-white pl-12 pr-5 text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 ${hero ? "h-14 text-[1.05rem] shadow-eu" : "h-12"}`
             }
           />
           {estudio && (
@@ -117,7 +117,7 @@ export function Buscador({ autoFocus = false, variante = "panel" }: { autoFocus?
       </p>
 
       {consulta.length >= 2 && (
-        <div className={`mt-3 max-h-[60vh] overflow-y-auto bg-white p-2 ${estudio ? "absolute inset-x-0 z-30 rounded-md border border-trazo shadow-[var(--shadow-lift)]" : `rounded-[1.25rem] ring-1 ring-line/70 ${hero ? "absolute inset-x-0 z-30 shadow-[var(--shadow-lift)]" : ""}`}`}>
+        <div className={`mt-3 max-h-[60vh] overflow-y-auto bg-white p-2 ${estudio ? "absolute inset-x-0 z-30 rounded-md border border-trazo shadow-[var(--shadow-lift)]" : `rounded-lg border border-trazo ${hero ? "absolute inset-x-0 z-30 shadow-[var(--shadow-lift)]" : ""}`}`}>
           {estado === "error" && <p className="px-3 py-4 text-sm text-pendiente">No pudimos buscar en este momento. Probá de nuevo.</p>}
           {!visibles && estado !== "error" && (
             <div className="grid gap-2 p-2" aria-hidden>
@@ -140,7 +140,7 @@ export function Buscador({ autoFocus = false, variante = "panel" }: { autoFocus?
               <ul>
                 {g.resultados.map((r) => (
                   <li key={r.href + r.titulo}>
-                    <Link href={r.href} onClick={registrar} className="block rounded-xl px-3 py-2 transition hover:bg-canvas">
+                    <Link href={r.href} onClick={registrar} className="block rounded-md px-3 py-2 transition hover:bg-canvas">
                       <span className="block font-bold text-ink">{r.titulo}</span>
                       {r.detalle && <span className="block text-sm text-ink-soft">{r.detalle}</span>}
                     </Link>

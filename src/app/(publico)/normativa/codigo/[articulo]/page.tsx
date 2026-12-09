@@ -49,7 +49,7 @@ export default async function ArticuloPage({ params }: Props) {
         </div>
       </PageHeader>
       <Container className="pt-8">
-        <article className="mx-auto max-w-4xl rounded-[1.6rem] bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-line/70 sm:p-9">
+        <article className="mx-auto max-w-4xl rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-9">
           <p className="mb-4 text-xs font-bold uppercase tracking-wide text-ink-soft">Texto oficial digitalizado</p>
           <TextoOficial parrafos={a.parrafos} />
           {a.tablas?.map((t, i) => (
