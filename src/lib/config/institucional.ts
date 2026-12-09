@@ -67,11 +67,26 @@ export async function getInfoInstitucional(): Promise<InfoInstitucional> {
 export function enlaceComoLlegar(info: InfoInstitucional): string | null {
   const c = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
   if (c) return `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
+  const calle = calleParaBuscar(info);
+  return calle ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(calle)}` : null;
+}
+
+/**
+ * Mapa embebido de Google Maps (sin clave de API) con el mismo criterio que "Cómo llegar": el punto
+ * confirmado o, si no hay, la dirección confirmada como texto. Sin dirección confirmada, null.
+ */
+export function mapaEmbebido(info: InfoInstitucional): string | null {
+  const c = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
+  const consulta = c ? `${c.lat},${c.lng}` : calleParaBuscar(info);
+  return consulta ? `https://www.google.com/maps?q=${encodeURIComponent(consulta)}&z=17&hl=es&output=embed` : null;
+}
+
+/** Calle y número de la dirección confirmada, sin piso ni aclaraciones entre paréntesis (lo que entiende el buscador). */
+function calleParaBuscar(info: InfoInstitucional): string | null {
   const d = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
   if (!d) return null;
-  // Para la búsqueda alcanzan calle y número: se quitan el piso y las aclaraciones entre paréntesis.
   const calle = d.replace(/\s*\(.*?\)/g, "").replace(/,?\s*\d+\s*\.?º?\s*piso\b.*$/i, "").trim();
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${calle}, San Miguel de Tucumán`)}`;
+  return `${calle}, San Miguel de Tucumán`;
 }
 
 export const AVISO_ORIENTATIVO = "La información brindada es orientativa y no sustituye la evaluación técnica ni los procedimientos administrativos correspondientes.";

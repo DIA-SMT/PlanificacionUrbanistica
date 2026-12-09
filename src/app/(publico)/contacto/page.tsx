@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MapPinned } from "lucide-react";
 import { TarjetaAtencion } from "@/components/institucional/TarjetaAtencion";
 import { Aviso, btn, Container, PageHeader, Pendiente, tarjeta } from "@/components/ui/primitivas";
-import { enlaceComoLlegar, getInfoInstitucional } from "@/lib/config/institucional";
+import { enlaceComoLlegar, getInfoInstitucional, mapaEmbebido } from "@/lib/config/institucional";
 import { leerNovedades } from "@/lib/supabase/contenidos";
 
 export const metadata: Metadata = {
@@ -17,6 +17,7 @@ export default async function ContactoPage() {
   const coords = info.coordenadas.estado === "confirmado" ? info.coordenadas.valor : null;
   const direccion = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
   const destino = enlaceComoLlegar(info);
+  const mapa = mapaEmbebido(info);
   return (
     <>
       <PageHeader eyebrow="Contacto" title="Atención y contacto" description={`${info.nombre} · ${info.dependencia} · ${info.municipio}`} />
@@ -38,23 +39,35 @@ export default async function ContactoPage() {
 
         <div className="grid gap-6 pt-8 lg:grid-cols-2">
           <section className={tarjeta} aria-labelledby="ubic-title">
-            <h2 id="ubic-title" className="flex items-center gap-2 text-xl font-extrabold text-ink">
+            <h2 id="ubic-title" className="flex items-center gap-2 text-xl eu-titular text-ink">
               <MapPinned className="size-5 text-primary" aria-hidden /> Cómo llegar
             </h2>
-            {coords ? (
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`} target="_blank" rel="noopener noreferrer" className={`${btn.azul} mt-4`}>
-                Abrir indicaciones
-              </a>
-            ) : direccion && destino ? (
+            {(coords || direccion) && destino ? (
               <div className="mt-4">
-                <p className="font-bold text-ink">{direccion}</p>
-                <p className="mt-1 text-sm text-ink-soft">San Miguel de Tucumán</p>
-                <a href={destino} target="_blank" rel="noopener noreferrer" className={`${btn.azul} mt-4`}>
-                  Buscar en Google Maps
-                </a>
+                {direccion && (
+                  <>
+                    <p className="font-bold text-ink">{direccion}</p>
+                    <p className="mt-1 text-sm text-ink-soft">San Miguel de Tucumán</p>
+                  </>
+                )}
+                {/* El mapa de Google ya trae su propio "Abrir en Maps" e indicaciones: el botón queda sólo si no hay mapa. */}
+                {mapa ? (
+                  <iframe
+                    src={mapa}
+                    title={`Mapa: ubicación de la ${info.nombre}`}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="mt-4 aspect-[4/3] w-full rounded-md border border-trazo bg-marfil sm:aspect-[16/10]"
+                  />
+                ) : (
+                  <a href={destino} target="_blank" rel="noopener noreferrer" className={`${btn.azul} mt-4`}>
+                    {coords ? "Abrir indicaciones" : "Abrir en Google Maps"}
+                  </a>
+                )}
               </div>
             ) : (
-              <div className="textura-plano mt-4 grid min-h-48 place-items-center rounded-2xl border border-dashed border-line bg-canvas p-6 text-center">
+              <div className="textura-plano mt-4 grid min-h-48 place-items-center rounded-md border border-dashed border-line bg-canvas p-6 text-center">
                 <div>
                   <p className="font-bold text-ink">{info.zona}</p>
                   <p className="mt-2">
@@ -66,7 +79,7 @@ export default async function ContactoPage() {
             )}
           </section>
           <section className={tarjeta} aria-labelledby="antes-title">
-            <h2 id="antes-title" className="text-xl font-extrabold text-ink">Antes de acercarte</h2>
+            <h2 id="antes-title" className="text-xl eu-titular text-ink">Antes de acercarte</h2>
             <ul className="mt-3 grid gap-3 text-[0.95rem] leading-relaxed text-ink-soft">
               <li>
                 <strong className="text-ink">Días de atención.</strong> Las consultas presenciales se atienden los {info.diasAtencion}. Este portal no gestiona turnos.
