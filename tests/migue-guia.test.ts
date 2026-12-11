@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { chunksGuia, entradaDeRuta, GUIA_PORTAL } from "@/lib/migue/guia-portal.mjs";
 import { clasificarIntencion } from "@/lib/migue/intencion";
-import { RESPUESTA_INTERNO, responder } from "@/lib/migue/responder";
+import { RESPUESTA_INTERNO, responder, validarGenerada } from "@/lib/migue/responder";
 
 const preguntar = (q: string, pagina?: string) => responder(q, { registrar: false, soloExtractivo: true, pagina });
 
@@ -87,6 +87,22 @@ describe("Migue — preguntas sobre el portal", () => {
   it("una página que no está en la guía no se usa como contexto", async () => {
     const r = await preguntar("¿qué puedo hacer acá?", "/admin/usuarios");
     for (const f of r.fuentes) expect(f.url).not.toMatch(/^\/admin/);
+  });
+});
+
+describe("Migue — validación de respuestas de la guía", () => {
+  const pasos = "DERIVAR: no\n\n1. Escribí el nombre de la calle.\n2. Tocá «Ver en el plano».";
+  it("sin citas implícitas, una respuesta sin citar se rechaza (consultas normativas)", () => {
+    expect(validarGenerada(pasos, 2)).toBeNull();
+  });
+  it("en la guía, una explicación sin citas se atribuye a la ficha de la sección", () => {
+    const v = validarGenerada(pasos, 2, [1]);
+    expect(v).toMatchObject({ derivar: false, citas: [1] });
+    expect(v!.respuesta.endsWith("[1]")).toBe(true);
+  });
+  it("las citas explícitas se siguen controlando", () => {
+    expect(validarGenerada("DERIVAR: no\nTocá «Limpiar» [5].", 2, [1])).toBeNull();
+    expect(validarGenerada("DERIVAR: no\nTocá «Limpiar» [2].", 2, [1])).toMatchObject({ citas: [2] });
   });
 });
 
