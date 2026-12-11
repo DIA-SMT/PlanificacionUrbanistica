@@ -21,7 +21,7 @@ export default function NomencladorPage() {
         </Suspense>
         <div className="mt-8 grid gap-3">
           <Aviso>
-            El nomenclador indica el cuadrante y el tramo de cada calle, <strong>no el distrito urbanístico</strong>. Una misma calle puede atravesar varios distritos: para ubicarlos, usá los planos de distritos.
+            El nomenclador indica el cuadrante y el tramo de cada calle, <strong>no el distrito urbanístico</strong>. Una misma calle puede atravesar varios distritos: con “Ver en el plano” abrís el plano de su cuadrante para identificar el de tu cuadra, y con “¿Qué se permite acá?” consultás qué actividades admite.
             {aRevisar > 0 ? ` ${aRevisar} registros tienen observaciones de digitalización para revisar.` : ""}
           </Aviso>
           <Fuente>Nomenclador de calles — Código de Planeamiento Urbano (presentación 2017), diapositivas 163 a 167</Fuente>

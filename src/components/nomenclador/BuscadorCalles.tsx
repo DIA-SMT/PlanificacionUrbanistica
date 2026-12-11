@@ -1,10 +1,12 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Download, Search, X } from "lucide-react";
+import { Download, ExternalLink, MapPinned, Search, X } from "lucide-react";
 import { btn, campo, EmptyState } from "@/components/ui/primitivas";
 import { coincide, normalizar, puntaje } from "@/lib/search/normalizar";
+import { planosDeCuadrante } from "@/lib/usos/ubicacion";
 
 export interface CalleFila {
   id: number;
@@ -17,6 +19,30 @@ export interface CalleFila {
 }
 
 const POR_PAGINA = 50;
+
+const NOMBRE_CUADRANTE: Record<string, string> = { NO: "Noroeste", NE: "Noreste", SE: "Sureste", SO: "Suroeste" };
+
+/** Enlaces al plano del cuadrante (o al general si no tiene) y a la consulta por ubicación. */
+function Ubicar({ calle }: { calle: CalleFila }) {
+  const planos = planosDeCuadrante(calle.cuadrante);
+  const enlaces = planos.length ? planos.map((p) => ({ href: `/mapa?vista=${p}`, texto: planos.length > 1 ? `Plano ${NOMBRE_CUADRANTE[p]}` : "Ver en el plano", titulo: `Plano del cuadrante ${NOMBRE_CUADRANTE[p]}` })) : [{ href: "/mapa", texto: "Ver el mapa", titulo: "Plano general de la ciudad" }];
+  return (
+    <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      {enlaces.map((e) => (
+        <a key={e.href} href={e.href} target="_blank" rel="noopener" title={e.titulo} className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
+          {e.texto}
+          <ExternalLink className="size-3.5" aria-hidden />
+          <span className="sr-only"> de {calle.nombre} (se abre en otra pestaña)</span>
+        </a>
+      ))}
+      <Link href={`/uso-del-suelo/ubicacion?calle=${calle.id}#paso-actividad`} className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
+        <MapPinned className="size-3.5" aria-hidden />
+        ¿Qué se permite acá?
+        <span className="sr-only"> ({calle.nombre})</span>
+      </Link>
+    </span>
+  );
+}
 
 const csv = (filas: CalleFila[]) =>
   "﻿" + ["Nombre;Código;Cuadrante;Tramo;Tipo", ...filas.map((c) => [c.nombre, c.codigo, c.cuadrante, c.tramo, c.tipo].map((v) => `"${v.replace(/"/g, '""')}"`).join(";"))].join("\r\n");
@@ -141,8 +167,8 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
       ) : (
         <>
           <div className="mt-6 overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
-            <table className="w-full min-w-[40rem] border-collapse text-sm">
-              <caption className="sr-only">Nomenclador de calles: nombre, código, cuadrante, tramo y tipo</caption>
+            <table className="w-full min-w-[52rem] border-collapse text-sm">
+              <caption className="sr-only">Nomenclador de calles: nombre, código, cuadrante, tramo, tipo y enlaces para ubicarla</caption>
               <thead>
                 <tr className="bg-canvas text-left text-xs font-bold uppercase tracking-wide text-ink-soft">
                   <th scope="col" className="px-4 py-3">Nombre</th>
@@ -150,6 +176,7 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
                   <th scope="col" className="px-4 py-3">Cuadrante</th>
                   <th scope="col" className="px-4 py-3">Tramo</th>
                   <th scope="col" className="px-4 py-3">Tipo</th>
+                  <th scope="col" className="px-4 py-3">Ubicación</th>
                 </tr>
               </thead>
               <tbody>
@@ -160,6 +187,9 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
                     <td className="px-4 py-2.5 text-ink">{c.cuadrante || <span aria-label="Sin dato">—</span>}</td>
                     <td className="px-4 py-2.5 text-ink-soft">{c.tramo || <span aria-label="Sin dato">—</span>}</td>
                     <td className="px-4 py-2.5 text-ink-soft">{c.tipo || <span aria-label="Sin dato">—</span>}</td>
+                    <td className="px-4 py-1.5">
+                      <Ubicar calle={c} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
