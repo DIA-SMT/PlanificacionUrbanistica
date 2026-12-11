@@ -1,6 +1,6 @@
 // Tipos compartidos de Migue Urbanístico (asistente institucional con RAG).
 
-export type TipoChunk = "articulo" | "ordenanza" | "actividad" | "hoja_usos" | "usos_general" | "planilla" | "planillas_indice" | "distrito" | "circular" | "institucional" | "calle";
+export type TipoChunk = "articulo" | "ordenanza" | "actividad" | "hoja_usos" | "usos_general" | "planilla" | "planillas_indice" | "distrito" | "circular" | "institucional" | "calle" | "guia";
 
 export interface FuenteChunk {
   /** Título del documento institucional de origen. */

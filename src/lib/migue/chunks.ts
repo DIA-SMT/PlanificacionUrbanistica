@@ -4,6 +4,7 @@ import { circular, codigo, distritos, hojasEdificacion, usos } from "@/lib/data"
 import { DOCUMENTOS } from "@/lib/data/fuentes";
 import { INFO_POR_DEFECTO, type InfoInstitucional } from "@/lib/config/institucional";
 import { construirChunks, FUENTES_BASE } from "./chunks-base.mjs";
+import { chunksGuia } from "./guia-portal.mjs";
 import type { Chunk, FuentesBase } from "./tipos";
 
 /** Metadatos de documentos tomados de la lista oficial de fuentes (con respaldo si cambia algún id). */
@@ -55,7 +56,8 @@ export function getChunks(): Chunk[] {
     const inst = chunkInstitucional();
     // Palabras con las que la gente pregunta por la oficina, para que la búsqueda léxica la encuentre.
     inst.contenido += "\nConsultas: dónde queda la oficina, dónde funciona, cómo llegar, ubicación, horario de atención, teléfono, correo, mail, contacto, turnos.";
-    cache = [...base, inst];
+    // La guía de uso del portal también se indexa: "¿dónde descargo las planillas?" la encuentra sin regla especial.
+    cache = [...base, ...(chunksGuia() as Chunk[]), inst];
   }
   return cache;
 }

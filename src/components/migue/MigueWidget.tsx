@@ -173,7 +173,7 @@ export function MigueWidget() {
     setCargando(true);
     cargandoRef.current = true;
     try {
-      const res = await fetch("/api/migue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, historial }) });
+      const res = await fetch("/api/migue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, historial, pagina: pathname }) });
       const data: unknown = await res.json().catch(() => null);
       const d = (data ?? {}) as { respuesta?: string; fuentes?: Fuente[]; derivar?: boolean; aviso?: string; error?: string };
       if (typeof d.aviso === "string" && d.aviso) setAviso(d.aviso);
@@ -190,7 +190,7 @@ export function MigueWidget() {
       cargandoRef.current = false;
       campoRef.current?.focus();
     }
-  }, []);
+  }, [pathname]);
 
   // Apertura desde el header, la home o cualquier <AbrirMigue />.
   useEffect(() => {

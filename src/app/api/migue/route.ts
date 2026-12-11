@@ -1,5 +1,5 @@
 // API de Migue Urbanístico.
-//   POST /api/migue  { pregunta, historial? }  →  { respuesta, fuentes, modo, derivar, aviso }
+//   POST /api/migue  { pregunta, historial?, pagina? }  →  { respuesta, fuentes, modo, derivar, aviso }
 //   GET  /api/migue                            →  { habilitado, avatar }
 // No se guarda la IP ni datos personales: la IP sólo se usa en memoria para limitar el abuso.
 import { existsSync } from "node:fs";
@@ -20,6 +20,14 @@ const Cuerpo = z.object({
     .array(z.object({ rol: z.enum(["usuario", "migue"]), texto: z.string().trim().min(1).max(1500) }))
     .max(8)
     .optional(),
+  // Ruta pública en la que está la persona (para "¿cómo uso esta sección?"). Sólo se usa para elegir la guía
+  // de esa página; una ruta que no está en la guía se ignora.
+  pagina: z
+    .string()
+    .max(200)
+    .regex(/^\/[\w\-/]*$/)
+    .optional()
+    .catch(undefined),
 });
 
 // 12 consultas cada 5 minutos por IP (ver la advertencia sobre multi-instancia en src/lib/migue/limite.ts).
@@ -85,7 +93,7 @@ export async function POST(request: Request) {
       return error("El asistente Migue no está disponible en este momento. Podés consultar la normativa en el portal o comunicarte con la Dirección.", 503);
     }
 
-    return json(await responder(datos.data.pregunta, { historial: datos.data.historial }));
+    return json(await responder(datos.data.pregunta, { historial: datos.data.historial, pagina: datos.data.pagina }));
   } catch (e) {
     // El detalle queda en el log del servidor; al público sólo le llega un mensaje genérico.
     console.error("[migue] error al responder:", e instanceof Error ? e.message : e);
