@@ -18,6 +18,17 @@ export default async function ContactoPage() {
   const direccion = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
   const destino = enlaceComoLlegar(info);
   const mapa = mapaEmbebido(info);
+  // Los datos de la Circular N.º 01 quedaron viejos: el aviso dice cuáles ya confirmó la Dirección.
+  const hayTelefono = info.telefono.estado === "confirmado" && Boolean(info.telefono.valor);
+  const hayCorreo = info.email.estado === "confirmado" && Boolean(info.email.valor);
+  const avisoContacto =
+    hayTelefono && hayCorreo
+      ? { titulo: "Teléfono y correo.", texto: "Usá los de esta página: los de la Circular N.º 01 no están actualizados." }
+      : hayCorreo
+        ? { titulo: "Correo.", texto: "Escribí al correo de esta página: el de la Circular N.º 01 no está actualizado. Por ahora no hay un teléfono habilitado." }
+        : hayTelefono
+          ? { titulo: "Teléfono.", texto: "Llamá al teléfono de esta página: el de la Circular N.º 01 no está actualizado. El correo de la Dirección todavía está pendiente." }
+          : { titulo: "Teléfono y correo.", texto: "Todavía están pendientes de confirmación; los de la Circular N.º 01 no están actualizados." };
   return (
     <>
       <PageHeader eyebrow="Contacto" title="Atención y contacto" description={`${info.nombre} · ${info.dependencia} · ${info.municipio}`} />
@@ -95,7 +106,7 @@ export default async function ContactoPage() {
                 <strong className="text-ink">El sellado se paga en otro lugar:</strong> {info.sellado.organismo}, {info.sellado.direccion}.
               </li>
               <li>
-                <strong className="text-ink">Teléfono y correo</strong> figuran en la Circular N.º 01; la Dirección todavía no los confirmó para este portal.
+                <strong className="text-ink">{avisoContacto.titulo}</strong> {avisoContacto.texto}
               </li>
             </ul>
           </section>
