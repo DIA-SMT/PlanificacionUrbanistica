@@ -12,7 +12,9 @@ export const metadata: Metadata = {
 
 const FUENTE_CODIGO = "Código de Planeamiento Urbano (presentación 2017)";
 
-export default function MapaPage() {
+type Props = { searchParams: Promise<{ vista?: string }> };
+
+export default async function MapaPage({ searchParams }: Props) {
   const dim = (media: string) => medios[media] ?? { w: 1000, h: 1000 };
   const vistas: VistaPlano[] = [
     { id: "general", titulo: planoGeneral.titulo, grupo: "general", url: urlPlano(planoGeneral.media), ...dim(planoGeneral.media), zonas: [], fuente: `${FUENTE_CODIGO}, diapositiva ${planoGeneral.slide}`, fecha: "sin fecha en la lámina", descarga: "/api/documentos/codigo-2017" },
@@ -50,11 +52,15 @@ export default function MapaPage() {
   const base = medios["plano-base-2023"];
   if (base?.archivo) vistas.push({ id: "base", titulo: "Plano base de la ciudad", grupo: "base", url: `/planos/${base.archivo}`, w: base.w, h: base.h, zonas: [], fuente: "Plano base (lámina de AutoCAD)", fecha: "octubre de 2023", descarga: "/api/documentos/plano-base-2023" });
 
+  const { vista } = await searchParams;
+  // ?vista=NO abre directo un cuadrante (lo usa la consulta por ubicación).
+  const inicial = vista && vistas.some((v) => v.id === vista) ? vista : "general";
+
   return (
     <>
       <PageHeader eyebrow="Mapa urbanístico" title="Planos de distritos de la ciudad" description="Recorré los planos oficiales por cuadrante y sector, o abrí el plano base de 2023. Son las láminas originales, sin alterar." />
       <Container className="pt-6">
-        <VisorPlanos vistas={vistas} inicial="general" capasPdf={base?.capasPdf ?? []} />
+        <VisorPlanos key={inicial} vistas={vistas} inicial={inicial} capasPdf={base?.capasPdf ?? []} />
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <div className="grid content-start gap-3">
             <Aviso tipo="advertencia">

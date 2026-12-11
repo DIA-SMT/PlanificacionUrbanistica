@@ -3,10 +3,11 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, LayoutList, Search, Table2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutList, MapPinned, Search, Table2, X } from "lucide-react";
 import type { Actividad, CategoriaUso, ColumnaUso, EntradaLeyenda } from "@/lib/data/types";
 import { coincide } from "@/lib/search/normalizar";
-import { clasificarUso, explicarRequerimiento, type EstadoUso } from "@/lib/usos/clasificar";
+import { clasificarUso, explicarRequerimiento } from "@/lib/usos/clasificar";
+import { COLOR_USO as COLOR, PastillaUso as Pastilla } from "@/components/usos/PastillaUso";
 import { Aviso, btn, campo, EmptyState } from "@/components/ui/primitivas";
 
 export interface HojaResumen {
@@ -24,23 +25,6 @@ interface Props {
   hojas: HojaResumen[];
   /** Distritos sin columna en las planillas (requieren evaluación). */
   fueraDePlanilla: { codigo: string; nombre: string }[];
-}
-
-const COLOR: Record<EstadoUso, string> = {
-  permitido: "bg-finalizado-bg text-finalizado",
-  condicionado: "bg-ejecucion-bg text-ejecucion",
-  sin_simbolo: "bg-canvas text-ink-soft",
-  requiere_evaluacion: "bg-especial-bg text-especial",
-  sin_informacion: "bg-canvas text-ink-soft",
-};
-
-function Pastilla({ estado, children }: { estado: EstadoUso; children: React.ReactNode }) {
-  return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${COLOR[estado]}`}>
-      <span className="size-1.5 rounded-full bg-current" aria-hidden />
-      {children}
-    </span>
-  );
 }
 
 const POR_PAGINA = { simple: 15, matriz: 40 };
@@ -218,6 +202,9 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
                         Ver la hoja completa
                       </Link>
                     </p>
+                    <Link href={`/uso-del-suelo/ubicacion?actividad=${a.id}#paso-ubicacion`} className={`${btn.suave} mt-4`}>
+                      <MapPinned className="size-4" aria-hidden /> ¿Se permite en mi ubicación?
+                    </Link>
                   </div>
                 )}
               </li>

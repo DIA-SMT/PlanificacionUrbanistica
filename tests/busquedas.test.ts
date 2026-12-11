@@ -56,6 +56,14 @@ describe("buscador global", () => {
     expect(categorias("factibilidad")).toContain("Trámites");
   });
 
+  it("una actividad lleva a la consulta por ubicación con esa actividad elegida", () => {
+    const g = buscar("consultorio").find((x) => x.categoria === "Actividades");
+    expect(g?.resultados.length).toBeGreaterThan(0);
+    for (const r of g!.resultados) expect(r.href).toMatch(/^\/uso-del-suelo\/ubicacion\?actividad=u\d+-\d+#paso-ubicacion$/);
+    const t = buscar("dónde se permite").find((x) => x.categoria === "Trámites");
+    expect(t?.resultados.map((r) => r.href)).toContain("/uso-del-suelo/ubicacion");
+  });
+
   it("agrupa por categoría y respeta el máximo por grupo", () => {
     for (const g of buscar("de", 3)) {
       expect(g.resultados.length).toBeLessThanOrEqual(3);

@@ -25,6 +25,7 @@ export const NAV_GRUPOS: EntradaNav[] = [
     grupo: "Consultas urbanísticas",
     items: [
       { href: "/uso-del-suelo", label: "Usos del suelo", detalle: "Actividades por distrito" },
+      { href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?", detalle: "Actividad, calle y distrito en tres pasos" },
       { href: "/edificacion", label: "Indicadores de edificación", detalle: "Alturas, retiros, tipologías y perfiles" },
     ],
   },

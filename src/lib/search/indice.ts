@@ -26,6 +26,13 @@ const TRAMITES: Entrada[] = [
     href: "/tramites/factibilidad-comercial",
     extra: "abrir comercio local negocio habilitacion requisitos documentacion nota sellado traslado transferencia titularidad",
   },
+  {
+    categoria: "Trámites",
+    titulo: "¿Se permite mi actividad en esta ubicación?",
+    detalle: "Elegí la actividad, ubicá tu calle en el plano y consultá el distrito.",
+    href: "/uso-del-suelo/ubicacion",
+    extra: "donde se permite ubicacion zona direccion distrito local plano puedo poner abrir instalar",
+  },
   { categoria: "Trámites", titulo: "Atención presencial y contacto", detalle: "Días de consulta, ubicación, teléfono y correo.", href: "/contacto", extra: "horarios direccion telefono correo turnos donde queda" },
 ];
 
@@ -35,7 +42,7 @@ function construir(): Entrada[] {
   const e: Entrada[] = [...TRAMITES];
   for (const c of calles) e.push({ categoria: "Calles", titulo: c.nombre, detalle: [c.tipo, c.cuadrante && `cuadrante ${c.cuadrante}`, c.codigo && `código ${c.codigo}`].filter(Boolean).join(" · "), href: `/nomenclador?q=${encodeURIComponent(c.nombre)}`, extra: `${c.codigo} ${c.tipo}` });
   for (const d of distritos) e.push({ categoria: "Distritos", titulo: `${d.codigo} — ${d.nombre}`, detalle: d.grupo ?? "", href: `/distritos/${d.codigo}`, extra: `distrito ${d.codigo}` });
-  for (const a of usos.actividades) e.push({ categoria: "Actividades", titulo: a.nombre, detalle: [a.categoria, a.rubro].filter(Boolean).join(" · "), href: `/uso-del-suelo?actividad=${a.id}`, extra: a.observaciones });
+  for (const a of usos.actividades) e.push({ categoria: "Actividades", titulo: a.nombre, detalle: [a.categoria, a.rubro].filter(Boolean).join(" · "), href: `/uso-del-suelo/ubicacion?actividad=${a.id}#paso-ubicacion`, extra: a.observaciones });
   for (const a of codigo.articulos) e.push({ categoria: "Artículos", titulo: `Art. ${a.numero}.º — ${a.titulo}`, detalle: `Código de Planeamiento Urbano · Capítulo ${a.capitulo ?? "—"}`, href: `/normativa/codigo/articulo-${a.numero}`, extra: `articulo ${a.numero}` });
   for (const o of codigo.anexos) e.push({ categoria: "Ordenanzas", titulo: `Ordenanza N.º ${o.numero}`, detalle: "Anexo de ordenanzas del Código", href: `/normativa/ordenanzas/${o.id}`, extra: o.parrafos.slice(0, 4).map((p) => p.text).join(" ") });
   e.push({ categoria: "Ordenanzas", titulo: "Ordenanza N.º 2648/98 — Código de Planeamiento Urbano", detalle: "Texto ordenado a mayo de 2014", href: "/normativa/codigo", extra: "2648 codigo planeamiento" });

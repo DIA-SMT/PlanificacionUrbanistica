@@ -83,7 +83,7 @@ const PUERTAS = [
     href: "/tramites/factibilidad-comercial",
     accion: "Factibilidad de uso permitido",
     nota: "Es un paso previo: no reemplaza la habilitación comercial.",
-    extra: [{ href: "/uso-del-suelo", label: "Usos del suelo" }],
+    extra: [{ href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?" }],
   },
 ] as const;
 

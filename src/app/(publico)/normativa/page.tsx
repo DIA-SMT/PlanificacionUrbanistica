@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Download, FileText, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Download, FileText, MapPinned, Search } from "lucide-react";
 import { VigenciaBadge } from "@/components/normativa/TextoOficial";
 import { Aviso, btn, campo, Container, EmptyState, PageHeader, SectionHeading } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
-import { codigo } from "@/lib/data";
+import { codigo, usos } from "@/lib/data";
 import { DOCUMENTOS } from "@/lib/data/fuentes";
+import { coincide } from "@/lib/search/normalizar";
 import { buscarNormativa, type TipoNorma } from "@/lib/search/normativa";
 import { registrarEvento } from "@/lib/supabase/eventos";
 
@@ -30,6 +31,8 @@ export default async function NormativaPage({ searchParams }: Props) {
   const capitulo = codigo.capitulos.find((c) => c.numero === sp.capitulo)?.numero;
   const filtrando = Boolean(q || tipo || capitulo);
   const resultados = filtrando ? buscarNormativa(q, tipo, capitulo) : [];
+  // Si lo buscado es una actividad de las planillas, la pregunta suele ser "¿dónde se permite?".
+  const actividades = q.length >= 3 ? usos.actividades.filter((a) => coincide(a.nombre, q)).length : 0;
   if (q) void registrarEvento({ tipo: "busqueda", referencia: "normativa", consulta: q, sinRespuesta: resultados.length === 0 });
 
   return (
@@ -69,6 +72,19 @@ export default async function NormativaPage({ searchParams }: Props) {
             </button>
           </div>
         </form>
+
+        {actividades > 0 && (
+          <Aviso className="mt-6">
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span>
+                <strong>“{q}”</strong> figura en {actividades === 1 ? "una actividad" : `${actividades} actividades`} de las planillas de usos del suelo. ¿Querés saber en qué distritos se permite y en qué plano está tu calle?
+              </span>
+              <Link href={`/uso-del-suelo/ubicacion?q=${encodeURIComponent(q)}#paso-actividad`} className={btn.primario}>
+                <MapPinned className="size-4" aria-hidden /> Consultar por ubicación <ArrowRight className="eu-flecha size-4" aria-hidden />
+              </Link>
+            </span>
+          </Aviso>
+        )}
 
         {filtrando && (
           <section aria-labelledby="res-title" className="pt-8">

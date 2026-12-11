@@ -18,7 +18,10 @@ export default function UsosPage() {
   return (
     <>
       <PageHeader eyebrow="Usos del suelo" title="¿Qué actividades contempla cada distrito?" description={`Buscá entre las ${usos.actividades.length} actividades de las ${usos.totalHojas} hojas de las Planillas de Usos del Suelo. Mostramos el símbolo original de la planilla y lo que dice su leyenda.`}>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/uso-del-suelo/ubicacion" className="text-sm font-bold text-primary hover:underline">
+            ¿Se permite en mi ubicación? Consultalo en tres pasos
+          </Link>
           <Link href="/uso-del-suelo/hoja/1" className="text-sm font-bold text-primary hover:underline">
             Recorrer las planillas hoja por hoja
           </Link>
