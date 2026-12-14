@@ -2,6 +2,7 @@
 import "server-only";
 import { calles, codigo, distritos, hojasEdificacion, usos } from "@/lib/data";
 import { DOCUMENTOS } from "@/lib/data/fuentes";
+import { nombreNatural } from "@/lib/data/calles";
 import { puntaje, expandir } from "./normalizar";
 
 export type CategoriaBusqueda = "Calles" | "Distritos" | "Actividades" | "Artículos" | "Ordenanzas" | "Planillas" | "Trámites" | "Documentos";
@@ -40,7 +41,7 @@ let cache: Entrada[] | null = null;
 
 function construir(): Entrada[] {
   const e: Entrada[] = [...TRAMITES];
-  for (const c of calles) e.push({ categoria: "Calles", titulo: c.nombre, detalle: [c.tipo, c.cuadrante && `cuadrante ${c.cuadrante}`, c.codigo && `código ${c.codigo}`].filter(Boolean).join(" · "), href: `/nomenclador?q=${encodeURIComponent(c.nombre)}`, extra: `${c.codigo} ${c.tipo}` });
+  for (const c of calles) e.push({ categoria: "Calles", titulo: nombreNatural(c.nombre), detalle: [c.tipo, c.cuadrante && `cuadrante ${c.cuadrante}`, c.codigo && `código ${c.codigo}`].filter(Boolean).join(" · "), href: `/nomenclador?q=${encodeURIComponent(c.nombre)}`, extra: `${c.nombre} ${c.codigo} ${c.tipo}` });
   for (const d of distritos) e.push({ categoria: "Distritos", titulo: `${d.codigo} — ${d.nombre}`, detalle: d.grupo ?? "", href: `/distritos/${d.codigo}`, extra: `distrito ${d.codigo}` });
   for (const a of usos.actividades) e.push({ categoria: "Actividades", titulo: a.nombre, detalle: [a.categoria, a.rubro].filter(Boolean).join(" · "), href: `/uso-del-suelo/ubicacion?actividad=${a.id}#paso-ubicacion`, extra: a.observaciones });
   for (const a of codigo.articulos) e.push({ categoria: "Artículos", titulo: `Art. ${a.numero}.º — ${a.titulo}`, detalle: `Código de Planeamiento Urbano · Capítulo ${a.capitulo ?? "—"}`, href: `/normativa/codigo/articulo-${a.numero}`, extra: `articulo ${a.numero}` });

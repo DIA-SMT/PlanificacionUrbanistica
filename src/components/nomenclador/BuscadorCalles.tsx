@@ -7,6 +7,7 @@ import { Download, ExternalLink, MapPinned, Search, X } from "lucide-react";
 import { btn, campo, EmptyState } from "@/components/ui/primitivas";
 import { coincide, normalizar, puntaje } from "@/lib/search/normalizar";
 import { planosDeCuadrante } from "@/lib/usos/ubicacion";
+import { nombreNatural } from "@/lib/data/calles";
 
 export interface CalleFila {
   id: number;
@@ -32,13 +33,13 @@ function Ubicar({ calle }: { calle: CalleFila }) {
         <a key={e.href} href={e.href} target="_blank" rel="noopener" title={e.titulo} className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
           {e.texto}
           <ExternalLink className="size-3.5" aria-hidden />
-          <span className="sr-only"> de {calle.nombre} (se abre en otra pestaña)</span>
+          <span className="sr-only"> de {nombreNatural(calle.nombre)} (se abre en otra pestaña)</span>
         </a>
       ))}
       <Link href={`/uso-del-suelo/ubicacion?calle=${calle.id}#paso-actividad`} className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
         <MapPinned className="size-3.5" aria-hidden />
         ¿Qué se permite acá?
-        <span className="sr-only"> ({calle.nombre})</span>
+        <span className="sr-only"> ({nombreNatural(calle.nombre)})</span>
       </Link>
     </span>
   );
@@ -57,7 +58,9 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
 
   const cuadrantes = useMemo(() => [...new Set(calles.map((c) => c.cuadrante).filter(Boolean))].sort(), [calles]);
   const tipos = useMemo(() => [...new Set(calles.map((c) => c.tipo).filter(Boolean))].sort(), [calles]);
-  const nombres = useMemo(() => [...new Set(calles.map((c) => c.nombre))], [calles]);
+  // Se busca por el nombre como se dice («General Mariano de Acha») y por el oficial («Acha, General Mariano de»).
+  const naturales = useMemo(() => new Map(calles.map((c) => [c.id, nombreNatural(c.nombre)])), [calles]);
+  const nombres = useMemo(() => [...new Set(calles.map((c) => naturales.get(c.id) ?? c.nombre))], [calles, naturales]);
 
   const filtradas = useMemo(() => {
     const base = calles.filter((c) => (!cuadrante || c.cuadrante === cuadrante) && (!tipo || c.tipo === tipo));
@@ -65,11 +68,15 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
     if (!t) return base;
     const porCodigo = normalizar(t);
     return base
-      .map((c) => ({ c, p: normalizar(c.codigo) === porCodigo ? 1000 : coincide(c.nombre, t) ? puntaje(c.nombre, t) : 0 }))
+      .map((c) => {
+        const natural = naturales.get(c.id) ?? c.nombre;
+        const p = normalizar(c.codigo) === porCodigo ? 1000 : Math.max(coincide(c.nombre, t) ? puntaje(c.nombre, t) : 0, coincide(natural, t) ? puntaje(natural, t) : 0);
+        return { c, p };
+      })
       .filter((x) => x.p > 0)
       .sort((a, b) => b.p - a.p || a.c.nombre.localeCompare(b.c.nombre, "es"))
       .map((x) => x.c);
-  }, [calles, q, cuadrante, tipo]);
+  }, [calles, naturales, q, cuadrante, tipo]);
 
   const sugerencias = useMemo(() => {
     const t = q.trim();
@@ -182,7 +189,10 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
               <tbody>
                 {visibles.map((c) => (
                   <tr key={c.id} className="border-t border-line">
-                    <th scope="row" className="px-4 py-2.5 text-left font-bold text-ink">{c.nombre}</th>
+                    <th scope="row" className="px-4 py-2.5 text-left font-bold text-ink">
+                      {naturales.get(c.id) ?? c.nombre}
+                      {naturales.get(c.id) !== c.nombre && <span className="block text-xs font-normal text-ink-soft">Nomenclador: {c.nombre}</span>}
+                    </th>
                     <td className="px-4 py-2.5 tabular-nums text-ink">{c.codigo || <span aria-label="Sin dato">—</span>}</td>
                     <td className="px-4 py-2.5 text-ink">{c.cuadrante || <span aria-label="Sin dato">—</span>}</td>
                     <td className="px-4 py-2.5 text-ink-soft">{c.tramo || <span aria-label="Sin dato">—</span>}</td>

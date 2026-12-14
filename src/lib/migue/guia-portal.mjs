@@ -90,7 +90,7 @@ export const GUIA_PORTAL = [
     texto: [
       "Para qué sirve: lista las calles, pasajes y avenidas con su código, cuadrante, tramo y tipo, tal como figuran en el nomenclador del Código.",
       "Cómo se usa: 1. Escribí el nombre o el código en «Nombre o código de la calle» (sin «Av.» ni «Pje.» si no la encontrás). 2. Filtrá por «Cuadrante» y «Tipo»; «Limpiar» quita los filtros. 3. En la columna Ubicación, «Ver en el plano» abre el plano del cuadrante de esa calle y «¿Qué se permite acá?» abre la consulta por ubicación con la calle elegida. 4. «Descargar listado (CSV)» baja el listado filtrado. Se muestran 50 calles y «Ver más» agrega el resto.",
-      "Tené en cuenta: el nomenclador indica el cuadrante y el tramo, no el distrito urbanístico; una misma calle puede atravesar varios distritos.",
+      "Tené en cuenta: cada calle aparece como se dice («General Mariano de Acha») y, debajo, como la escribe el nomenclador, por apellido («Acha, General Mariano de»); se puede buscar de las dos formas. El nomenclador indica el cuadrante y el tramo, no el distrito urbanístico; una misma calle puede atravesar varios distritos.",
     ],
     claves: "nomenclador calles calle pasaje avenida codigo de calle cuadrante tramo csv descargar listado",
   },

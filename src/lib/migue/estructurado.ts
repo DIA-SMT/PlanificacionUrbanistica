@@ -12,6 +12,7 @@ import { chunkInstitucional, fuentesBase, getChunk, textoInstitucional } from ".
 import type { Intencion } from "./intencion";
 import { IndiceBM25, tokenizar, unirSiglas } from "./lexico";
 import type { Chunk, Registro } from "./tipos";
+import { nombreNatural } from "@/lib/data/calles";
 
 const recortar = (s: string, max = 520) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(" ", max)).replace(/[,;:]$/, "") + "…");
 const fuenteCodigo = (ubicacion: string) => ({ documento: fuentesBase().codigo.titulo, version: fuentesBase().codigo.version, ubicacion });
@@ -308,11 +309,13 @@ function registroCalle(nombre: string | undefined): Registro {
       requiereDireccion: Boolean(nombre),
     };
   }
-  const lineas = candidatas.map((c) => `${c.tipo ? `${c.tipo} ` : ""}${c.nombre}: código ${c.codigo}, cuadrante ${c.cuadrante}${c.tramo ? `, tramo ${c.tramo}` : ""}`);
+  // Como se dice («General Mariano de Acha») y como figura en el nomenclador («Acha, General Mariano de»).
+  const comoFigura = (n: string) => (nombreNatural(n) !== n ? ` (en el nomenclador, «${n}»)` : "");
+  const lineas = candidatas.map((c) => `${c.tipo ? `${c.tipo} ` : ""}${nombreNatural(c.nombre)}${comoFigura(c.nombre)}: código ${c.codigo}, cuadrante ${c.cuadrante}${c.tramo ? `, tramo ${c.tramo}` : ""}`);
   return {
     ...base,
     ref: `calle-${candidatas[0].id}`,
-    titulo: `Nomenclador de calles — ${candidatas[0].nombre}`,
+    titulo: `Nomenclador de calles — ${nombreNatural(candidatas[0].nombre)}`,
     url: `/nomenclador?q=${encodeURIComponent(nombre ?? candidatas[0].nombre)}`,
     fuente: fuenteCodigo(`Nomenclador de calles · diapositiva ${candidatas[0].slide}`),
     contenido: lineas.join("\n"),

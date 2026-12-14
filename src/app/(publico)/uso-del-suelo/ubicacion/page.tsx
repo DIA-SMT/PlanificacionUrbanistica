@@ -7,6 +7,7 @@ import { COLOR_USO, MARCADOR_USO, PastillaUso } from "@/components/usos/Pastilla
 import { Aviso, btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { calles, cuadrantes, distritos, getActividad, getDistrito, gruposDistritos, planoGeneral, urlPlano, usos } from "@/lib/data";
+import { nombreNatural } from "@/lib/data/calles";
 import { explicarRequerimiento } from "@/lib/usos/clasificar";
 import { agruparPorEstado, planosDeCuadrante, usoPorDistrito } from "@/lib/usos/ubicacion";
 
@@ -28,7 +29,8 @@ const TITULO_GRUPO = {
 } as const;
 
 const OPCIONES_ACTIVIDAD: OpcionConsulta[] = usos.actividades.map((a) => ({ id: a.id, titulo: a.nombre, detalle: [a.categoria, a.rubro].filter(Boolean).join(" · "), extra: `${a.rubro ?? ""} ${a.categoria ?? ""}` }));
-const OPCIONES_CALLE: OpcionConsulta[] = calles.map((c) => ({ id: String(c.id), titulo: c.nombre, detalle: [c.tipo, c.cuadrante && `cuadrante ${c.cuadrante}`, c.tramo && `tramo ${c.tramo}`].filter(Boolean).join(" · "), extra: c.codigo }));
+// Las calles se muestran como se dicen («General Mariano de Acha») y se buscan también por el nombre oficial.
+const OPCIONES_CALLE: OpcionConsulta[] = calles.map((c) => ({ id: String(c.id), titulo: nombreNatural(c.nombre), detalle: [c.tipo, c.cuadrante && `cuadrante ${c.cuadrante}`, c.tramo && `tramo ${c.tramo}`].filter(Boolean).join(" · "), extra: `${c.nombre} ${c.codigo}` }));
 
 function Paso({ n, id, titulo, children }: { n: number; id: string; titulo: string; children: React.ReactNode }) {
   return (
@@ -130,7 +132,8 @@ export default async function UbicacionPage({ searchParams }: Props) {
               <>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-lg font-bold text-ink">{calle.nombre}</p>
+                    <p className="text-lg font-bold text-ink">{nombreNatural(calle.nombre)}</p>
+                    {nombreNatural(calle.nombre) !== calle.nombre && <p className="text-xs text-ink-soft">Nomenclador: {calle.nombre}</p>}
                     <p className="text-sm text-ink-soft">{[calle.tipo, calle.cuadrante ? `cuadrante ${calle.cuadrante}` : "sin cuadrante en el nomenclador", calle.tramo && `tramo ${calle.tramo}`, calle.codigo && `código ${calle.codigo}`].filter(Boolean).join(" · ")}</p>
                   </div>
                   <Link href={enlace({ calle: undefined }, "paso-ubicacion")} className={btn.neutro}>

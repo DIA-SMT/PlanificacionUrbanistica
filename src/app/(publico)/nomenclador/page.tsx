@@ -14,7 +14,7 @@ export default function NomencladorPage() {
   const aRevisar = calles.filter((c) => c.revisar.length).length;
   return (
     <>
-      <PageHeader eyebrow="Nomenclador" title="Calles de la ciudad" description={`${calles.length} registros del nomenclador, con los mismos campos del original: nombre, código, cuadrante, tramo y tipo.`} />
+      <PageHeader eyebrow="Nomenclador" title="Calles de la ciudad" description={`${calles.length} registros del nomenclador, con los mismos campos del original: nombre, código, cuadrante, tramo y tipo. Cada calle figura como se dice y, debajo, como la escribe el nomenclador (por apellido).`} />
       <Container className="pt-8">
         <Suspense fallback={<div className="skeleton h-40" aria-busy="true" />}>
           <BuscadorCalles calles={filas} />
