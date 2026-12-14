@@ -10,8 +10,8 @@ export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContact
   const direccion = info.direccion.estado === "confirmado" ? info.direccion.valor : null;
   const destino = enlaceComoLlegar(info);
   return (
-    <div className="grid overflow-hidden rounded-lg bg-white shadow-eu border border-trazo lg:grid-cols-[1fr_1.1fr]">
-      <div className="on-dark bg-tinta p-7 text-white sm:p-10">
+    <div className="grid overflow-hidden rounded-lg bg-surface shadow-eu border border-trazo lg:grid-cols-[1fr_1.1fr]">
+      <div className="on-dark bg-panel p-7 text-white sm:p-10">
         <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-amarillo-eu">
           Atención presencial
         </p>

@@ -20,7 +20,7 @@ type Parcial = Partial<DatosSolicitud>;
 function Opcion<T extends string>({ name, value, actual, onChange, titulo, detalle }: { name: string; value: T; actual: T | undefined; onChange: (v: T) => void; titulo: string; detalle?: string }) {
   const sel = actual === value;
   return (
-    <label className={`flex cursor-pointer gap-3 rounded-md border p-3.5 transition has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-primary ${sel ? "border-primary bg-tono-azul" : "border-line bg-white hover:border-primary/40"}`}>
+    <label className={`flex cursor-pointer gap-3 rounded-md border p-3.5 transition has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-primary ${sel ? "border-primary bg-tono-azul" : "border-line bg-surface hover:border-primary/40"}`}>
       <input type="radio" name={name} value={value} checked={sel} onChange={() => onChange(value)} className="mt-1 size-4 accent-primary" />
       <span>
         <span className="block font-bold text-ink">{titulo}</span>
@@ -136,7 +136,7 @@ export function AsistenteFactibilidad({ autoridad, diasAtencion, zona, aviso }: 
   const pasos = ["Tipo de solicitud", "Relación con la propiedad", "Actividad", "Tu documentación"];
 
   return (
-    <div className="rounded-lg bg-white p-5 shadow-[var(--shadow-lift)] border border-trazo sm:p-8">
+    <div className="rounded-lg bg-surface p-5 shadow-[var(--shadow-lift)] border border-trazo sm:p-8">
       <ol className="no-print mb-7 grid grid-cols-4 gap-2" aria-label="Pasos">
         {pasos.map((p, i) => (
           <li key={p} aria-current={i === paso ? "step" : undefined}>
@@ -226,7 +226,7 @@ export function AsistenteFactibilidad({ autoridad, diasAtencion, zona, aviso }: 
               const ok = reunidos.includes(r.id);
               return (
                 <li key={r.id}>
-                  <label className={`flex cursor-pointer gap-3 rounded-md border p-4 transition has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-primary ${ok ? "border-finalizado/30 bg-finalizado-bg" : "border-line bg-white hover:border-primary/40"}`}>
+                  <label className={`flex cursor-pointer gap-3 rounded-md border p-4 transition has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-primary ${ok ? "border-finalizado/30 bg-finalizado-bg" : "border-line bg-surface hover:border-primary/40"}`}>
                     <input type="checkbox" checked={ok} onChange={() => setReunidos((l) => (ok ? l.filter((x) => x !== r.id) : [...l, r.id]))} className="mt-1 size-5 accent-primary" />
                     <span>
                       <span className="block font-bold text-ink">{r.titulo}</span>

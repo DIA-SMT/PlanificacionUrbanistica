@@ -33,7 +33,7 @@ export default function UsosPage() {
         </Suspense>
 
         <section aria-labelledby="simbologia-title" className="mt-12 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-lg bg-white p-6 shadow-eu border border-trazo">
+          <div className="rounded-lg bg-surface p-6 shadow-eu border border-trazo">
             <h2 id="simbologia-title" className="text-xl eu-titular text-ink">
               Cómo leer los símbolos
             </h2>
@@ -55,7 +55,7 @@ export default function UsosPage() {
               <strong>Distritos sin columna.</strong> {fuera.map((d) => d.codigo).join(", ")} no figuran en las planillas de usos: sus usos se rigen por disposiciones particulares y requieren evaluación de la Dirección (Art. 20.º).
             </Aviso>
             <Aviso>{AVISO_ORIENTATIVO} El resultado de esta consulta no es una factibilidad de uso.</Aviso>
-            <blockquote className="texto-oficial rounded-md border-l-4 border-primary bg-white p-5 text-sm text-ink border border-trazo">
+            <blockquote className="texto-oficial rounded-md border-l-4 border-primary bg-surface p-5 text-sm text-ink border border-trazo">
               <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">Texto oficial — introducción a las planillas</p>
               <p>{usos.introduccion}</p>
             </blockquote>

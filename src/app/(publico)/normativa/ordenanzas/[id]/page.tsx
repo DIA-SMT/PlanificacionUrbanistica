@@ -31,7 +31,7 @@ export default async function OrdenanzaPage({ params }: Props) {
         </div>
       </PageHeader>
       <Container className="pt-8">
-        <article className="mx-auto max-w-4xl rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-9">
+        <article className="mx-auto max-w-4xl rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-9">
           <p className="mb-4 text-xs font-bold uppercase tracking-wide text-ink-soft">Texto oficial digitalizado</p>
           <TextoOficial parrafos={o.parrafos} />
           <Fuente slide={o.slideInicio} className="mt-6">

@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/manrope";
+// Poppins: sólo los pesos que usa el portal (400 normal, 600 semibold, 700 bold, 800 extrabold, 900 Migue).
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/poppins/900.css";
 import "@fontsource-variable/source-serif-4";
 import "./globals.css";
+import { SCRIPT_TEMA } from "@/lib/tema";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -24,7 +30,11 @@ export const viewport: Viewport = { themeColor: "#0b377f", colorScheme: "light" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className="h-full">
+    // suppressHydrationWarning: el script del tema pone data-tema en <html> antes de que React hidrate.
+    <html lang="es-AR" className="h-full" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

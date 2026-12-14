@@ -62,7 +62,7 @@ export default async function InstitucionalPage() {
             {cifras
               .filter(([, n]) => typeof n === "number")
               .map(([rotulo, n]) => (
-                <li key={rotulo} className="rounded-md bg-white p-4 text-center shadow-eu border border-trazo">
+                <li key={rotulo} className="rounded-md bg-surface p-4 text-center shadow-eu border border-trazo">
                   <p className="text-3xl font-extrabold tracking-[-0.02em] text-ink">{n}</p>
                   <p className="text-sm text-ink-soft">{rotulo}</p>
                 </li>
@@ -71,7 +71,7 @@ export default async function InstitucionalPage() {
           <p className="mt-2 text-xs text-ink-soft">Cantidades digitalizadas de los documentos fuente. Digitalización del {new Date(inventario.generado).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</p>
           <ul className="mt-6 grid gap-3 lg:grid-cols-3">
             {DOCUMENTOS.map((d) => (
-              <li key={d.id} className="rounded-md bg-white p-4 border border-trazo">
+              <li key={d.id} className="rounded-md bg-surface p-4 border border-trazo">
                 <Link href={`/normativa/documentos/${d.id}`} className="font-bold text-ink hover:text-primary hover:underline">
                   {d.titulo}
                 </Link>

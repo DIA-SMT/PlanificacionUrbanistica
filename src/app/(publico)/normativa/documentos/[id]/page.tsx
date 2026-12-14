@@ -47,7 +47,7 @@ export default async function DocumentoPage({ params }: Props) {
       <Container className="grid gap-6 pt-8 lg:grid-cols-[1fr_20rem]">
         <div className="grid content-start gap-6">
           {esPdf ? (
-            <div className="overflow-hidden rounded-lg bg-white shadow-eu border border-trazo">
+            <div className="overflow-hidden rounded-lg bg-surface shadow-eu border border-trazo">
               <iframe src={`${d.descarga}?ver=1`} title={`Visor del documento: ${d.titulo}`} className="h-[75vh] w-full" loading="lazy" />
               <p className="border-t border-line px-4 py-3 text-sm text-ink-soft">
                 Si tu navegador no muestra el PDF, <a href={d.descarga} className="font-bold text-primary hover:underline">descargalo</a> o abrilo en el <Link href="/mapa" className="font-bold text-primary hover:underline">visor de planos</Link>.

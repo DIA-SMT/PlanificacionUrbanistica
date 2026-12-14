@@ -32,9 +32,9 @@ const OPCIONES_CALLE: OpcionConsulta[] = calles.map((c) => ({ id: String(c.id), 
 
 function Paso({ n, id, titulo, children }: { n: number; id: string; titulo: string; children: React.ReactNode }) {
   return (
-    <li id={id} className="scroll-mt-28 rounded-lg border border-trazo bg-white p-5 shadow-eu sm:p-6">
+    <li id={id} className="scroll-mt-28 rounded-lg border border-trazo bg-surface p-5 shadow-eu sm:p-6">
       <div className="flex items-baseline gap-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-tinta font-serif text-base font-semibold text-white" aria-hidden>
+        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-tinta font-serif text-base font-semibold text-sobre-solido" aria-hidden>
           {n}
         </span>
         <h2 className="eu-titular text-[1.35rem] text-ink">
@@ -143,7 +143,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {(planos.length ? planos.map((c) => ({ href: `/mapa?vista=${c.id}`, titulo: `Plano del cuadrante ${c.nombre}`, media: c.media })) : [{ href: "/mapa", titulo: planoGeneral.titulo, media: planoGeneral.media }]).map((p) => (
                     <li key={p.href}>
-                      <a href={p.href} target="_blank" rel="noopener" className="eu-tarjeta group block overflow-hidden rounded-md border border-trazo bg-white">
+                      <a href={p.href} target="_blank" rel="noopener" className="eu-tarjeta group block overflow-hidden rounded-md border border-trazo bg-surface">
                         <Image src={urlPlano(p.media, true)} alt="" width={640} height={676} className="aspect-[4/3] w-full border-b border-trazo bg-marfil object-contain p-2" />
                         <span className="flex items-center gap-2 px-4 py-3 font-bold text-ink">
                           <MapPinned className="size-4 shrink-0 text-accion" aria-hidden />
@@ -197,7 +197,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
                           href={enlace({ distrito: d.codigo }, "resultado")}
                           title={d.nombre}
                           aria-current={activo ? "true" : undefined}
-                          className={`inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-bold transition ${activo ? "border-tinta bg-tinta text-white" : "border-trazo bg-white text-ink hover:border-accion hover:text-accion"}`}
+                          className={`inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-bold transition ${activo ? "border-tinta bg-tinta text-sobre-solido" : "border-trazo bg-surface text-ink hover:border-accion hover:text-accion"}`}
                         >
                           {r && <span className={`size-2.5 rounded-full ${MARCADOR_USO[r.estado]}`} aria-hidden />}
                           {d.codigo}
@@ -220,7 +220,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
         {distrito && (
           <section id="resultado" aria-labelledby="resultado-title" className="mt-8 scroll-mt-28">
             {actividad && resultado ? (
-              <div className="rounded-lg border border-trazo bg-white shadow-eu">
+              <div className="rounded-lg border border-trazo bg-surface shadow-eu">
                 <div className="border-b border-trazo p-5 sm:p-6">
                   <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-accion">Resultado</p>
                   <h2 id="resultado-title" className="eu-titular mt-2 text-[1.6rem] text-ink sm:text-[1.9rem]">

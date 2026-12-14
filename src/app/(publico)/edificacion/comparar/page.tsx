@@ -32,7 +32,7 @@ export default async function CompararPage({ searchParams }: Props) {
           </EmptyState>
         ) : (
           <>
-            <div className="overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
+            <div className="relative overflow-x-auto rounded-md bg-surface shadow-eu border border-trazo">
               <table className="w-full min-w-[36rem] border-collapse text-sm">
                 <caption className="sr-only">Parámetros presentes en la planilla de cada distrito</caption>
                 <thead>

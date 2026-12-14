@@ -38,7 +38,7 @@ export default async function HojaUsosPage({ params }: Props) {
         </div>
       </PageHeader>
       <Container className="pt-8">
-        <div className="overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
+        <div className="relative overflow-x-auto rounded-md bg-surface shadow-eu border border-trazo">
           <table className="w-max min-w-full border-collapse text-xs">
             <caption className="sr-only">Planilla de usos del suelo, hoja {hoja.hoja}: actividades por distrito con los símbolos originales</caption>
             <thead>
@@ -67,7 +67,7 @@ export default async function HojaUsosPage({ params }: Props) {
                     </tr>
                   ),
                   <tr key={a.id} className="border-t border-line">
-                    <th scope="row" className="sticky left-0 z-10 max-w-72 bg-white px-3 py-1.5 text-left font-semibold text-ink">
+                    <th scope="row" className="sticky left-0 z-10 max-w-72 bg-surface px-3 py-1.5 text-left font-semibold text-ink">
                       <Link href={`/uso-del-suelo?actividad=${a.id}`} className="hover:text-primary hover:underline">
                         {a.nombre}
                       </Link>
@@ -91,7 +91,7 @@ export default async function HojaUsosPage({ params }: Props) {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <section aria-labelledby="ref-title" className="rounded-lg bg-white p-6 shadow-eu border border-trazo">
+          <section aria-labelledby="ref-title" className="rounded-lg bg-surface p-6 shadow-eu border border-trazo">
             <h2 id="ref-title" className="text-lg eu-titular text-ink">Referencias de la hoja (texto original)</h2>
             <dl className="mt-3 grid gap-2.5 text-sm">
               {hoja.leyenda.map((l, i) => (
@@ -102,7 +102,7 @@ export default async function HojaUsosPage({ params }: Props) {
               ))}
             </dl>
           </section>
-          <section aria-labelledby="notas-title" className="self-start rounded-lg bg-white p-6 shadow-eu border border-trazo">
+          <section aria-labelledby="notas-title" className="self-start rounded-lg bg-surface p-6 shadow-eu border border-trazo">
             <h2 id="notas-title" className="text-lg eu-titular text-ink">Notas y ordenanzas modificatorias</h2>
             {hoja.notas.length ? (
               <ul className="mt-3 grid gap-2 text-sm text-ink">

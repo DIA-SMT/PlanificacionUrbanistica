@@ -78,12 +78,12 @@ export function Buscador({ autoFocus = false, variante = "panel" }: { autoFocus?
             aria-describedby={`${id}-estado`}
             className={
               estudio
-                ? "h-14 w-full rounded-md border border-trazo-fuerte bg-white pl-12 pr-[4.25rem] text-[1.02rem] text-tinta placeholder:text-ink-soft/80 focus:border-accion focus:outline-none focus:ring-2 focus:ring-accion/25"
-                : `w-full rounded-md border border-trazo-fuerte bg-white pl-12 pr-5 text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 ${hero ? "h-14 text-[1.05rem] shadow-eu" : "h-12"}`
+                ? "h-14 w-full rounded-md border border-trazo-fuerte bg-surface pl-12 pr-[4.25rem] text-[1.02rem] text-tinta placeholder:text-ink-soft/80 focus:border-accion focus:outline-none focus:ring-2 focus:ring-accion/25"
+                : `w-full rounded-md border border-trazo-fuerte bg-surface pl-12 pr-5 text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 ${hero ? "h-14 text-[1.05rem] shadow-eu" : "h-12"}`
             }
           />
           {estudio && (
-            <button type="submit" className="absolute inset-y-0 right-0 grid w-14 place-items-center rounded-r-md bg-tinta text-white transition hover:bg-accion">
+            <button type="submit" className="absolute inset-y-0 right-0 grid w-14 place-items-center rounded-r-md bg-tinta text-sobre-solido transition hover:bg-accion">
               <ArrowRight className="eu-flecha size-5" aria-hidden />
               <span className="sr-only">Buscar</span>
             </button>
@@ -105,7 +105,7 @@ export function Buscador({ autoFocus = false, variante = "panel" }: { autoFocus?
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-ink-soft">Probá con:</span>
             {SUGERENCIAS.map((s) => (
-              <button key={s} type="button" onClick={() => setQ(s)} className="min-h-9 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink transition hover:border-primary/40 hover:text-primary">
+              <button key={s} type="button" onClick={() => setQ(s)} className="min-h-9 rounded-full border border-line bg-surface px-3 text-sm font-semibold text-ink transition hover:border-primary/40 hover:text-primary">
                 {s}
               </button>
             ))}
@@ -117,7 +117,7 @@ export function Buscador({ autoFocus = false, variante = "panel" }: { autoFocus?
       </p>
 
       {consulta.length >= 2 && (
-        <div className={`mt-3 max-h-[60vh] overflow-y-auto bg-white p-2 ${estudio ? "absolute inset-x-0 z-30 rounded-md border border-trazo shadow-[var(--shadow-lift)]" : `rounded-lg border border-trazo ${hero ? "absolute inset-x-0 z-30 shadow-[var(--shadow-lift)]" : ""}`}`}>
+        <div className={`mt-3 max-h-[60vh] overflow-y-auto bg-surface p-2 ${estudio ? "absolute inset-x-0 z-30 rounded-md border border-trazo shadow-[var(--shadow-lift)]" : `rounded-lg border border-trazo ${hero ? "absolute inset-x-0 z-30 shadow-[var(--shadow-lift)]" : ""}`}`}>
           {estado === "error" && <p className="px-3 py-4 text-sm text-pendiente">No pudimos buscar en este momento. Probá de nuevo.</p>}
           {!visibles && estado !== "error" && (
             <div className="grid gap-2 p-2" aria-hidden>

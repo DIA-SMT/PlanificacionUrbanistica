@@ -71,7 +71,7 @@ export default async function MapaPage({ searchParams }: Props) {
             </Aviso>
             <Aviso>{AVISO_ORIENTATIVO} La delimitación oficial de los distritos es la del Art. 19.º del Código.</Aviso>
           </div>
-          <section className="rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6" aria-labelledby="ref-title">
+          <section className="rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-6" aria-labelledby="ref-title">
             <h2 id="ref-title" className="text-lg eu-titular text-ink">
               Códigos de distrito que vas a ver en los planos
             </h2>
@@ -82,7 +82,7 @@ export default async function MapaPage({ searchParams }: Props) {
                   <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">{g.grupo}</dt>
                   <dd className="mt-1.5 flex flex-wrap gap-1.5">
                     {g.distritos.map((d) => (
-                      <Link key={d.codigo} href={`/distritos/${d.codigo}`} title={d.nombre} className="inline-flex min-h-9 items-center rounded-md border border-trazo bg-white px-3 text-sm font-bold text-tinta transition hover:border-accion hover:text-accion">
+                      <Link key={d.codigo} href={`/distritos/${d.codigo}`} title={d.nombre} className="inline-flex min-h-9 items-center rounded-md border border-trazo bg-surface px-3 text-sm font-bold text-tinta transition hover:border-accion hover:text-accion">
                         {d.codigo}
                       </Link>
                     ))}

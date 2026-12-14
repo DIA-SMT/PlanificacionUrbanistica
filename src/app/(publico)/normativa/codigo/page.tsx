@@ -41,7 +41,7 @@ export default function CodigoPage() {
         </nav>
         <div className="grid gap-6">
           {codigo.introduccion.length > 0 && (
-            <details className="rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+            <details className="rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-6">
               <summary className="cursor-pointer text-lg font-extrabold text-ink">Introducción al texto ordenado</summary>
               <div className="mt-3">
                 <TextoOficial parrafos={codigo.introduccion} />
@@ -51,7 +51,7 @@ export default function CodigoPage() {
           {codigo.capitulos.map((c) => {
             const arts = codigo.articulos.filter((a) => a.capitulo === c.numero);
             return (
-              <section key={c.numero} id={`capitulo-${c.numero}`} className="scroll-mt-28 rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+              <section key={c.numero} id={`capitulo-${c.numero}`} className="scroll-mt-28 rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-6">
                 <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-accion">
                   Capítulo {c.numero}
                 </p>
@@ -74,7 +74,7 @@ export default function CodigoPage() {
               </section>
             );
           })}
-          <section id="anexo" className="scroll-mt-28 rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+          <section id="anexo" className="scroll-mt-28 rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-6">
             <h2 className="text-xl eu-titular text-ink">Anexo de ordenanzas</h2>
             <ul className="mt-3 grid gap-1">
               {codigo.anexos.map((o) => (

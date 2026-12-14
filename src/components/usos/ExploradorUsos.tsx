@@ -65,7 +65,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
 
   return (
     <div>
-      <div className="rounded-lg bg-white p-4 shadow-eu border border-trazo sm:p-6">
+      <div className="rounded-lg bg-surface p-4 shadow-eu border border-trazo sm:p-6">
         <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr]">
           <label className="grid gap-1">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Actividad, rubro o palabra clave</span>
@@ -112,11 +112,11 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
               <X className="size-4" aria-hidden /> Limpiar
             </button>
           )}
-          <div className="ml-auto flex rounded-md border border-trazo bg-white p-1" role="group" aria-label="Tipo de vista">
-            <button type="button" aria-pressed={vista === "simple"} onClick={() => { setVista("simple"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-[0.3rem] px-3 text-sm font-bold ${vista === "simple" ? "bg-tinta text-white" : "text-ink-soft"}`}>
+          <div className="ml-auto flex rounded-md border border-trazo bg-surface p-1" role="group" aria-label="Tipo de vista">
+            <button type="button" aria-pressed={vista === "simple"} onClick={() => { setVista("simple"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-[0.3rem] px-3 text-sm font-bold ${vista === "simple" ? "bg-tinta text-sobre-solido" : "text-ink-soft"}`}>
               <LayoutList className="size-4" aria-hidden /> Vista simple
             </button>
-            <button type="button" aria-pressed={vista === "matriz"} onClick={() => { setVista("matriz"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-[0.3rem] px-3 text-sm font-bold ${vista === "matriz" ? "bg-tinta text-white" : "text-ink-soft"}`}>
+            <button type="button" aria-pressed={vista === "matriz"} onClick={() => { setVista("matriz"); reset(); }} className={`inline-flex min-h-9 items-center gap-1.5 rounded-[0.3rem] px-3 text-sm font-bold ${vista === "matriz" ? "bg-tinta text-sobre-solido" : "text-ink-soft"}`}>
               <Table2 className="size-4" aria-hidden /> Matriz técnica
             </button>
           </div>
@@ -140,7 +140,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
             const abiertaAhora = abierta === a.id;
             const r = distrito ? resultado(a, distrito) : null;
             return (
-              <li key={a.id} className="rounded-md bg-white shadow-eu border border-trazo">
+              <li key={a.id} className="rounded-md bg-surface shadow-eu border border-trazo">
                 <button type="button" aria-expanded={abiertaAhora} onClick={() => setAbierta(abiertaAhora ? null : a.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-md p-4 text-left transition hover:bg-canvas/60 sm:p-5">
                   <span className="min-w-0 flex-1 basis-64">
                     <span className="block font-extrabold text-ink">{a.nombre}</span>
@@ -212,7 +212,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
           })}
         </ul>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
+        <div className="relative mt-6 overflow-x-auto rounded-md bg-surface shadow-eu border border-trazo">
           <table className="w-max min-w-full border-collapse text-xs">
             <caption className="sr-only">Matriz de usos del suelo por distrito con los símbolos originales de las planillas</caption>
             <thead>
@@ -231,7 +231,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
             <tbody>
               {visibles.map((a) => (
                 <tr key={a.id} className="border-t border-line">
-                  <th scope="row" className="sticky left-0 z-10 max-w-64 bg-white px-3 py-1.5 text-left font-semibold text-ink">
+                  <th scope="row" className="sticky left-0 z-10 max-w-64 bg-surface px-3 py-1.5 text-left font-semibold text-ink">
                     <button type="button" className="text-left hover:text-primary hover:underline" onClick={() => { setVista("simple"); setQ(a.nombre); setAbierta(a.id); reset(); }}>
                       {a.nombre}
                     </button>

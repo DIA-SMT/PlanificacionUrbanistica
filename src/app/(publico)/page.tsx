@@ -24,8 +24,8 @@ const MARCO = "mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12 xl:px-16";
 const T = inventario.totales;
 
 const boton = {
-  accion: "group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md bg-accion px-3.5 py-3 text-[0.94rem] font-bold text-white transition hover:bg-tinta sm:gap-2 sm:px-6 sm:text-base",
-  contorno: "inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md border border-tinta px-3.5 py-3 text-[0.94rem] font-bold text-tinta transition hover:bg-tinta hover:text-white sm:gap-2 sm:px-6 sm:text-base",
+  accion: "group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md bg-accion px-3.5 py-3 text-[0.94rem] font-bold text-sobre-solido transition hover:bg-tinta sm:gap-2 sm:px-6 sm:text-base",
+  contorno: "inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md border border-tinta px-3.5 py-3 text-[0.94rem] font-bold text-tinta transition hover:bg-tinta hover:text-sobre-solido sm:gap-2 sm:px-6 sm:text-base",
 };
 
 function Encabezado({ id, eyebrow, titulo, bajada, accion }: { id: string; eyebrow: string; titulo: ReactNode; bajada?: string; accion?: ReactNode }) {
@@ -140,8 +140,8 @@ export default async function Inicio() {
       {/* ─────────────── 2. Hero arquitectónico */}
       <section data-hero aria-labelledby="hero-titulo" className="relative isolate z-10">
         <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-          <Image src="/images/estudio-urbano/fondo-planos.png" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-90" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--eu-marfil)_18%,rgb(250_249_246/0.6)_55%,rgb(250_249_246/0.15)_100%)]" />
+          <Image src="/images/estudio-urbano/fondo-planos.png" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-90 oscuro:opacity-20 oscuro:invert oscuro:hue-rotate-180" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--eu-marfil)_18%,color-mix(in_srgb,var(--eu-marfil)_60%,transparent)_55%,color-mix(in_srgb,var(--eu-marfil)_15%,transparent)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,var(--eu-marfil),transparent)]" />
         </div>
 
@@ -190,7 +190,7 @@ export default async function Inicio() {
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PUERTAS.map((p, i) => (
-              <Revelar as="li" key={p.n} i={i} className={`eu-tarjeta relative flex flex-col rounded-lg border border-trazo bg-white p-6 shadow-eu ${i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+              <Revelar as="li" key={p.n} i={i} className={`eu-tarjeta relative flex flex-col rounded-lg border border-trazo bg-surface p-6 shadow-eu ${i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
                 <div className="flex items-start justify-between">
                   <span className="font-serif text-sm font-semibold text-ink-soft">{p.n}</span>
                   <ArrowRight className="eu-flecha-tarjeta eu-flecha size-5 text-accion" aria-hidden />
@@ -236,7 +236,7 @@ export default async function Inicio() {
       {/* ─────────────── 5. Migue */}
       <section aria-labelledby="migue-titulo" className="pt-20 sm:pt-28">
         <div className={MARCO}>
-          <Revelar className="on-dark relative overflow-hidden rounded-lg bg-tinta text-white">
+          <Revelar className="on-dark relative overflow-hidden rounded-lg bg-panel text-white">
             <svg aria-hidden focusable="false" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]" preserveAspectRatio="none">
               <defs>
                 <pattern id="migue-grilla" width="36" height="36" patternUnits="userSpaceOnUse">
@@ -259,7 +259,7 @@ export default async function Inicio() {
                 <ul className="mt-6 grid gap-2 sm:grid-cols-3">
                   {PREGUNTAS_MIGUE.map((p) => (
                     <li key={p}>
-                      <AbrirMigue pregunta={p} className="group flex h-full min-h-14 w-full items-center justify-between gap-3 rounded-md border border-white/30 px-4 py-3 text-left font-semibold text-white transition hover:border-white hover:bg-white hover:text-tinta">
+                      <AbrirMigue pregunta={p} className="group flex h-full min-h-14 w-full items-center justify-between gap-3 rounded-md border border-white/30 px-4 py-3 text-left font-semibold text-white transition hover:border-white hover:bg-white hover:text-tinta-fija">
                         <span>{p}</span>
                         <ArrowRight className="eu-flecha size-4 shrink-0" aria-hidden />
                       </AbrirMigue>
@@ -283,7 +283,7 @@ export default async function Inicio() {
             {DOCUMENTOS.map((d, i) => {
               const corto = NOMBRE_CORTO[d.id] ?? { nombre: d.titulo, uso: d.descripcion };
               return (
-                <Revelar as="li" key={d.id} i={i} className="eu-tarjeta relative flex flex-col rounded-lg border border-trazo bg-white p-5 shadow-eu">
+                <Revelar as="li" key={d.id} i={i} className="eu-tarjeta relative flex flex-col rounded-lg border border-trazo bg-surface p-5 shadow-eu">
                   <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">{d.tipo}</p>
                   <h3 className="eu-titular mt-2 text-xl">{corto.nombre}</h3>
                   <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-soft">{corto.uso}</p>
@@ -328,7 +328,7 @@ export default async function Inicio() {
             <h2 className="eu-titular text-[1.75rem]">Novedades de la Dirección</h2>
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {novedades.map((n) => (
-                <li key={n.id} className="rounded-lg border border-trazo bg-white p-5">
+                <li key={n.id} className="rounded-lg border border-trazo bg-surface p-5">
                   <p className="text-xs font-bold uppercase tracking-wide text-accion">{new Date(n.publicado_el).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" })}</p>
                   <h3 className="mt-2 text-lg font-extrabold">{n.titulo}</h3>
                   <p className="mt-2 whitespace-pre-line text-[0.95rem] leading-relaxed text-ink-soft">{n.cuerpo}</p>

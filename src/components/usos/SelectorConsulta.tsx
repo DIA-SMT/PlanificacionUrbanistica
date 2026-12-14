@@ -70,7 +70,7 @@ export function SelectorConsulta({ opciones, etiqueta, placeholder, param, base,
         <ul className="mt-2 grid gap-2">
           {encontradas.slice(0, max).map((o) => (
             <li key={o.id}>
-              <Link href={href(o)} className="eu-tarjeta flex items-center gap-3 rounded-md border border-trazo bg-white px-4 py-3">
+              <Link href={href(o)} className="eu-tarjeta flex items-center gap-3 rounded-md border border-trazo bg-surface px-4 py-3">
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold text-ink">{o.titulo}</span>
                   {o.detalle && <span className="block text-sm text-ink-soft">{o.detalle}</span>}

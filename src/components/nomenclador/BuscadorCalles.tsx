@@ -91,7 +91,7 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
 
   return (
     <div>
-      <div className="rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+      <div className="rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-6">
         <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
           <label className="grid gap-1">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Nombre o código de la calle</span>
@@ -166,7 +166,7 @@ export function BuscadorCalles({ calles }: { calles: CalleFila[] }) {
         </div>
       ) : (
         <>
-          <div className="mt-6 overflow-x-auto rounded-md bg-white shadow-eu border border-trazo">
+          <div className="relative mt-6 overflow-x-auto rounded-md bg-surface shadow-eu border border-trazo">
             <table className="w-full min-w-[52rem] border-collapse text-sm">
               <caption className="sr-only">Nomenclador de calles: nombre, código, cuadrante, tramo, tipo y enlaces para ubicarla</caption>
               <thead>

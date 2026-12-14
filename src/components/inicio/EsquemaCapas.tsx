@@ -30,9 +30,9 @@ function Placa({ c }: { c: number }) {
   const [a, b, d, e] = [P(1, 0, c), P(1, 1, c), P(0, 1, c), P(0, 0, c)];
   return (
     <>
-      <polygon points={pts([d, b, [b[0], b[1] + 6], [d[0], d[1] + 6]])} fill="#e9eff6" stroke="var(--eu-trazo-fuerte)" strokeWidth="1" />
-      <polygon points={pts([b, a, [a[0], a[1] + 6], [b[0], b[1] + 6]])} fill="#dfe7f1" stroke="var(--eu-trazo-fuerte)" strokeWidth="1" />
-      <polygon points={pts([e, a, b, d])} fill="#fff" stroke="var(--eu-tinta)" strokeOpacity="0.55" strokeWidth="1" />
+      <polygon points={pts([d, b, [b[0], b[1] + 6], [d[0], d[1] + 6]])} fill="var(--esq-lado-a)" stroke="var(--eu-trazo-fuerte)" strokeWidth="1" />
+      <polygon points={pts([b, a, [a[0], a[1] + 6], [b[0], b[1] + 6]])} fill="var(--esq-lado-b)" stroke="var(--eu-trazo-fuerte)" strokeWidth="1" />
+      <polygon points={pts([e, a, b, d])} fill="var(--esq-cara)" stroke="var(--eu-tinta)" strokeOpacity="0.55" strokeWidth="1" />
     </>
   );
 }
@@ -77,9 +77,9 @@ function Edificacion({ c }: { c: number }) {
           const caraU = pts([P(u1, v0, c), P(u1, v1, c), P(u1, v1, c, h), P(u1, v0, c, h)]);
           return (
             <g key={`${u0}-${v0}`} stroke="var(--eu-tinta)" strokeOpacity="0.7" strokeWidth="0.9" strokeLinejoin="round">
-              <polygon points={caraV} fill={destacado ? "#e9c800" : "#eef2f7"} />
-              <polygon points={caraU} fill={destacado ? "#d4b600" : "#dde5ef"} />
-              <polygon points={rombo(u0, v0, u1, v1, c, h)} fill={destacado ? "var(--eu-amarillo)" : "#fff"} />
+              <polygon points={caraV} fill={destacado ? "#e9c800" : "var(--esq-pieza-a)"} />
+              <polygon points={caraU} fill={destacado ? "#d4b600" : "var(--esq-pieza-b)"} />
+              <polygon points={rombo(u0, v0, u1, v1, c, h)} fill={destacado ? "var(--eu-amarillo)" : "var(--esq-cara)"} />
             </g>
           );
         })}
@@ -89,9 +89,9 @@ function Edificacion({ c }: { c: number }) {
 
 function Usos({ c, idPatron }: { c: number; idPatron: string }) {
   const zonas: [number, number, number, number, string][] = [
-    [0.04, 0.04, 0.48, 0.46, "#dbe7fb"],
+    [0.04, 0.04, 0.48, 0.46, "var(--esq-azul)"],
     [0.52, 0.04, 0.96, 0.32, `url(#${idPatron})`],
-    [0.52, 0.36, 0.96, 0.96, "#fff4b8"],
+    [0.52, 0.36, 0.96, 0.96, "var(--esq-amarillo)"],
     [0.04, 0.5, 0.48, 0.96, `url(#${idPatron})`],
   ];
   return (
@@ -133,7 +133,7 @@ export function EsquemaCapas({ capas }: { capas: CapaInfo[] }) {
         <svg viewBox="0 0 640 410" className="h-auto w-full" role="img" aria-label={`Esquema conceptual de tres capas: territorio, edificación y usos del suelo. Capa destacada: ${capa.nombre}.`}>
           <defs>
             <pattern id={idPatron} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <rect width="7" height="7" fill="#eef3fb" />
+              <rect width="7" height="7" fill="var(--esq-patron)" />
               <line x1="0" y1="0" x2="0" y2="7" stroke="var(--eu-accion)" strokeOpacity="0.35" strokeWidth="1.4" />
             </pattern>
           </defs>
@@ -182,7 +182,7 @@ export function EsquemaCapas({ capas }: { capas: CapaInfo[] }) {
                 tabIndex={sel ? 0 : -1}
                 onClick={() => setActiva(c.id)}
                 onKeyDown={(e) => teclado(e, i)}
-                className={`min-h-11 rounded-md border px-4 text-sm font-bold transition ${sel ? "border-tinta bg-tinta text-white" : "border-trazo bg-white text-tinta hover:border-accion hover:text-accion"}`}
+                className={`min-h-11 rounded-md border px-4 text-sm font-bold transition ${sel ? "border-tinta bg-tinta text-sobre-solido" : "border-trazo bg-surface text-tinta hover:border-accion hover:text-accion"}`}
               >
                 <span className="mr-1.5 font-serif text-xs opacity-70">{String(i + 1).padStart(2, "0")}</span>
                 {c.nombre}

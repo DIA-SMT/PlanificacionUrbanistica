@@ -72,7 +72,7 @@ function TextoConCitas({ texto, fuentes }: { texto: string; fuentes: Fuente[] })
             href={fuente.url}
             aria-label={`Fuente ${fuente.n}: ${fuente.titulo}`}
             title={fuente.titulo}
-            className="mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-tono-azul px-1.5 align-[0.1em] text-[0.72rem] font-bold text-tono-azul-fg no-underline hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-tono-azul px-1.5 align-[0.1em] text-[0.72rem] font-bold text-tono-azul-fg no-underline hover:bg-primary hover:text-sobre-solido focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {fuente.n}
           </Enlace>
@@ -266,7 +266,7 @@ export function MigueWidget() {
           aria-expanded={false}
           aria-label="Preguntale a Migue, el asistente de Planificación Urbanística"
           title="Preguntale a Migue"
-          className="migue-launcher migue-degrade fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amarillo sm:bottom-6 sm:right-6 print:hidden"
+          className="migue-launcher migue-degrade fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[56] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amarillo sm:bottom-6 sm:right-6 print:hidden"
         >
           <MigueAvatar src={avatar} />
           <span className="migue-launcher-label">Migue</span>
@@ -280,7 +280,7 @@ export function MigueWidget() {
           aria-modal="false"
           aria-labelledby={tituloId}
           aria-describedby={descripcionId}
-          className="fixed inset-x-0 bottom-0 z-50 flex h-[92dvh] flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-[var(--shadow-sheet)] ring-1 ring-line sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[min(42rem,calc(100dvh-3rem))] sm:w-[27rem] sm:rounded-[1.75rem] sm:shadow-[var(--shadow-lift)] print:hidden"
+          className="fixed inset-x-0 bottom-0 z-[57] flex h-[92dvh] flex-col overflow-hidden rounded-t-[1.75rem] bg-surface shadow-[var(--shadow-sheet)] ring-1 ring-line sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[min(42rem,calc(100dvh-3rem))] sm:w-[27rem] sm:rounded-[1.75rem] sm:shadow-[var(--shadow-lift)] print:hidden"
         >
           <header className="migue-degrade flex shrink-0 items-center gap-3 px-4 py-3.5 text-white">
             <MigueAvatar src={avatar} tamano={44} />
@@ -303,7 +303,7 @@ export function MigueWidget() {
           </header>
 
           <div ref={listaRef} className="flex-1 overflow-y-auto overscroll-contain bg-canvas px-3.5 py-4" tabIndex={-1}>
-            <div className="mb-3 max-w-[92%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[0.94rem] leading-relaxed text-ink shadow-[var(--shadow-soft)] ring-1 ring-line/70">
+            <div className="mb-3 max-w-[92%] rounded-2xl rounded-tl-md bg-surface px-4 py-3 text-[0.94rem] leading-relaxed text-ink shadow-[var(--shadow-soft)] ring-1 ring-line/70">
               <p>
                 Hola, soy Migue. Te oriento con la normativa urbanística de San Miguel de Tucumán: respondo sólo con lo que figura en la documentación de la Dirección y te muestro siempre la fuente.
               </p>
@@ -319,7 +319,7 @@ export function MigueWidget() {
                         type="button"
                         onClick={() => void enviar(s)}
                         disabled={cargando}
-                        className="min-h-10 rounded-full border border-line bg-white px-4 py-2 text-left text-[0.9rem] font-semibold text-ink transition hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
+                        className="min-h-10 rounded-full border border-line bg-surface px-4 py-2 text-left text-[0.9rem] font-semibold text-ink transition hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
                       >
                         {s}
                       </button>
@@ -351,7 +351,7 @@ export function MigueWidget() {
                 ) : (
                   <div
                     key={m.id}
-                    className={`max-w-[94%] rounded-2xl rounded-tl-md px-4 py-3 text-[0.94rem] leading-relaxed shadow-[var(--shadow-soft)] ring-1 ${m.error ? "bg-pendiente-bg text-pendiente ring-pendiente/20" : "bg-white text-ink ring-line/70"}`}
+                    className={`max-w-[94%] rounded-2xl rounded-tl-md px-4 py-3 text-[0.94rem] leading-relaxed shadow-[var(--shadow-soft)] ring-1 ${m.error ? "bg-pendiente-bg text-pendiente ring-pendiente/20" : "bg-surface text-ink ring-line/70"}`}
                   >
                     <span className="sr-only">{m.error ? "Error: " : "Migue: "}</span>
                     {m.error ? (
@@ -364,7 +364,7 @@ export function MigueWidget() {
                         <TextoConCitas texto={m.texto} fuentes={m.fuentes ?? []} />
                         {m.derivar && (
                           <p className="mt-3">
-                            <Link href="/contacto" className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tono-azul px-3.5 text-[0.85rem] font-bold text-tono-azul-fg transition hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                            <Link href="/contacto" className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tono-azul px-3.5 text-[0.85rem] font-bold text-tono-azul-fg transition hover:bg-primary hover:text-sobre-solido focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                               Ver cómo contactar a la Dirección
                             </Link>
                           </p>
@@ -379,7 +379,7 @@ export function MigueWidget() {
 
             <div role="status" aria-live="polite" className="mt-3 min-h-6">
               {cargando && (
-                <p className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-[0.9rem] text-ink-soft ring-1 ring-line/70">
+                <p className="inline-flex items-center gap-2 rounded-2xl bg-surface px-4 py-2.5 text-[0.9rem] text-ink-soft ring-1 ring-line/70">
                   <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" aria-hidden />
                   Migue está buscando en la documentación…
                 </p>
@@ -387,7 +387,7 @@ export function MigueWidget() {
             </div>
           </div>
 
-          <form onSubmit={alEnviar} className="shrink-0 border-t border-line bg-white px-3.5 pb-2 pt-3">
+          <form onSubmit={alEnviar} className="shrink-0 border-t border-line bg-surface px-3.5 pb-2 pt-3">
             <label htmlFor={`${tituloId}-campo`} className="sr-only">
               Escribí tu consulta para Migue
             </label>
@@ -403,12 +403,12 @@ export function MigueWidget() {
                 disabled={!disponible}
                 placeholder="Escribí tu consulta…"
                 aria-describedby={`${tituloId}-ayuda`}
-                className="max-h-32 min-h-12 w-full resize-none rounded-2xl border border-line bg-white px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:bg-canvas"
+                className="max-h-32 min-h-12 w-full resize-none rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:bg-canvas"
               />
               <button
                 type="submit"
                 disabled={cargando || !disponible || entrada.trim().length < 2}
-                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-amarillo text-ink transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-amarillo text-tinta-fija transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <SendHorizontal className="size-5" aria-hidden />
                 <span className="sr-only">Enviar consulta</span>

@@ -19,7 +19,7 @@ export default function EdificacionPage() {
     <>
       <PageHeader eyebrow="Edificación" title="Indicadores de edificación por distrito" description="Las planillas de disposiciones particulares del Código, reconstruidas tal como figuran en el original: sólo se muestran los parámetros que cada planilla trae." />
       <Container className="pt-8">
-        <form action="/edificacion/comparar" className="rounded-lg bg-white p-5 shadow-eu border border-trazo sm:p-6">
+        <form action="/edificacion/comparar" className="rounded-lg bg-surface p-5 shadow-eu border border-trazo sm:p-6">
           <h2 className="flex items-center gap-2 text-lg eu-titular text-ink">
             <Scale className="size-5 text-primary" aria-hidden /> Comparar hasta tres distritos
           </h2>
@@ -56,7 +56,7 @@ export default function EdificacionPage() {
                 const hojas = d.hojasEdificacion.map((id) => hojasEdificacion.find((h) => h.id === id)!);
                 const planilla = hojas.find((h) => h.tipo === "planilla");
                 return (
-                  <li key={d.codigo} className="rounded-md bg-white p-5 shadow-eu border border-trazo">
+                  <li key={d.codigo} className="rounded-md bg-surface p-5 shadow-eu border border-trazo">
                     <p className="flex items-baseline gap-2">
                       <span className="text-2xl font-extrabold text-ink">{d.codigo}</span>
                       <span className="text-sm text-ink-soft">{d.nombre}</span>
@@ -97,7 +97,7 @@ export default function EdificacionPage() {
               const termino = { altura: "Altura Máxima", basamento: "Basamento", saliente: "Cuerpo saliente" }[p.clave];
               const def = termino ? definir(termino) : undefined;
               return (
-                <li key={p.clave} className="grid gap-4 rounded-md bg-white p-5 shadow-eu border border-trazo lg:grid-cols-2">
+                <li key={p.clave} className="grid gap-4 rounded-md bg-surface p-5 shadow-eu border border-trazo lg:grid-cols-2">
                   <div>
                     <h3 className="eu-titular text-ink">{p.nombre}</h3>
                     <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{p.sencillo}</p>
@@ -126,7 +126,7 @@ export default function EdificacionPage() {
             })}
           </ul>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
-            <div className="rounded-md bg-white p-5 border border-trazo">
+            <div className="rounded-md bg-surface p-5 border border-trazo">
               <h3 className="eu-titular text-ink">Abreviaturas de las planillas</h3>
               <dl className="mt-3 grid gap-1.5 text-sm">
                 {REFERENCIAS_PLANILLAS.map((r) => (

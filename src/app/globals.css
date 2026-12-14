@@ -1,5 +1,7 @@
 /* Sistema visual del portal: tokens municipales (colores tomados del logo oficial
-   incluido en la Circular N.º 01: #0066FF, #2EB1FF, #F4DC00) + tipografía Manrope. Sólo tema claro. */
+   incluido en la Circular N.º 01: #0066FF, #2EB1FF, #F4DC00) + tipografía Poppins (títulos de
+   página en Source Serif 4).
+   Tema claro por defecto; el portal público tiene además un tema oscuro (data-tema="oscuro"). */
 @import "tailwindcss";
 
 :root {
@@ -62,6 +64,78 @@
   --eu-sombra: 0 1px 2px rgb(9 36 74 / 0.04), 0 10px 24px -18px rgb(9 36 74 / 0.35);
   /* Fondo de la página: el pie lo usa para empalmar su borde ondulado. */
   --fondo-pagina: var(--smt-bg);
+
+  /* Roles que el tema oscuro necesita separar (en claro valen lo mismo que antes):
+     paneles oscuros (bg-panel), texto sobre un color sólido (botones de acción, pestañas
+     elegidas) y texto oscuro fijo (sobre el amarillo o el blanco). */
+  --eu-panel: var(--eu-tinta);
+  --sobre-solido: #ffffff;
+  --tinta-fija: #09244a; /* texto oscuro en los dos temas: sobre el amarillo o sobre blanco */
+  --grilla-fondo: rgb(16 43 87 / 0.045);
+  /* Esquema isométrico de capas del inicio (EsquemaCapas). */
+  --esq-cara: #ffffff;
+  --esq-lado-a: #e9eff6;
+  --esq-lado-b: #dfe7f1;
+  --esq-pieza-a: #eef2f7;
+  --esq-pieza-b: #dde5ef;
+  --esq-patron: #eef3fb;
+  --esq-azul: #dbe7fb;
+  --esq-amarillo: #fff4b8;
+}
+
+/* ── Tema oscuro del portal público: los mismos roles con otros valores. Se activa con
+   data-tema="oscuro" en <html> (lo pone el script del layout y el botón de tema). Sólo
+   aplica a las páginas con .eu: el panel de administración sigue en claro. */
+@custom-variant oscuro (&:where([data-tema="oscuro"]:has(.eu), [data-tema="oscuro"]:has(.eu) *));
+
+:root[data-tema="oscuro"]:has(.eu) {
+  color-scheme: dark;
+
+  --smt-institucional: #0f1f3d;
+  --smt-primary: #7fb2ff;
+  --smt-bg: #0b1526;
+  --smt-ink: #e8eef7;
+  --smt-border: #22324d;
+  --smt-celeste: #4cc0ff;
+  --smt-amarillo-texto: #f2d64b;
+  --smt-surface: #111d33;
+  --smt-ink-soft: #a3b4cc;
+  --smt-skeleton: #1b2a45;
+
+  --st-finalizado: #6ee7a0;  --st-finalizado-bg: #0f2a1d;  --st-finalizado-marcador: #22c55e;
+  --st-ejecucion: #fbcf4a;   --st-ejecucion-bg: #2b2310;   --st-ejecucion-marcador: #e0a800;
+  --st-programado: #fdb07a;  --st-programado-bg: #2e1b0f;  --st-programado-marcador: #f97316;
+  --st-pendiente: #fca5a5;   --st-pendiente-bg: #2e1517;   --st-pendiente-marcador: #ef4444;
+  --st-especial: #c9b8fd;    --st-especial-bg: #221a40;    --st-especial-marcador: #8b5cf6;
+
+  --tono-azul: #13284a;      --tono-azul-fg: #9cc4ff;
+  --tono-verde: #0f2a1d;     --tono-verde-fg: #6ee7a0;
+  --tono-amarillo: #2a2611;  --tono-amarillo-fg: #f2d64b;
+  --tono-violeta: #221a40;   --tono-violeta-fg: #c9b8fd;
+
+  --eu-marfil: #0b1526;
+  --eu-tinta: #e8eef7;
+  --eu-accion: #7fb2ff;
+  --eu-trazo: #22324d;
+  --eu-trazo-fuerte: #3b5072;
+  --eu-sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -18px rgb(0 0 0 / 0.8);
+  --eu-panel: #172843;
+  --sobre-solido: #06101f;
+  --grilla-fondo: rgb(200 220 255 / 0.04);
+  --esq-cara: #1b2c49;
+  --esq-lado-a: #14233c;
+  --esq-lado-b: #0f1b30;
+  --esq-pieza-a: #1d2f4e;
+  --esq-pieza-b: #15243e;
+  --esq-patron: #182844;
+  --esq-azul: #1d3a68;
+  --esq-amarillo: #3d3614;
+
+  --shadow-header: 0 6px 24px -12px rgb(0 0 0 / 0.7);
+  --shadow-sheet: 0 -18px 40px -16px rgb(0 0 0 / 0.8);
+}
+:root[data-tema="oscuro"] .eu {
+  --shadow-lift: 0 14px 28px -20px rgb(0 0 0 / 0.9);
 }
 
 body:has(.eu) {
@@ -131,11 +205,13 @@ body:has(.eu) {
   --color-amarillo-eu: var(--eu-amarillo);
   --color-trazo: var(--eu-trazo);
   --color-trazo-fuerte: var(--eu-trazo-fuerte);
+  --color-panel: var(--eu-panel);
+  --color-sobre-solido: var(--sobre-solido);
+  --color-tinta-fija: var(--tinta-fija);
   --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
   --shadow-eu: var(--eu-sombra);
 
-  /* Con @fontsource la familia es "… Variable"; con Google Fonts, sin "Variable". */
-  --font-sans: "Manrope Variable", "Manrope", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Poppins", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
   --radius-card: var(--radius-card);
   --shadow-soft: var(--shadow-soft);
@@ -471,8 +547,8 @@ body:has(.eu) {
   /* Textura cartográfica: grilla de manzanas muy tenue para fondos secundarios */
   .textura-plano {
     background-image:
-      linear-gradient(to right, rgb(16 43 87 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(16 43 87 / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, var(--grilla-fondo) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grilla-fondo) 1px, transparent 1px);
     background-size: 28px 28px;
   }
   /* Texto normativo oficial: se distingue de las explicaciones del portal */
@@ -489,4 +565,66 @@ body:has(.eu) {
   header, footer, nav, .no-print { display: none !important; }
   body { background: #fff; }
   main { padding: 0 !important; }
+}
+
+@layer components {
+  /* Ilustración del inicio en el tema oscuro: los colores del dibujo (hero-ciudad.datos.ts, generado)
+     pasan a sus equivalentes nocturnos. Van en la misma capa que las reglas del juego del hero y, con
+     :where(), pesan menos: los árboles y las ventanas que pinta la persona conservan su color. */
+  :root[data-tema="oscuro"] :where([data-hero] svg [fill="#FFFEFA"]) { fill: #1e3050; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [fill="#FCFBF7"]) { fill: #1e3050; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [fill="#F4F7F5"]) { fill: #1a2b48; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [fill="#F0F3F5"]) { fill: #172741; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [fill="#E2E9EF"]) { fill: #111f36; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#214777"]) { stroke: #a9c3e6; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#42668D"]) { stroke: #8eaad0; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#55769C"]) { stroke: #7d9bc4; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#597C9E"]) { stroke: #7393bb; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#6182A4"]) { stroke: #6c8cb4; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#7993B0"]) { stroke: #5b789f; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#799ABD"]) { stroke: #5b789f; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#90B0D4"]) { stroke: #4d6a91; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#A0B8CF"]) { stroke: #405b80; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#B6CDE4"]) { stroke: #354e72; }
+  :root[data-tema="oscuro"] :where([data-hero] svg [stroke="#D0DCE7"]) { stroke: #2b4163; }
+}
+
+/*
+ * Paso de hoja: el cambio de tema pasa la pantalla como una hoja (src/lib/papel, igual que en
+ * el tablero de Capital Humano y El San Miguelino).
+ *
+ * El lienzo existe solo mientras gira. z-index: por encima de la barra de arriba (que gira
+ * con la hoja) y por debajo de lo que tiene que seguir visible (una burbuja de chat, paneles
+ * abiertos). Acá: 55, por encima del encabezado (z-50); Migue (botón y panel) va en 56 y 57.
+ */
+.papel-en-movimiento {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.papel-en-movimiento canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.papel-sombra-pliegue {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(14 12 9 / 0.42), transparent 68%);
+  filter: blur(14px);
+  mix-blend-mode: multiply;
+}
+:root[data-papel-ocupado] {
+  cursor: progress;
+}
+/* Durante el cambio de tema, sin transiciones: si no, los colores quedan a mitad de camino. */
+:root[data-cambiando-tema] *,
+:root[data-cambiando-tema] ::before,
+:root[data-cambiando-tema] ::after {
+  transition: none !important;
 }

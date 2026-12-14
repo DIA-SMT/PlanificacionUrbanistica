@@ -62,7 +62,7 @@ export function Pendiente({ children = "Pendiente de confirmación" }: { childre
 }
 
 export function Aviso({ tipo = "info", children, className = "" }: { tipo?: "info" | "advertencia" | "error"; children: ReactNode; className?: string }) {
-  const cls = tipo === "advertencia" ? "border-l-4 border-amarillo-eu bg-tono-amarillo text-tono-amarillo-fg" : tipo === "error" ? "border-l-4 border-pendiente bg-pendiente-bg text-pendiente" : "border border-trazo bg-white text-ink-soft";
+  const cls = tipo === "advertencia" ? "border-l-4 border-amarillo-eu bg-tono-amarillo text-tono-amarillo-fg" : tipo === "error" ? "border-l-4 border-pendiente bg-pendiente-bg text-pendiente" : "border border-trazo bg-surface text-ink-soft";
   const Icon = tipo === "info" ? Info : TriangleAlert;
   return (
     <div role={tipo === "error" ? "alert" : undefined} className={`flex items-start gap-2 rounded-md px-4 py-3 text-sm leading-relaxed ${cls} ${className}`}>
@@ -74,7 +74,7 @@ export function Aviso({ tipo = "info", children, className = "" }: { tipo?: "inf
 
 export function EmptyState({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-lg border border-dashed border-trazo-fuerte bg-white/70 px-6 py-12 text-center">
+    <div className="flex flex-col items-center rounded-lg border border-dashed border-trazo-fuerte bg-surface/70 px-6 py-12 text-center">
       {icon && <div className="mb-3 grid size-12 place-items-center rounded-md border border-trazo bg-marfil text-ink-soft">{icon}</div>}
       <p className="eu-titular text-xl">{title}</p>
       {children && <div className="mt-1.5 max-w-md text-ink-soft">{children}</div>}
@@ -100,17 +100,17 @@ export function Fuente({ children, slide, className = "" }: { children?: ReactNo
 
 // Botones del estilo "Estudio urbano": rectángulos de esquina suave, acción en azul y contornos finos.
 export const btn = {
-  primario: "group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accion px-6 py-3 font-bold text-white transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
-  sobreOscuro: "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/85 px-6 py-3 font-bold text-white transition hover:bg-white hover:text-tinta",
-  secundario: "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-tinta px-5 py-2 font-bold text-tinta transition hover:bg-tinta hover:text-white disabled:cursor-not-allowed disabled:opacity-50",
-  azul: "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accion px-5 font-bold text-white transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
-  suave: "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-trazo bg-white px-4 text-sm font-bold text-accion transition hover:border-accion",
-  neutro: "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-trazo bg-white px-4 text-sm font-bold text-tinta transition hover:border-tinta",
+  primario: "group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accion px-6 py-3 font-bold text-sobre-solido transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
+  sobreOscuro: "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/85 px-6 py-3 font-bold text-white transition hover:bg-white hover:text-tinta-fija",
+  secundario: "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-tinta px-5 py-2 font-bold text-tinta transition hover:bg-tinta hover:text-sobre-solido disabled:cursor-not-allowed disabled:opacity-50",
+  azul: "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accion px-5 font-bold text-sobre-solido transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
+  suave: "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-trazo bg-surface px-4 text-sm font-bold text-accion transition hover:border-accion",
+  neutro: "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-trazo bg-surface px-4 text-sm font-bold text-tinta transition hover:border-tinta",
   texto: "inline-flex items-center gap-1.5 font-bold text-accion hover:underline",
 };
 
-export const campo = "h-11 w-full rounded-md border border-trazo-fuerte bg-white px-3 text-[0.95rem] text-ink placeholder:text-ink-soft/70 focus:border-accion focus:outline-none focus:ring-2 focus:ring-accion/25 disabled:bg-marfil";
-export const tarjeta = "rounded-lg border border-trazo bg-white p-5 shadow-eu sm:p-6";
+export const campo = "h-11 w-full rounded-md border border-trazo-fuerte bg-surface px-3 text-[0.95rem] text-ink placeholder:text-ink-soft/70 focus:border-accion focus:outline-none focus:ring-2 focus:ring-accion/25 disabled:bg-marfil";
+export const tarjeta = "rounded-lg border border-trazo bg-surface p-5 shadow-eu sm:p-6";
 
 export function EnlaceFlecha({ href, children }: { href: string; children: ReactNode }) {
   return (

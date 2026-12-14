@@ -15,7 +15,7 @@ export default function TramitesPage() {
     <>
       <PageHeader eyebrow="Trámites" title="Preparate antes de ir a la Dirección" description="Guías para reunir la documentación correcta. Los trámites se presentan en forma presencial: el portal no inicia expedientes ni emite certificados." />
       <Container className="pt-8">
-        <article className="grid gap-6 overflow-hidden rounded-lg bg-white p-6 shadow-eu border border-trazo sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
+        <article className="grid gap-6 overflow-hidden rounded-lg bg-surface p-6 shadow-eu border border-trazo sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-accion">
               Circular N.º 01

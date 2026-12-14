@@ -10,7 +10,7 @@ export const tituloHoja = (h: HojaEdificacion) => (h.tipo === "perfil" ? `Perfil
 export function FichaEdificacion({ hoja, compacta = false, encabezado = true }: { hoja: HojaEdificacion; compacta?: boolean; encabezado?: boolean }) {
   const params = parametrosDe(hoja);
   return (
-    <article className="rounded-lg bg-white p-4 shadow-eu border border-trazo sm:p-6">
+    <article className="rounded-lg bg-surface p-4 shadow-eu border border-trazo sm:p-6">
       {encabezado && (
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>

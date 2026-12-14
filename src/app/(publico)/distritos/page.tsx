@@ -27,7 +27,7 @@ export default function DistritosPage() {
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {g.distritos.map((d) => (
                 <li key={d.codigo}>
-                  <Link href={`/distritos/${d.codigo}`} className="group flex h-full items-center gap-4 rounded-lg bg-white p-4 shadow-eu border border-trazo eu-tarjeta">
+                  <Link href={`/distritos/${d.codigo}`} className="group flex h-full items-center gap-4 rounded-lg bg-surface p-4 shadow-eu border border-trazo eu-tarjeta">
                     <span className={`grid size-14 shrink-0 place-items-center rounded-md border border-trazo bg-marfil font-serif text-lg font-semibold text-tinta`}>{d.codigo}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-bold leading-snug text-ink">{d.nombre}</span>

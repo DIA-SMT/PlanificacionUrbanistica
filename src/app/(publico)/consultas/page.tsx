@@ -29,7 +29,7 @@ export default async function ConsultasPage() {
           <SectionHeading id="faq-title" eyebrow="Preguntas frecuentes" title="Lo que más nos consultan" />
           <div className="grid gap-3">
             {faqs.map((f) => (
-              <details key={f.id} className="group rounded-md bg-white shadow-eu border border-trazo">
+              <details key={f.id} className="group rounded-md bg-surface shadow-eu border border-trazo">
                 <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5 py-3 text-[1.05rem] font-bold text-ink">
                   {f.pregunta}
                   <span className="text-2xl font-normal text-primary transition group-open:rotate-45" aria-hidden>
@@ -51,7 +51,7 @@ export default async function ConsultasPage() {
         </section>
 
         <section aria-labelledby="migue-title" className="pt-14">
-          <div className="on-dark grid items-center gap-6 rounded-lg bg-tinta p-6 text-white sm:p-9 lg:grid-cols-[1fr_auto]">
+          <div className="on-dark grid items-center gap-6 rounded-lg bg-panel p-6 text-white sm:p-9 lg:grid-cols-[1fr_auto]">
             <div>
               <h2 id="migue-title" className="flex items-center gap-3 font-serif text-2xl font-semibold tracking-[-0.02em] text-white sm:text-[2rem]">
                 <MigueAvatar tamano={52} /> Preguntale a Migue

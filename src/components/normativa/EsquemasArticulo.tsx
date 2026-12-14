@@ -24,7 +24,7 @@ export function EsquemasArticulo({ esquemas }: { esquemas: NonNullable<Articulo[
       </summary>
       <div className="grid gap-6 border-t border-line/70 p-4 sm:p-5">
         {visibles.map((e) => (
-          <figure key={e.media} className="overflow-hidden rounded-md bg-white border border-trazo">
+          <figure key={e.media} className="overflow-hidden rounded-md bg-surface border border-trazo">
             <a href={e.src} target="_blank" rel="noopener" className="block" aria-label={`Abrir en tamaño completo: ${e.titulo}`}>
               {/* Sin optimizar: son WebP sin pérdida de menos de 25 KB y recomprimirlos ensucia las líneas finas. */}
               <Image src={e.src} alt={`Esquema del Código: ${e.titulo}`} width={e.w} height={e.h} unoptimized className="mx-auto h-auto max-h-[60rem] w-auto max-w-full" />

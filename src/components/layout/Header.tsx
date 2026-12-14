@@ -9,6 +9,7 @@ import { NAV_GRUPOS, NAV_SECUNDARIA } from "@/lib/config/navegacion";
 import { AbrirMigue } from "@/components/migue/AbrirMigue";
 import { MigueAvatar } from "@/components/migue/MigueAvatar";
 import { Buscador } from "@/components/busqueda/Buscador";
+import { BotonTema } from "@/components/layout/BotonTema";
 
 export function Header() {
   const pathname = usePathname();
@@ -82,10 +83,12 @@ export function Header() {
   const idGrupo = (g: string) => `${base}-${g.replace(/\s+/g, "-").toLowerCase()}`;
 
   return (
-    <header className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-[border-color,box-shadow] duration-300 ${scrolled || menu || buscar ? "border-trazo-fuerte/70 shadow-[0_8px_20px_-18px_rgb(9_36_74/0.6)]" : "border-transparent"}`}>
+    <header className={`sticky top-0 z-50 border-b bg-surface/95 backdrop-blur transition-[border-color,box-shadow] duration-300 ${scrolled || menu || buscar ? "border-trazo-fuerte/70 shadow-header" : "border-transparent"}`}>
       <div className="mx-auto flex h-[var(--header-h)] max-w-[88rem] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Planificación Urbanística — Inicio">
-          <Image src="/brand/logo-smt.png" alt="Ciudad San Miguel de Tucumán" width={409} height={121} priority className="h-9 w-auto sm:h-10" />
+          <Image src="/brand/logo-smt.png" alt="Ciudad San Miguel de Tucumán" width={409} height={121} priority className="h-9 w-auto sm:h-10 oscuro:hidden" />
+          {/* Versión negativa oficial del logo, para el tema oscuro. */}
+          <Image src="/brand/logo-smt-neg.png" alt="Ciudad San Miguel de Tucumán" width={910} height={297} priority className="hidden h-9 w-auto sm:h-10 oscuro:block" />
           <span className="hidden h-8 w-px bg-trazo-fuerte sm:block" aria-hidden />
           <span className="hidden min-w-0 sm:block">
             <span className="block truncate text-[1.02rem] font-extrabold leading-tight tracking-tight text-tinta">Planificación Urbanística</span>
@@ -100,9 +103,9 @@ export function Header() {
                 const sel = activo(n.href);
                 return (
                   <li key={n.href}>
-                    <Link href={n.href} aria-current={sel ? "page" : undefined} className={`relative flex min-h-11 items-center whitespace-nowrap px-3 text-[0.93rem] font-semibold transition hover:text-accion ${sel ? "text-accion" : "text-tinta"}`}>
+                    <Link href={n.href} aria-current={sel ? "page" : undefined} className={`relative flex min-h-11 items-center whitespace-nowrap px-2 text-[0.9rem] 2xl:px-3 2xl:text-[0.93rem] font-semibold transition hover:text-accion ${sel ? "text-accion" : "text-tinta"}`}>
                       {n.label}
-                      {sel && <span className="absolute inset-x-3 bottom-1 h-0.5 bg-accion" aria-hidden />}
+                      {sel && <span className="absolute inset-x-2 bottom-1 h-0.5 bg-accion 2xl:inset-x-3" aria-hidden />}
                     </Link>
                   </li>
                 );
@@ -125,13 +128,13 @@ export function Header() {
                     aria-expanded={abierto}
                     aria-controls={idGrupo(n.grupo)}
                     onClick={() => setGrupo(abierto ? null : n.grupo)}
-                    className={`relative flex min-h-11 items-center gap-1 whitespace-nowrap px-3 text-[0.93rem] font-semibold transition hover:text-accion ${sel || abierto ? "text-accion" : "text-tinta"}`}
+                    className={`relative flex min-h-11 items-center gap-1 whitespace-nowrap px-2 text-[0.9rem] 2xl:px-3 2xl:text-[0.93rem] font-semibold transition hover:text-accion ${sel || abierto ? "text-accion" : "text-tinta"}`}
                   >
                     {n.grupo}
                     <ChevronDown className={`size-4 transition-transform duration-200 ${abierto ? "rotate-180" : ""}`} aria-hidden />
-                    {sel && <span className="absolute inset-x-3 bottom-1 h-0.5 bg-accion" aria-hidden />}
+                    {sel && <span className="absolute inset-x-2 bottom-1 h-0.5 bg-accion 2xl:inset-x-3" aria-hidden />}
                   </button>
-                  <div id={idGrupo(n.grupo)} hidden={!abierto} className="absolute left-0 top-full mt-2 w-80 rounded-md border border-trazo bg-white p-2 shadow-[0_18px_40px_-22px_rgb(9_36_74/0.5)]">
+                  <div id={idGrupo(n.grupo)} hidden={!abierto} className="absolute left-0 top-full mt-2 w-80 rounded-md border border-trazo bg-surface p-2 shadow-[0_18px_40px_-22px_rgb(9_36_74/0.5)]">
                     <ul>
                       {n.items.map((it) => (
                         <li key={it.href}>
@@ -163,7 +166,8 @@ export function Header() {
             {buscar ? <X className="size-5" aria-hidden /> : <Search className="size-5" aria-hidden />}
             <span className="sr-only">{buscar ? "Cerrar buscador" : "Buscar en el portal"}</span>
           </button>
-          <AbrirMigue className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-amarillo-eu py-1 pl-1.5 pr-4 text-[0.92rem] font-bold text-tinta transition hover:-translate-y-0.5 hover:shadow-glow-sm sm:pr-5">
+          <BotonTema className="grid size-11 place-items-center rounded-md text-tinta transition hover:bg-marfil hover:text-accion" />
+          <AbrirMigue className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-amarillo-eu py-1 pl-1.5 pr-4 text-[0.92rem] font-bold text-tinta-fija transition hover:-translate-y-0.5 hover:shadow-glow-sm sm:pr-5">
             <MigueAvatar tamano={32} />
             <span className="sm:hidden xl:inline 2xl:hidden">Migue</span>
             <span className="hidden sm:inline xl:hidden 2xl:inline">Preguntale a Migue</span>
@@ -186,7 +190,7 @@ export function Header() {
       </div>
 
       {buscar && (
-        <div id="buscador-general" className="absolute inset-x-0 top-full border-t border-trazo bg-white shadow-header">
+        <div id="buscador-general" className="absolute inset-x-0 top-full border-t border-trazo bg-surface shadow-header">
           <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6">
             <Buscador autoFocus />
           </div>
@@ -194,7 +198,7 @@ export function Header() {
       )}
 
       {menu && (
-        <nav id="menu-movil" aria-label="Menú" className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-trazo bg-white px-4 pb-10 pt-4 xl:hidden">
+        <nav id="menu-movil" aria-label="Menú" className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-trazo bg-surface px-4 pb-10 pt-4 xl:hidden">
           <ul className="grid gap-5">
             {NAV_GRUPOS.map((n, i) =>
               "href" in n ? (
