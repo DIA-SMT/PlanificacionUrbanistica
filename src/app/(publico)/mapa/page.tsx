@@ -4,19 +4,22 @@ import { VisorPlanos, type VistaPlano } from "@/components/mapa/VisorPlanos";
 import { Aviso, Container, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { cuadrantes, gruposDistritos, medios, planoGeneral, urlPlano } from "@/lib/data";
+import planoCiudad from "@data/plano-ciudad.json";
 
 export const metadata: Metadata = {
   title: "Mapa urbanístico",
-  description: "Planos de distritos del Código de Planeamiento Urbano por cuadrante y sector, y plano base de la ciudad (octubre de 2023).",
+  description: "Plano de toda la ciudad con los distritos, calles y numeración (octubre de 2023), con buscador de direcciones, y las láminas de distritos del Código de Planeamiento Urbano.",
 };
 
 const FUENTE_CODIGO = "Código de Planeamiento Urbano (presentación 2017)";
 
-type Props = { searchParams: Promise<{ vista?: string }> };
+type Props = { searchParams: Promise<{ vista?: string; buscar?: string }> };
 
 export default async function MapaPage({ searchParams }: Props) {
   const dim = (media: string) => medios[media] ?? { w: 1000, h: 1000 };
+  const base = medios["plano-base-2023"];
   const vistas: VistaPlano[] = [
+    { id: "ciudad", titulo: "Plano de la ciudad", grupo: "ciudad", url: "", w: planoCiudad.w, h: planoCiudad.h, zonas: [], fuente: "Plano base (lámina de AutoCAD)", fecha: "octubre de 2023", descarga: "/api/documentos/plano-base-2023" },
     { id: "general", titulo: planoGeneral.titulo, grupo: "general", url: urlPlano(planoGeneral.media), ...dim(planoGeneral.media), zonas: [], fuente: `${FUENTE_CODIGO}, diapositiva ${planoGeneral.slide}`, fecha: "sin fecha en la lámina", descarga: "/api/documentos/codigo-2017" },
   ];
   for (const c of cuadrantes) {
@@ -49,22 +52,21 @@ export default async function MapaPage({ searchParams }: Props) {
       }),
     );
   }
-  const base = medios["plano-base-2023"];
-  if (base?.archivo) vistas.push({ id: "base", titulo: "Plano base de la ciudad", grupo: "base", url: `/planos/${base.archivo}`, w: base.w, h: base.h, zonas: [], fuente: "Plano base (lámina de AutoCAD)", fecha: "octubre de 2023", descarga: "/api/documentos/plano-base-2023" });
-
-  const { vista } = await searchParams;
-  // ?vista=NO abre directo un cuadrante (lo usa la consulta por ubicación).
-  const inicial = vista && vistas.some((v) => v.id === vista) ? vista : "general";
+  const { vista, buscar } = await searchParams;
+  // ?vista=NO abre directo la lámina de un cuadrante; ?buscar=… busca en el plano de la ciudad.
+  const pedida = vista === "base" ? "ciudad" : vista;
+  const inicial = !buscar && pedida && vistas.some((v) => v.id === pedida) ? pedida : "ciudad";
+  const consulta = (buscar ?? "").slice(0, 120);
 
   return (
     <>
-      <PageHeader eyebrow="Mapa urbanístico" title="Planos de distritos de la ciudad" description="Recorré los planos oficiales por cuadrante y sector, o abrí el plano base de 2023. Son las láminas originales, sin alterar." />
+      <PageHeader eyebrow="Mapa urbanístico" title="Plano de distritos de la ciudad" description="Toda la ciudad en un solo plano: acercate hasta leer calles, numeración y distritos, o buscá una dirección. También están las láminas del Código 2017 por cuadrante y sector." />
       <Container className="pt-6">
-        <VisorPlanos key={inicial} vistas={vistas} inicial={inicial} capasPdf={base?.capasPdf ?? []} />
+        <VisorPlanos key={`${inicial}-${consulta}`} vistas={vistas} inicial={inicial} capasPdf={base?.capasPdf ?? []} buscar={consulta} />
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <div className="grid content-start gap-3">
             <Aviso tipo="advertencia">
-              <strong>Planos sin georreferenciación.</strong> Los documentos entregados no traen coordenadas, por eso se muestran como láminas y no sobre un mapa geográfico. El portal todavía no puede ubicar una dirección o un padrón dentro de un distrito.
+              <strong>Cómo funciona el buscador.</strong> El plano no tiene coordenadas geográficas: el buscador usa sus rótulos (nombres de calles y números de altura) y te lleva a la cuadra. El distrito es el código del polígono azul que la encierra. Todavía no se puede ubicar un padrón ni dar el distrito de forma automática.
             </Aviso>
             <Aviso>
               <strong>Parque 9 de Julio.</strong> Figura rotulado en los planos y con capas propias en el plano base, pero la documentación no incluye una lámina de detalle. Su tratamiento es el del Distrito Parque Urbano (<Link href="/distritos/PU" className="font-bold text-primary hover:underline">PU, Art. 17.º</Link>).

@@ -55,11 +55,11 @@ export const GUIA_PORTAL = [
     rutas: ["/mapa"],
     titulo: "Mapa urbanístico",
     texto: [
-      "Para qué sirve: muestra los planos oficiales de distritos por cuadrante y sector, y el plano base de la ciudad de 2023. Son las láminas originales, sin alterar.",
-      "Cómo se usa: 1. Elegí la lámina con los botones «Ciudad», Noroeste, Noreste, Sureste, Suroeste o «Plano base 2023». 2. En un cuadrante, entrá a un sector con los botones de «Sectores» o tocando los rectángulos resaltados sobre la lámina; el botón «Cuadrante» vuelve atrás. 3. Acercá y mové con el mouse, el dedo o las teclas + / − y las flechas. 4. «Capas» permite mostrar u ocultar los sectores del cuadrante; «Pantalla completa» agranda el visor. 5. Debajo, los códigos de distrito abren la ficha de cada uno, y el pie del visor tiene el enlace al documento original.",
-      "Tené en cuenta: los planos no están georreferenciados: el portal todavía no puede ubicar una dirección o un padrón dentro de un distrito. Para identificar el distrito, buscá la cuadra en la lámina y leé su código.",
+      "Para qué sirve: muestra toda la ciudad en un solo plano (el plano base de octubre de 2023), con los distritos en azul, los nombres de las calles y la numeración en rojo de cada cuadra. También están las láminas de distritos del Código 2017 por cuadrante y sector.",
+      "Cómo se usa: 1. En «Plano de la ciudad», escribí una dirección (por ejemplo, «Av. Sáenz Peña 56»), una calle o un código de distrito en «Buscá una dirección, una calle o un distrito» y tocá «Buscar»: el plano se acerca y marca en naranja la cuadra, la calle o los rótulos del distrito. Si hay varias calles con ese nombre, «¿Era otra calle?» ofrece las demás. 2. Acercá y mové con el mouse, el dedo o las teclas + / − y las flechas. 3. El distrito de una cuadra es el código del polígono azul que la encierra. 4. «Láminas del Código 2017» muestra las láminas originales por cuadrante y sector. 5. «Pantalla completa» agranda el visor. Debajo, los códigos de distrito abren la ficha de cada uno, y el pie del visor tiene el enlace al documento original.",
+      "Tené en cuenta: el plano no tiene coordenadas geográficas: el buscador usa los rótulos del plano (calles y numeración) para llevarte a la cuadra, y el distrito lo leés en el plano. Si el plano no rotula esa altura junto a la calle, marca la calle entera. Todavía no se puede ubicar un padrón ni dar el distrito en forma automática; si la cuadra está sobre un límite, consultalo con la Dirección.",
     ],
-    claves: "mapa planos plano lamina cuadrante sector visor zoom capas pantalla completa plano base",
+    claves: "mapa planos plano lamina cuadrante sector visor zoom capas pantalla completa plano base plano de la ciudad buscar direccion altura cuadra numeracion",
   },
   {
     id: "distritos",
@@ -89,7 +89,7 @@ export const GUIA_PORTAL = [
     titulo: "Nomenclador de calles",
     texto: [
       "Para qué sirve: lista las calles, pasajes y avenidas con su código, cuadrante, tramo y tipo, tal como figuran en el nomenclador del Código.",
-      "Cómo se usa: 1. Escribí el nombre o el código en «Nombre o código de la calle» (sin «Av.» ni «Pje.» si no la encontrás). 2. Filtrá por «Cuadrante» y «Tipo»; «Limpiar» quita los filtros. 3. En la columna Ubicación, «Ver en el plano» abre el plano del cuadrante de esa calle y «¿Qué se permite acá?» abre la consulta por ubicación con la calle elegida. 4. «Descargar listado (CSV)» baja el listado filtrado. Se muestran 50 calles y «Ver más» agrega el resto.",
+      "Cómo se usa: 1. Escribí el nombre o el código en «Nombre o código de la calle» (sin «Av.» ni «Pje.» si no la encontrás). 2. Filtrá por «Cuadrante» y «Tipo»; «Limpiar» quita los filtros. 3. En la columna Ubicación, «Ver en el plano» abre el plano de la ciudad con esa calle marcada y «¿Qué se permite acá?» abre la consulta por ubicación con la calle elegida. 4. «Descargar listado (CSV)» baja el listado filtrado. Se muestran 50 calles y «Ver más» agrega el resto.",
       "Tené en cuenta: cada calle aparece como se dice («General Mariano de Acha») y, debajo, como la escribe el nomenclador, por apellido («Acha, General Mariano de»); se puede buscar de las dos formas. El nomenclador indica el cuadrante y el tramo, no el distrito urbanístico; una misma calle puede atravesar varios distritos.",
     ],
     claves: "nomenclador calles calle pasaje avenida codigo de calle cuadrante tramo csv descargar listado",
@@ -123,8 +123,8 @@ export const GUIA_PORTAL = [
     titulo: "¿Se permite mi actividad en esta ubicación?",
     texto: [
       "Para qué sirve: lleva de la actividad a la ubicación en tres pasos y muestra qué dicen las planillas de usos para el distrito elegido.",
-      "Cómo se usa: 1. «¿Qué actividad querés desarrollar?»: buscá la actividad o el rubro y elegila; verás en qué distritos figura como permitida, condicionada, sin símbolo o a evaluar por la Dirección. 2. «¿Dónde queda?»: buscá tu calle y abrí el plano de su cuadrante; buscá tu cuadra y leé el código del distrito. 3. «¿En qué distrito está?»: tocá ese código. 4. El resultado muestra el estado, estacionamiento, carga y descarga, observaciones y botones a la ficha del distrito, la hoja de la planilla, la factibilidad y la Dirección. Si ya sabés el distrito, podés saltear el paso 2; «Cambiar actividad» y «Cambiar calle» reinician cada paso.",
-      "Tené en cuenta: el portal todavía no ubica una dirección automáticamente porque los planos no tienen coordenadas, y una misma calle puede atravesar varios distritos: mirá la cuadra exacta.",
+      "Cómo se usa: 1. «¿Qué actividad querés desarrollar?»: buscá la actividad o el rubro y elegila; verás en qué distritos figura como permitida, condicionada, sin símbolo o a evaluar por la Dirección. 2. «¿Dónde queda?»: escribí la dirección (calle y altura, por ejemplo «Av. Sáenz Peña 56») y elegí la calle; abajo aparece el plano de la ciudad con la cuadra marcada en naranja: leé el código del distrito del polígono azul que la encierra. 3. «¿En qué distrito está?»: tocá ese código. 4. El resultado muestra el estado, estacionamiento, carga y descarga, observaciones y botones a la ficha del distrito, la hoja de la planilla, la factibilidad y la Dirección. Si ya sabés el distrito, podés saltear el paso 2; «Cambiar actividad» y «Cambiar calle» reinician cada paso.",
+      "Tené en cuenta: el plano no tiene coordenadas geográficas, así que el distrito no se calcula solo: lo leés vos en el plano, en la cuadra marcada. Una misma calle puede atravesar varios distritos: mirá la cuadra exacta.",
     ],
     claves: "se permite mi actividad ubicacion donde se permite tres pasos paso 1 paso 2 paso 3 actividad calle distrito resultado zona puedo poner",
   },
@@ -256,6 +256,17 @@ export const GUIA_PORTAL = [
       "Tené en cuenta: la misión y funciones todavía están pendientes de carga.",
     ],
     claves: "la direccion institucional de donde sale la informacion fuentes datos",
+  },
+  {
+    id: "propuestas",
+    rutas: ["/consultas/propuestas"],
+    titulo: "Propuestas de la Dirección",
+    texto: [
+      "Para qué sirve: presenta dos servicios que la Dirección propone sumar y que todavía no están vigentes: la consulta técnica barrial y el soporte técnico al profesional y al vecino.",
+      "Cómo se usa: 1. Cada propuesta lleva la etiqueta «Propuesta · todavía no vigente». 2. El soporte técnico tendría dos modalidades: digital para profesionales y personal para vecinos, pensada para quienes no usan la web. 3. Mientras tanto, «Preguntarle a Migue» abre el asistente y «Atención y contacto» muestra cómo llegar a la Dirección.",
+      "Tené en cuenta: estas propuestas todavía no se pueden pedir; cuando se aprueben, la página va a explicar cómo hacerlo.",
+    ],
+    claves: "propuestas consulta tecnica barrial barrio soporte tecnico profesional vecino no vigente",
   },
   {
     id: "contacto",

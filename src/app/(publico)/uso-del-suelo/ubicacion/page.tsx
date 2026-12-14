@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, ExternalLink, MapPinned } from "lucide-react";
+import { ArrowRight, Maximize2 } from "lucide-react";
+import { PlanoCiudad } from "@/components/mapa/PlanoCiudad";
 import { SelectorConsulta, type OpcionConsulta } from "@/components/usos/SelectorConsulta";
 import { COLOR_USO, MARCADOR_USO, PastillaUso } from "@/components/usos/PastillaUso";
 import { Aviso, btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
-import { calles, cuadrantes, distritos, getActividad, getDistrito, gruposDistritos, planoGeneral, urlPlano, usos } from "@/lib/data";
+import { calles, distritos, getActividad, getDistrito, gruposDistritos, usos } from "@/lib/data";
 import { nombreNatural } from "@/lib/data/calles";
 import { explicarRequerimiento } from "@/lib/usos/clasificar";
-import { agruparPorEstado, planosDeCuadrante, usoPorDistrito } from "@/lib/usos/ubicacion";
+import { agruparPorEstado, usoPorDistrito } from "@/lib/usos/ubicacion";
 
 export const metadata: Metadata = {
   title: "¿Se permite mi actividad en esta ubicación?",
-  description: "Elegí la actividad, ubicá tu calle en el plano de distritos y consultá qué dicen las planillas de usos del suelo para ese distrito.",
+  description: "Elegí la actividad, escribí la dirección para verla en el plano de distritos y consultá qué dicen las planillas de usos del suelo para ese distrito.",
 };
 
-type Props = { searchParams: Promise<{ actividad?: string; calle?: string; distrito?: string; q?: string }> };
+type Props = { searchParams: Promise<{ actividad?: string; calle?: string; altura?: string; distrito?: string; q?: string }> };
 
 const RUTA = "/uso-del-suelo/ubicacion";
 
@@ -53,6 +53,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
   const sp = await searchParams;
   const actividad = sp.actividad ? getActividad(sp.actividad) : undefined;
   const calle = sp.calle ? calles.find((c) => String(c.id) === sp.calle) : undefined;
+  const altura = calle && /^\d{1,5}$/.test(sp.altura ?? "") ? sp.altura : undefined;
   const distrito = sp.distrito ? getDistrito(sp.distrito) : undefined;
   const hoja = actividad ? usos.hojas.find((h) => h.hoja === actividad.hoja) : undefined;
   const leyenda = hoja?.leyenda ?? [];
@@ -60,7 +61,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
   const resultadoDe = new Map(porDistrito.map((u) => [u.codigo, u.resultado]));
   const resultado = distrito ? resultadoDe.get(distrito.codigo) : undefined;
 
-  const actual = { actividad: actividad?.id, calle: calle ? String(calle.id) : undefined, distrito: distrito?.codigo };
+  const actual = { actividad: actividad?.id, calle: calle ? String(calle.id) : undefined, altura, distrito: distrito?.codigo };
   const consulta = (cambios: Partial<typeof actual>) => {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries({ ...actual, ...cambios })) if (v) p.set(k, v);
@@ -70,20 +71,20 @@ export default async function UbicacionPage({ searchParams }: Props) {
     const q = consulta(cambios);
     return `${RUTA}${q ? `?${q}` : ""}${ancla ? `#${ancla}` : ""}`;
   };
-  const sin = (k: keyof typeof actual) => consulta({ [k]: undefined });
-  const planos = calle ? planosDeCuadrante(calle.cuadrante).map((id) => cuadrantes.find((c) => c.id === id)).filter((c) => c !== undefined) : [];
+  const sin = (k: keyof typeof actual) => consulta({ [k]: undefined, ...(k === "calle" ? { altura: undefined } : {}) });
+  const enPlano = calle ? `${nombreNatural(calle.nombre)}${altura ? ` ${altura}` : ""}` : "";
 
   return (
     <>
       <PageHeader
         eyebrow="Usos del suelo"
         title="¿Se permite mi actividad en esta ubicación?"
-        description="En tres pasos: elegí la actividad, ubicá tu calle en el plano de distritos y elegí el distrito. Te mostramos qué dicen las planillas de usos del suelo."
+        description="En tres pasos: elegí la actividad, escribí la dirección para verla en el plano de distritos y elegí el distrito. Te mostramos qué dicen las planillas de usos del suelo."
         migas={[{ href: "/uso-del-suelo", label: "Usos del suelo" }]}
       />
       <Container className="pt-8">
         <Aviso>
-          Por ahora el portal no ubica una dirección automáticamente: los planos de distritos son láminas sin coordenadas. Por eso, en el paso 2 te abrimos el plano que corresponde a tu calle para que identifiques el distrito.
+          En el paso 2 escribí la calle y la altura: te mostramos esa cuadra en el plano de la ciudad, con los distritos. El plano no tiene coordenadas geográficas, así que el distrito lo confirmás vos mirando el polígono azul que encierra la cuadra.
         </Aviso>
 
         <ol className="mt-6 grid gap-5">
@@ -136,33 +137,25 @@ export default async function UbicacionPage({ searchParams }: Props) {
                     {nombreNatural(calle.nombre) !== calle.nombre && <p className="text-xs text-ink-soft">Nomenclador: {calle.nombre}</p>}
                     <p className="text-sm text-ink-soft">{[calle.tipo, calle.cuadrante ? `cuadrante ${calle.cuadrante}` : "sin cuadrante en el nomenclador", calle.tramo && `tramo ${calle.tramo}`, calle.codigo && `código ${calle.codigo}`].filter(Boolean).join(" · ")}</p>
                   </div>
-                  <Link href={enlace({ calle: undefined }, "paso-ubicacion")} className={btn.neutro}>
+                  <Link href={enlace({ calle: undefined, altura: undefined }, "paso-ubicacion")} className={btn.neutro}>
                     Cambiar calle
                   </Link>
                 </div>
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-ink">
-                  Abrí el plano, buscá tu cuadra y fijate el código del distrito que la contiene (por ejemplo, C2 o R2a). Una misma calle puede atravesar varios distritos: mirá la cuadra exacta.
+                  En el plano de la ciudad te marcamos en naranja la calle{altura ? " y, si el plano rotula esa altura, la cuadra" : ""}. Fijate el código del distrito del polígono azul que encierra tu cuadra (por ejemplo, C2 o R2a) y elegilo en el paso 3.{!altura && ` Para ir directo a la cuadra, escribí la altura en el buscador del plano (por ejemplo, «${nombreNatural(calle.nombre)} 500»).`}
                 </p>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {(planos.length ? planos.map((c) => ({ href: `/mapa?vista=${c.id}`, titulo: `Plano del cuadrante ${c.nombre}`, media: c.media })) : [{ href: "/mapa", titulo: planoGeneral.titulo, media: planoGeneral.media }]).map((p) => (
-                    <li key={p.href}>
-                      <a href={p.href} target="_blank" rel="noopener" className="eu-tarjeta group block overflow-hidden rounded-md border border-trazo bg-surface">
-                        <Image src={urlPlano(p.media, true)} alt="" width={640} height={676} className="aspect-[4/3] w-full border-b border-trazo bg-marfil object-contain p-2" />
-                        <span className="flex items-center gap-2 px-4 py-3 font-bold text-ink">
-                          <MapPinned className="size-4 shrink-0 text-accion" aria-hidden />
-                          {p.titulo}
-                          <ExternalLink className="ml-auto size-4 shrink-0 text-accion" aria-hidden />
-                          <span className="sr-only">(se abre en otra pestaña)</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                {planos.length > 1 && <p className="mt-3 text-sm text-ink-soft">El nomenclador la ubica en el cuadrante «{calle.cuadrante}»: puede figurar en cualquiera de los dos planos.</p>}
+                <div className="isolate mt-4 overflow-hidden rounded-md border border-trazo">
+                  <PlanoCiudad key={enPlano} buscar={enPlano} alto="h-[30rem] max-h-[70vh]" rueda={false} />
+                </div>
+                <p className="mt-3 text-sm">
+                  <Link href={`/mapa?buscar=${encodeURIComponent(enPlano)}`} className={btn.texto}>
+                    <Maximize2 className="size-4" aria-hidden /> Abrir el plano grande
+                  </Link>
+                </p>
               </>
             ) : (
               <>
-                <SelectorConsulta opciones={OPCIONES_CALLE} etiqueta="Buscá la calle" placeholder="Ej.: 24 de Setiembre, Av. Mate de Luna…" param="calle" base={sin("calle")} ancla="paso-ubicacion" />
+                <SelectorConsulta opciones={OPCIONES_CALLE} etiqueta="Escribí la dirección" placeholder="Ej.: Av. Sáenz Peña 56, Mate de Luna 2300…" param="calle" base={sin("calle")} ancla="paso-ubicacion" direccion />
                 <p className="mt-4 text-sm text-ink-soft">
                   ¿Ya sabés el distrito? Pasá directo al paso 3. ¿No encontrás la calle?{" "}
                   <Link href="/mapa" className="font-bold text-accion hover:underline">

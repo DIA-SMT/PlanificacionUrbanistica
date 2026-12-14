@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tramites",
     "/tramites/factibilidad-comercial",
     "/consultas",
+    "/consultas/propuestas",
     "/institucional",
     "/contacto",
     ...distritos.map((d) => `/distritos/${d.codigo}`),

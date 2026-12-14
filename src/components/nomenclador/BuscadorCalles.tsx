@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { Download, ExternalLink, MapPinned, Search, X } from "lucide-react";
 import { btn, campo, EmptyState } from "@/components/ui/primitivas";
 import { coincide, normalizar, puntaje } from "@/lib/search/normalizar";
-import { planosDeCuadrante } from "@/lib/usos/ubicacion";
 import { nombreNatural } from "@/lib/data/calles";
 
 export interface CalleFila {
@@ -21,21 +20,15 @@ export interface CalleFila {
 
 const POR_PAGINA = 50;
 
-const NOMBRE_CUADRANTE: Record<string, string> = { NO: "Noroeste", NE: "Noreste", SE: "Sureste", SO: "Suroeste" };
-
-/** Enlaces al plano del cuadrante (o al general si no tiene) y a la consulta por ubicación. */
+/** Enlaces al plano de la ciudad (con la calle marcada) y a la consulta por ubicación. */
 function Ubicar({ calle }: { calle: CalleFila }) {
-  const planos = planosDeCuadrante(calle.cuadrante);
-  const enlaces = planos.length ? planos.map((p) => ({ href: `/mapa?vista=${p}`, texto: planos.length > 1 ? `Plano ${NOMBRE_CUADRANTE[p]}` : "Ver en el plano", titulo: `Plano del cuadrante ${NOMBRE_CUADRANTE[p]}` })) : [{ href: "/mapa", texto: "Ver el mapa", titulo: "Plano general de la ciudad" }];
   return (
     <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-      {enlaces.map((e) => (
-        <a key={e.href} href={e.href} target="_blank" rel="noopener" title={e.titulo} className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
-          {e.texto}
-          <ExternalLink className="size-3.5" aria-hidden />
-          <span className="sr-only"> de {nombreNatural(calle.nombre)} (se abre en otra pestaña)</span>
-        </a>
-      ))}
+      <a href={`/mapa?buscar=${encodeURIComponent(nombreNatural(calle.nombre))}`} target="_blank" rel="noopener" title="Plano de la ciudad con la calle marcada" className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
+        Ver en el plano
+        <ExternalLink className="size-3.5" aria-hidden />
+        <span className="sr-only"> {nombreNatural(calle.nombre)} (se abre en otra pestaña)</span>
+      </a>
       <Link href={`/uso-del-suelo/ubicacion?calle=${calle.id}#paso-actividad`} className="inline-flex min-h-8 items-center gap-1 font-bold text-accion hover:underline">
         <MapPinned className="size-3.5" aria-hidden />
         ¿Qué se permite acá?

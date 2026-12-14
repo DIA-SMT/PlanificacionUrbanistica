@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronRight, Search } from "lucide-react";
 import { puntaje } from "@/lib/search/normalizar";
 import { campo } from "@/components/ui/primitivas";
+import { separarDireccion } from "@/lib/mapa/plano-ciudad";
 
 export interface OpcionConsulta {
   id: string;
@@ -27,13 +28,17 @@ interface Props {
   inicial?: string;
   sugerencias?: string[];
   max?: number;
+  /** Se escribe una dirección: «Av. Sáenz Peña 56» busca la calle y lleva la altura en la URL (`altura=56`). */
+  direccion?: boolean;
 }
 
 /** Buscador de una lista con resultados como enlaces: elegir una opción la fija en la URL. */
-export function SelectorConsulta({ opciones, etiqueta, placeholder, param, base, ancla, inicial = "", sugerencias = [], max = 8 }: Props) {
+export function SelectorConsulta({ opciones, etiqueta, placeholder, param, base, ancla, inicial = "", sugerencias = [], max = 8, direccion = false }: Props) {
   const id = useId();
   const [q, setQ] = useState(inicial);
-  const consulta = q.trim();
+  const escrito = q.trim();
+  const { calle, altura } = direccion ? separarDireccion(escrito) : { calle: escrito, altura: null };
+  const consulta = calle.length >= 2 ? calle : escrito;
   const encontradas = useMemo(() => {
     if (consulta.length < 2) return [];
     return opciones
@@ -42,7 +47,7 @@ export function SelectorConsulta({ opciones, etiqueta, placeholder, param, base,
       .sort((a, b) => b.p - a.p || a.o.titulo.localeCompare(b.o.titulo, "es"))
       .map((x) => x.o);
   }, [opciones, consulta]);
-  const href = (o: OpcionConsulta) => `?${base ? `${base}&` : ""}${param}=${encodeURIComponent(o.id)}${ancla ? `#${ancla}` : ""}`;
+  const href = (o: OpcionConsulta) => `?${base ? `${base}&` : ""}${param}=${encodeURIComponent(o.id)}${altura !== null ? `&altura=${altura}` : ""}${ancla ? `#${ancla}` : ""}`;
 
   return (
     <div>
@@ -64,7 +69,7 @@ export function SelectorConsulta({ opciones, etiqueta, placeholder, param, base,
         </p>
       )}
       <p id={`${id}-estado`} role="status" className={consulta.length >= 2 ? "mt-3 text-sm text-ink-soft" : "sr-only"}>
-        {consulta.length >= 2 && (encontradas.length === 0 ? `No encontramos “${consulta}”. Probá con otra palabra.` : `${encontradas.length} ${encontradas.length === 1 ? "resultado" : "resultados"}${encontradas.length > max ? `: te mostramos los ${max} primeros` : ""}`)}
+        {consulta.length >= 2 && (encontradas.length === 0 ? `No encontramos “${escrito}”. Probá con otra palabra.` : `${encontradas.length} ${encontradas.length === 1 ? "resultado" : "resultados"}${encontradas.length > max ? `: te mostramos los ${max} primeros` : ""}${altura !== null ? `. Elegí la calle y te mostramos la cuadra del ${altura} en el plano.` : ""}`)}
       </p>
       {encontradas.length > 0 && (
         <ul className="mt-2 grid gap-2">

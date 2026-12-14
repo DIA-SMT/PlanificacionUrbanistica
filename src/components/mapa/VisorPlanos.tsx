@@ -5,6 +5,7 @@ import "leaflet/dist/leaflet.css";
 import type { Map as LeafletMap } from "leaflet";
 import { ArrowLeft, Download, Layers, Lock, Maximize2, Minimize2 } from "lucide-react";
 import { btn } from "@/components/ui/primitivas";
+import { PlanoCiudad } from "./PlanoCiudad";
 
 export interface ZonaActiva {
   /** Fracciones (0–1) sobre la imagen, con origen arriba a la izquierda. */
@@ -19,7 +20,7 @@ export interface ZonaActiva {
 export interface VistaPlano {
   id: string;
   titulo: string;
-  grupo: "general" | "cuadrante" | "sector" | "base";
+  grupo: "ciudad" | "general" | "cuadrante" | "sector";
   cuadrante?: string;
   padre?: string;
   url: string;
@@ -33,9 +34,9 @@ export interface VistaPlano {
   descarga: string;
 }
 
-const CAPAS_SIN_DATOS = ["Distritos (polígonos consultables)", "Parcelas y padrones", "Ejes de calles", "Restricciones y afectaciones", "Patrimonio", "Buscador de direcciones"];
+const CAPAS_SIN_DATOS = ["Distrito automático por dirección", "Parcelas y padrones", "Restricciones y afectaciones", "Patrimonio"];
 
-export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[]; inicial: string; capasPdf: string[] }) {
+export function VisorPlanos({ vistas, inicial, capasPdf, buscar = "" }: { vistas: VistaPlano[]; inicial: string; capasPdf: string[]; buscar?: string }) {
   const [vistaId, setVistaId] = useState(inicial);
   const [completa, setCompleta] = useState(false);
   const [panel, setPanel] = useState(false);
@@ -47,6 +48,8 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
 
   useEffect(() => {
     let cancelado = false;
+    // El plano de la ciudad tiene su propio mapa (PlanoCiudad).
+    if (vista.grupo === "ciudad") return;
     (async () => {
       const L = (await import("leaflet")).default;
       if (cancelado || !cont.current) return;
@@ -117,17 +120,12 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
     // `isolate`: las capas de Leaflet (z-index 400–1000) quedan contenidas y no tapan el encabezado fijo.
     <div ref={marco} className="isolate flex flex-col overflow-hidden rounded-lg bg-surface shadow-eu border border-trazo">
       <div className="flex flex-wrap items-center gap-2 border-b border-line p-3">
-        <button type="button" className={chip(vista.grupo === "general")} aria-pressed={vista.grupo === "general"} onClick={() => setVistaId("general")}>
-          Ciudad
+        <button type="button" className={chip(vista.grupo === "ciudad")} aria-pressed={vista.grupo === "ciudad"} onClick={() => setVistaId("ciudad")}>
+          Plano de la ciudad
         </button>
-        {cuadrantes.map((c) => (
-          <button key={c.id} type="button" className={chip(vista.id === c.id || vista.padre === c.id)} aria-pressed={vista.id === c.id || vista.padre === c.id} onClick={() => setVistaId(c.id)}>
-            <span className="sm:hidden">{c.cuadrante}</span>
-            <span className="hidden sm:inline">{c.titulo.replace("Cuadrante ", "")}</span>
-          </button>
-        ))}
-        <button type="button" className={chip(vista.grupo === "base")} aria-pressed={vista.grupo === "base"} onClick={() => setVistaId("base")}>
-          Plano base 2023
+        <button type="button" className={chip(vista.grupo !== "ciudad")} aria-pressed={vista.grupo !== "ciudad"} onClick={() => setVistaId("general")}>
+          <span className="sm:hidden">Láminas 2017</span>
+          <span className="hidden sm:inline">Láminas del Código 2017</span>
         </button>
         <span className="ml-auto flex gap-2">
           <button type="button" className={btn.neutro} aria-expanded={panel} onClick={() => setPanel((p) => !p)}>
@@ -140,6 +138,21 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
           </button>
         </span>
       </div>
+
+      {vista.grupo !== "ciudad" && (
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-line bg-canvas px-3 py-2">
+          <span className="mr-1 text-xs font-bold uppercase tracking-wide text-ink-soft">Lámina</span>
+          <button type="button" className={chip(vista.grupo === "general")} aria-pressed={vista.grupo === "general"} onClick={() => setVistaId("general")}>
+            Cuadrantes
+          </button>
+          {cuadrantes.map((c) => (
+            <button key={c.id} type="button" className={chip(vista.id === c.id || vista.padre === c.id)} aria-pressed={vista.id === c.id || vista.padre === c.id} onClick={() => setVistaId(c.id)}>
+              <span className="sm:hidden">{c.cuadrante}</span>
+              <span className="hidden sm:inline">{c.titulo.replace("Cuadrante ", "")}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {hermanos.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 border-b border-line bg-canvas px-3 py-2">
@@ -158,16 +171,22 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
       )}
 
       <div className="relative">
+        {vista.grupo === "ciudad" ? (
+          <PlanoCiudad buscar={buscar} alto={completa ? "h-[calc(100vh-15rem)]" : "h-[68vh] min-h-[26rem]"} />
+        ) : (
         <div ref={cont} role="application" aria-label={`Visor del plano: ${vista.titulo}. Usá las teclas + y − para acercar y las flechas para desplazarte.`} className={`w-full bg-canvas ${completa ? "h-[calc(100vh-11rem)]" : "h-[68vh] min-h-[26rem]"}`} />
+        )}
         {panel && (
           <div className="absolute right-3 top-3 z-[1000] w-[min(20rem,calc(100%-1.5rem))] rounded-md bg-surface p-4 text-sm shadow-[var(--shadow-lift)] border border-trazo">
             <p className="font-extrabold text-ink">Capas</p>
             <label className="mt-2 flex items-center gap-2 font-semibold text-ink">
-              <input type="checkbox" checked readOnly disabled className="size-4 accent-primary" /> Lámina original (imagen)
+              <input type="checkbox" checked readOnly disabled className="size-4 accent-primary" /> {vista.grupo === "ciudad" ? "Plano base 2023 con distritos, calles y numeración" : "Lámina original (imagen)"}
             </label>
+            {vista.grupo !== "ciudad" && (
             <label className={`mt-1.5 flex items-center gap-2 font-semibold ${vista.zonas.length ? "text-ink" : "text-ink-soft"}`}>
               <input type="checkbox" checked={zonasVisibles && vista.zonas.length > 0} disabled={!vista.zonas.length} onChange={(e) => setZonasVisibles(e.target.checked)} className="size-4 accent-primary" /> Sectores del cuadrante
             </label>
+            )}
             <p className="mt-3 text-xs font-bold uppercase tracking-wide text-ink-soft">Sin datos todavía</p>
             <ul className="mt-1 grid gap-1">
               {CAPAS_SIN_DATOS.map((c) => (
@@ -176,8 +195,8 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-ink-soft">Estas capas se habilitan cuando la Dirección entregue cartografía georreferenciada. No se superponen imágenes con coordenadas estimadas.</p>
-            {vista.grupo === "base" && capasPdf.length > 0 && (
+            <p className="mt-2 text-xs text-ink-soft">Estas capas se habilitan cuando la Dirección entregue cartografía georreferenciada. El buscador usa los rótulos del plano (calles, numeración y códigos de distrito); no estima coordenadas.</p>
+            {vista.grupo === "ciudad" && capasPdf.length > 0 && (
               <details className="mt-3">
                 <summary className="cursor-pointer font-bold text-primary">Capas del archivo original ({capasPdf.length})</summary>
                 <ul className="mt-1 max-h-40 overflow-y-auto text-xs text-ink-soft">
@@ -185,7 +204,7 @@ export function VisorPlanos({ vistas, inicial, capasPdf }: { vistas: VistaPlano[
                     <li key={c}>{c}</li>
                   ))}
                 </ul>
-                <p className="mt-1 text-xs text-ink-soft">En el portal el plano se muestra como una sola imagen; las capas sólo pueden activarse abriendo el PDF original.</p>
+                <p className="mt-1 text-xs text-ink-soft">En el portal el plano se muestra con todas sus capas juntas; para activarlas por separado, abrí el PDF original.</p>
               </details>
             )}
           </div>
