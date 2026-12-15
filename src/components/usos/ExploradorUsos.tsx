@@ -34,6 +34,8 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
   const [q, setQ] = useState(params.get("q") ?? "");
   const [categoria, setCategoria] = useState(params.get("categoria") ?? "");
   const [distrito, setDistrito] = useState(params.get("distrito") ?? "");
+  // Desde el plano de la ciudad se llega con ?distrito=X&permitidas=1.
+  const [soloPermitidas, setSoloPermitidas] = useState(params.get("permitidas") === "1");
   const [vista, setVista] = useState<"simple" | "matriz">("simple");
   const [pagina, setPagina] = useState(0);
   const [abierta, setAbierta] = useState<string | null>(params.get("actividad"));
@@ -44,13 +46,15 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
 
   const filtradas = useMemo(() => {
     const idDirecto = params.get("actividad");
+    const colDistrito = distrito && soloPermitidas ? columnas.find((c) => c.distritos.includes(distrito)) : undefined;
     return actividades.filter((a) => {
+      if (distrito && soloPermitidas && (!colDistrito || (a.celdas[colDistrito.clave] ?? "").trim() !== "*")) return false;
       if (q.trim() && !(coincide(`${a.nombre} ${a.categoria ?? ""} ${a.rubro ?? ""} ${a.observaciones}`, q) || a.id === q.trim())) return false;
       if (categoria && a.categoriaId !== categoria) return false;
       if (!q.trim() && !categoria && idDirecto && abierta === idDirecto && a.id !== idDirecto) return false;
       return true;
     });
-  }, [actividades, q, categoria, params, abierta]);
+  }, [actividades, q, categoria, params, abierta, distrito, soloPermitidas, columnas]);
 
   const porPagina = POR_PAGINA[vista];
   const paginas = Math.max(1, Math.ceil(filtradas.length / porPagina));
@@ -87,7 +91,7 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
           </label>
           <label className="grid gap-1">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Distrito</span>
-            <select className={campo} value={distrito} onChange={(e) => setDistrito(e.target.value)}>
+            <select className={campo} value={distrito} onChange={(e) => { setDistrito(e.target.value); reset(); }}>
               <option value="">Sin elegir (ver todos)</option>
               {todosDistritos.map((d) => (
                 <option key={d.codigo} value={d.codigo}>
@@ -107,8 +111,14 @@ export function ExploradorUsos({ actividades, columnas, categorias, hojas, fuera
               </>
             )}
           </p>
+          {distrito && (
+            <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm font-bold text-ink">
+              <input type="checkbox" checked={soloPermitidas} onChange={(e) => { setSoloPermitidas(e.target.checked); reset(); }} className="size-4 accent-primary" />
+              Sólo las permitidas (*) en {distrito}
+            </label>
+          )}
           {(q || categoria || distrito) && (
-            <button type="button" className={btn.neutro} onClick={() => { setQ(""); setCategoria(""); setDistrito(""); setAbierta(null); reset(); }}>
+            <button type="button" className={btn.neutro} onClick={() => { setQ(""); setCategoria(""); setDistrito(""); setSoloPermitidas(false); setAbierta(null); reset(); }}>
               <X className="size-4" aria-hidden /> Limpiar
             </button>
           )}

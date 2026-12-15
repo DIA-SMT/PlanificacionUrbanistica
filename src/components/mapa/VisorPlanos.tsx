@@ -6,6 +6,7 @@ import type { Map as LeafletMap } from "leaflet";
 import { ArrowLeft, Download, Layers, Lock, Maximize2, Minimize2 } from "lucide-react";
 import { btn } from "@/components/ui/primitivas";
 import { PlanoCiudad } from "./PlanoCiudad";
+import type { DistritosPlano } from "@/lib/mapa/distritos-plano";
 
 export interface ZonaActiva {
   /** Fracciones (0–1) sobre la imagen, con origen arriba a la izquierda. */
@@ -34,9 +35,9 @@ export interface VistaPlano {
   descarga: string;
 }
 
-const CAPAS_SIN_DATOS = ["Distrito automático por dirección", "Parcelas y padrones", "Restricciones y afectaciones", "Patrimonio"];
+const CAPAS_SIN_DATOS = ["Parcelas y padrones", "Restricciones y afectaciones", "Patrimonio"];
 
-export function VisorPlanos({ vistas, inicial, capasPdf, buscar = "" }: { vistas: VistaPlano[]; inicial: string; capasPdf: string[]; buscar?: string }) {
+export function VisorPlanos({ vistas, inicial, capasPdf, buscar = "", distritos }: { vistas: VistaPlano[]; inicial: string; capasPdf: string[]; buscar?: string; distritos?: DistritosPlano }) {
   const [vistaId, setVistaId] = useState(inicial);
   const [completa, setCompleta] = useState(false);
   const [panel, setPanel] = useState(false);
@@ -172,7 +173,7 @@ export function VisorPlanos({ vistas, inicial, capasPdf, buscar = "" }: { vistas
 
       <div className="relative">
         {vista.grupo === "ciudad" ? (
-          <PlanoCiudad buscar={buscar} alto={completa ? "h-[calc(100vh-15rem)]" : "h-[68vh] min-h-[26rem]"} />
+          <PlanoCiudad buscar={buscar} distritos={distritos} alto={completa ? "h-[calc(100vh-15rem)]" : "h-[68vh] min-h-[26rem]"} />
         ) : (
         <div ref={cont} role="application" aria-label={`Visor del plano: ${vista.titulo}. Usá las teclas + y − para acercar y las flechas para desplazarte.`} className={`w-full bg-canvas ${completa ? "h-[calc(100vh-11rem)]" : "h-[68vh] min-h-[26rem]"}`} />
         )}

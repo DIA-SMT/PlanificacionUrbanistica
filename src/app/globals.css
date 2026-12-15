@@ -628,3 +628,39 @@ body:has(.eu) {
 :root[data-cambiando-tema] ::after {
   transition: none !important;
 }
+
+/* Plano de la ciudad: los colores de los distritos tiñen el plano sin tapar líneas ni textos. */
+.capa-distritos {
+  mix-blend-mode: multiply;
+}
+.globo-distrito {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 11rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: #1f2937;
+}
+.globo-distrito strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.globo-distrito strong span {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  border-radius: 0.2rem;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+.globo-distrito button {
+  justify-self: start;
+  margin-top: 0.15rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+.globo-distrito button:hover {
+  text-decoration: underline;
+}

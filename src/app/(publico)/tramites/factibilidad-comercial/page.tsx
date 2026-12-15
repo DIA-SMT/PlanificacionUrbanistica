@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Download } from "lucide-react";
 import { AsistenteFactibilidad } from "@/components/tramites/AsistenteFactibilidad";
-import { Aviso, btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { Aviso, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO, getInfoInstitucional, INFO_POR_DEFECTO } from "@/lib/config/institucional";
 
 export const metadata: Metadata = {
@@ -13,13 +12,7 @@ export default async function FactibilidadPage() {
   const info = await getInfoInstitucional();
   return (
     <>
-      <PageHeader eyebrow="Trámites · Circular N.º 01" title="Factibilidad de uso permitido para actividad comercial" description="Contanos tu caso y te decimos qué documentación tenés que llevar. No cargás ningún documento: todo queda en tu dispositivo." migas={[{ href: "/tramites", label: "Trámites" }]}>
-        <div className="flex flex-wrap items-center gap-2">
-          <a href="/api/documentos/circular-01" className={btn.suave}>
-            <Download className="size-4" aria-hidden /> Descargar la circular
-          </a>
-        </div>
-      </PageHeader>
+      <PageHeader eyebrow="Trámites" title="Factibilidad de uso permitido para actividad comercial" description="Contanos tu caso y te decimos qué documentación tenés que llevar. No cargás ningún documento: todo queda en tu dispositivo." migas={[{ href: "/tramites", label: "Trámites" }]} />
       <Container className="pt-8">
         <AsistenteFactibilidad autoridad={info.autoridadNota.valor ?? INFO_POR_DEFECTO.autoridadNota.valor!} diasAtencion={info.diasAtencion} zona={info.zona} aviso={AVISO_ORIENTATIVO} />
         <div className="mt-8 grid gap-3">

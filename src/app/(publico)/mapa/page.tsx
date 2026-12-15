@@ -5,6 +5,7 @@ import { Aviso, Container, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { cuadrantes, gruposDistritos, medios, planoGeneral, urlPlano } from "@/lib/data";
 import planoCiudad from "@data/plano-ciudad.json";
+import { resumenDistritosPlano } from "@/lib/mapa/resumen-distritos";
 
 export const metadata: Metadata = {
   title: "Mapa urbanístico",
@@ -62,11 +63,11 @@ export default async function MapaPage({ searchParams }: Props) {
     <>
       <PageHeader eyebrow="Mapa urbanístico" title="Plano de distritos de la ciudad" description="Toda la ciudad en un solo plano: acercate hasta leer calles, numeración y distritos, o buscá una dirección. También están las láminas del Código 2017 por cuadrante y sector." />
       <Container className="pt-6">
-        <VisorPlanos key={`${inicial}-${consulta}`} vistas={vistas} inicial={inicial} capasPdf={base?.capasPdf ?? []} buscar={consulta} />
+        <VisorPlanos key={`${inicial}-${consulta}`} vistas={vistas} inicial={inicial} capasPdf={base?.capasPdf ?? []} buscar={consulta} distritos={resumenDistritosPlano()} />
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <div className="grid content-start gap-3">
             <Aviso tipo="advertencia">
-              <strong>Cómo funciona el buscador.</strong> El plano no tiene coordenadas geográficas: el buscador usa sus rótulos (nombres de calles y números de altura) y te lleva a la cuadra. El distrito es el código del polígono azul que la encierra. Todavía no se puede ubicar un padrón ni dar el distrito de forma automática.
+              <strong>Cómo funciona.</strong> Los colores salen de los polígonos de distrito del plano 2023 y de sus rótulos: al tocar una zona, te decimos qué distrito marca el plano ahí. El buscador usa los rótulos de calles y alturas para llevarte a la cuadra. Cerca de un límite, o si es para un trámite, confirmalo con la Dirección. Todavía no se puede ubicar un padrón.
             </Aviso>
             <Aviso>
               <strong>Parque 9 de Julio.</strong> Figura rotulado en los planos y con capas propias en el plano base, pero la documentación no incluye una lámina de detalle. Su tratamiento es el del Distrito Parque Urbano (<Link href="/distritos/PU" className="font-bold text-primary hover:underline">PU, Art. 17.º</Link>).

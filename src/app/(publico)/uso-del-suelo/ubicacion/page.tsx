@@ -10,13 +10,14 @@ import { calles, distritos, getActividad, getDistrito, gruposDistritos, usos } f
 import { nombreNatural } from "@/lib/data/calles";
 import { explicarRequerimiento } from "@/lib/usos/clasificar";
 import { agruparPorEstado, usoPorDistrito } from "@/lib/usos/ubicacion";
+import { resumenDistritosPlano } from "@/lib/mapa/resumen-distritos";
 
 export const metadata: Metadata = {
   title: "¿Se permite mi actividad en esta ubicación?",
   description: "Elegí la actividad, escribí la dirección para verla en el plano de distritos y consultá qué dicen las planillas de usos del suelo para ese distrito.",
 };
 
-type Props = { searchParams: Promise<{ actividad?: string; calle?: string; altura?: string; distrito?: string; q?: string }> };
+type Props = { searchParams: Promise<{ actividad?: string; calle?: string; altura?: string; distrito?: string; desde?: string; q?: string }> };
 
 const RUTA = "/uso-del-suelo/ubicacion";
 
@@ -73,18 +74,22 @@ export default async function UbicacionPage({ searchParams }: Props) {
   };
   const sin = (k: keyof typeof actual) => consulta({ [k]: undefined, ...(k === "calle" ? { altura: undefined } : {}) });
   const enPlano = calle ? `${nombreNatural(calle.nombre)}${altura ? ` ${altura}` : ""}` : "";
+  const plano = resumenDistritosPlano();
+  // El plano elige el distrito solo: vuelve a esta misma consulta con ?distrito=X.
+  const vincular = { base: `${RUTA}?${consulta({ distrito: undefined })}`, actual: distrito?.codigo };
+  const color = (codigo: string) => plano.info[codigo]?.color;
 
   return (
     <>
       <PageHeader
         eyebrow="Usos del suelo"
         title="¿Se permite mi actividad en esta ubicación?"
-        description="En tres pasos: elegí la actividad, escribí la dirección para verla en el plano de distritos y elegí el distrito. Te mostramos qué dicen las planillas de usos del suelo."
+        description="Elegí la actividad y escribí la dirección o tocá tu zona en el plano: el distrito se reconoce solo y te mostramos qué dicen las planillas de usos del suelo."
         migas={[{ href: "/uso-del-suelo", label: "Usos del suelo" }]}
       />
       <Container className="pt-8">
         <Aviso>
-          En el paso 2 escribí la calle y la altura: te mostramos esa cuadra en el plano de la ciudad, con los distritos. El plano no tiene coordenadas geográficas, así que el distrito lo confirmás vos mirando el polígono azul que encierra la cuadra.
+          En el paso 2 escribí la calle y la altura, o tocá tu zona en el plano: el distrito se elige solo en el paso 3. Si el lugar está sobre un límite entre distritos, confirmalo con la Dirección.
         </Aviso>
 
         <ol className="mt-6 grid gap-5">
@@ -142,10 +147,10 @@ export default async function UbicacionPage({ searchParams }: Props) {
                   </Link>
                 </div>
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-ink">
-                  En el plano de la ciudad te marcamos en naranja la calle{altura ? " y, si el plano rotula esa altura, la cuadra" : ""}. Fijate el código del distrito del polígono azul que encierra tu cuadra (por ejemplo, C2 o R2a) y elegilo en el paso 3.{!altura && ` Para ir directo a la cuadra, escribí la altura en el buscador del plano (por ejemplo, «${nombreNatural(calle.nombre)} 500»).`}
+                  En el plano te marcamos en naranja la calle{altura ? " y, si el plano rotula esa altura, la cuadra: su distrito queda elegido en el paso 3" : ""}. Si no es tu cuadra, tocala en el plano y el distrito cambia solo.{!altura && ` Para ir directo a la cuadra, escribí la altura en el buscador del plano (por ejemplo, «${nombreNatural(calle.nombre)} 500»).`}
                 </p>
                 <div className="isolate mt-4 overflow-hidden rounded-md border border-trazo">
-                  <PlanoCiudad key={enPlano} buscar={enPlano} alto="h-[30rem] max-h-[70vh]" rueda={false} />
+                  <PlanoCiudad key={enPlano} buscar={enPlano} alto="h-[30rem] max-h-[70vh]" rueda={false} distritos={plano} vincular={vincular} />
                 </div>
                 <p className="mt-3 text-sm">
                   <Link href={`/mapa?buscar=${encodeURIComponent(enPlano)}`} className={btn.texto}>
@@ -156,19 +161,34 @@ export default async function UbicacionPage({ searchParams }: Props) {
             ) : (
               <>
                 <SelectorConsulta opciones={OPCIONES_CALLE} etiqueta="Escribí la dirección" placeholder="Ej.: Av. Sáenz Peña 56, Mate de Luna 2300…" param="calle" base={sin("calle")} ancla="paso-ubicacion" direccion />
-                <p className="mt-4 text-sm text-ink-soft">
-                  ¿Ya sabés el distrito? Pasá directo al paso 3. ¿No encontrás la calle?{" "}
-                  <Link href="/mapa" className="font-bold text-accion hover:underline">
-                    Abrí el mapa urbanístico
-                  </Link>
-                  .
-                </p>
+                <p className="mt-5 text-sm font-bold text-ink">O tocá tu zona en el plano</p>
+                <p className="text-sm text-ink-soft">Acercate con + y −, y tocá donde queda tu local: el distrito se elige solo.</p>
+                <div className="isolate mt-3 overflow-hidden rounded-md border border-trazo">
+                  <PlanoCiudad key="sin-calle" alto="h-[28rem] max-h-[65vh]" rueda={false} distritos={plano} vincular={vincular} />
+                </div>
               </>
             )}
           </Paso>
 
           <Paso n={3} id="paso-distrito" titulo="¿En qué distrito está?">
-            <p className="text-sm text-ink-soft">Elegí el código que viste en el plano.</p>
+            {distrito ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span aria-hidden className="size-11 shrink-0 rounded-md ring-1 ring-black/15" style={{ backgroundColor: color(distrito.codigo) }} />
+                  <div>
+                    <p className="text-lg font-bold text-ink">
+                      {distrito.codigo} · {distrito.nombre}
+                    </p>
+                    <p className="text-sm text-ink-soft">{sp.desde === "plano" ? "Reconocido en el plano. Si el lugar está justo sobre un límite, confirmalo con la Dirección." : "Elegido de la lista."}</p>
+                  </div>
+                </div>
+                <Link href={enlace({ distrito: undefined }, "paso-distrito")} className={btn.neutro}>
+                  Cambiar distrito
+                </Link>
+              </div>
+            ) : (
+              <>
+            <p className="text-sm text-ink-soft">Se elige solo cuando ubicás la cuadra o tocás el plano del paso 2. Si ya lo sabés, elegilo acá:</p>
             {actividad && (
               <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-ink-soft">
                 {agruparPorEstado(porDistrito).map((g) => (
@@ -186,17 +206,16 @@ export default async function UbicacionPage({ searchParams }: Props) {
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {g.distritos.map((d) => {
                       const r = resultadoDe.get(d.codigo);
-                      const activo = distrito?.codigo === d.codigo;
                       return (
                         <Link
                           key={d.codigo}
                           href={enlace({ distrito: d.codigo }, "resultado")}
                           title={d.nombre}
-                          aria-current={activo ? "true" : undefined}
-                          className={`inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-bold transition ${activo ? "border-tinta bg-tinta text-sobre-solido" : "border-trazo bg-surface text-ink hover:border-accion hover:text-accion"}`}
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-trazo bg-surface px-3 text-sm font-bold text-ink transition hover:border-accion hover:text-accion"
                         >
-                          {r && <span className={`size-2.5 rounded-full ${MARCADOR_USO[r.estado]}`} aria-hidden />}
+                          {color(d.codigo) && <span aria-hidden className="size-3 rounded-[0.2rem] ring-1 ring-black/15" style={{ backgroundColor: color(d.codigo) }} />}
                           {d.codigo}
+                          {r && <span className={`size-2.5 rounded-full ${MARCADOR_USO[r.estado]}`} aria-hidden />}
                           {r && <span className="sr-only">: {r.etiqueta}</span>}
                         </Link>
                       );
@@ -210,6 +229,8 @@ export default async function UbicacionPage({ searchParams }: Props) {
                 Qué es cada distrito
               </Link>
             </p>
+              </>
+            )}
           </Paso>
         </ol>
 

@@ -258,9 +258,6 @@ export function AsistenteFactibilidad({ autoridad, diasAtencion, zona, aviso }: 
             <button type="button" onClick={() => window.print()} className={btn.neutro}>
               <Printer className="size-4" aria-hidden /> Imprimir
             </button>
-            <a href="/api/documentos/circular-01" className={btn.neutro}>
-              <FileDown className="size-4" aria-hidden /> Circular original
-            </a>
           </div>
 
           <div className="mt-6 flex items-start gap-3 rounded-md bg-canvas p-4 text-sm text-ink">

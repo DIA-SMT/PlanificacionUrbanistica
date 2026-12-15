@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck, Download } from "lucide-react";
+import { ArrowRight, ClipboardCheck, ListChecks, MessageSquareText, Store } from "lucide-react";
 import { TarjetaAtencion } from "@/components/institucional/TarjetaAtencion";
 import { Aviso, btn, Container, EmptyState, PageHeader, Pendiente, SectionHeading } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
@@ -13,27 +13,35 @@ export const metadata: Metadata = {
 export default function TramitesPage() {
   return (
     <>
-      <PageHeader eyebrow="Trámites" title="Preparate antes de ir a la Dirección" description="Guías para reunir la documentación correcta. Los trámites se presentan en forma presencial: el portal no inicia expedientes ni emite certificados." />
+      <PageHeader eyebrow="Trámites" title="Preparate antes de ir a la Dirección" description="Armá tu listado de documentación en un minuto. El trámite se presenta en persona en la Dirección." />
       <Container className="pt-8">
         <article className="grid gap-6 overflow-hidden rounded-lg bg-surface p-6 shadow-eu border border-trazo sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-accion">
-              Circular N.º 01
-            </p>
             <h2 className="mt-2 flex items-start gap-3 text-2xl eu-titular leading-tight text-ink sm:text-[1.9rem]">
               <ClipboardCheck className="mt-1 size-7 shrink-0 text-primary" aria-hidden />
               Factibilidad de uso permitido para habilitación de actividad comercial
             </h2>
-            <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">Respondé unas pocas preguntas y obtené el listado exacto de documentación para tu caso, un modelo de nota y un checklist para imprimir o guardar en PDF.</p>
+            <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+              {[
+                { icono: MessageSquareText, texto: "Contanos tu caso en 3 preguntas" },
+                { icono: ListChecks, texto: "Te armamos el listado y la nota" },
+                { icono: Store, texto: "Lo presentás en la Dirección" },
+              ].map(({ icono: Icono, texto }, i) => (
+                <li key={texto} className="flex items-center gap-3 rounded-md bg-marfil p-3 text-sm font-bold text-ink">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-md bg-accion text-sobre-solido" aria-hidden>
+                    <Icono className="size-5" />
+                  </span>
+                  <span>
+                    <span className="sr-only">Paso {i + 1}: </span>
+                    {texto}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="flex flex-col gap-2.5">
-            <Link href="/tramites/factibilidad-comercial" className={btn.primario}>
-              Armar mi listado <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <a href="/api/documentos/circular-01" className={btn.secundario}>
-              <Download className="size-4" aria-hidden /> Descargar la circular
-            </a>
-          </div>
+          <Link href="/tramites/factibilidad-comercial" className={btn.primario}>
+            Armar mi listado <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </article>
 
         <section aria-labelledby="otros-title" className="pt-14">
