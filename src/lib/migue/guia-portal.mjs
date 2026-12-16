@@ -21,7 +21,7 @@ export const GUIA_PORTAL = [
     titulo: "Inicio del portal",
     texto: [
       "Para qué sirve: es la puerta de entrada para consultar usos del suelo, edificación y normativa de San Miguel de Tucumán.",
-      "Cómo se usa: 1. Escribí en el buscador «¿Qué necesitás consultar?» una calle, un distrito, una actividad o un trámite (o tocá una sugerencia de «Probá con:»). 2. Usá los botones «Explorar mapa» y «Consultar normativa». 3. Entrá por las tres tarjetas: Territorio (mapa, distritos y calles), Edificación (indicadores) y Comercios (factibilidad de uso permitido y «¿Se permite en mi ubicación?»). 4. Más abajo están las preguntas frecuentes, los documentos de origen y los datos de atención presencial.",
+      "Cómo se usa: 1. Escribí en el buscador «¿Qué necesitás consultar?» una calle, un distrito, una actividad o un trámite (o tocá una sugerencia de «Probá con:»). 2. Usá los botones «Explorar mapa» y «Consultar normativa». 3. Entrá por las tres tarjetas, que son los ejes de la Dirección: Normativa según el Código («¿Se permite en mi ubicación?», mapa de distritos, edificación y factibilidades), Proyectos de gestión municipal y Asesoramiento técnico barrial. Las mismas tres pestañas están en el menú de arriba, junto con Contacto. 4. Más abajo están las preguntas frecuentes, los documentos de origen y los datos de atención presencial.",
       "Tené en cuenta: la ilustración de la ciudad es conceptual, no es un mapa.",
     ],
     claves: "inicio portada pagina principal empezar por donde empiezo que hay en el portal",
@@ -217,13 +217,13 @@ export const GUIA_PORTAL = [
   {
     id: "tramites",
     rutas: ["/tramites"],
-    titulo: "Trámites",
+    titulo: "Factibilidades",
     texto: [
-      "Para qué sirve: guías para preparar la documentación antes de ir a la Dirección.",
-      "Cómo se usa: 1. La tarjeta «Factibilidad de uso permitido para habilitación de actividad comercial» resume el trámite en tres pasos; «Armar mi listado» abre el asistente. 2. Abajo están los datos de atención presencial. El texto original de la Circular N.º 01 está en Normativa.",
-      "Tené en cuenta: los trámites se presentan en forma presencial; el portal no inicia expedientes ni emite certificados. Por ahora no hay otros trámites cargados.",
+      "Para qué sirve: reúne las factibilidades del eje «Normativa según el Código»: la de habilitación de una actividad comercial y la de proyectos.",
+      "Cómo se usa: 1. La tarjeta «Factibilidad de habilitación de una actividad comercial» resume el trámite en tres pasos; «Armar mi listado» abre el asistente. 2. «Factibilidad de proyectos» todavía está pendiente de carga por la Dirección. 3. Abajo están los datos de atención presencial. El texto original de la Circular N.º 01 está en Normativa.",
+      "Tené en cuenta: los trámites se presentan en forma presencial; el portal no inicia expedientes ni emite certificados.",
     ],
-    claves: "tramites guias tramite presencial",
+    claves: "tramites factibilidades factibilidad habilitacion proyectos tramite presencial",
   },
   {
     id: "factibilidad",
@@ -258,15 +258,37 @@ export const GUIA_PORTAL = [
     claves: "la direccion institucional de donde sale la informacion fuentes datos",
   },
   {
-    id: "propuestas",
-    rutas: ["/consultas/propuestas"],
-    titulo: "Propuestas de la Dirección",
+    id: "asesoramiento-barrial",
+    rutas: ["/asesoramiento-barrial"],
+    titulo: "Asesoramiento técnico barrial",
     texto: [
-      "Para qué sirve: presenta dos servicios que la Dirección propone sumar y que todavía no están vigentes: la consulta técnica barrial y el soporte técnico al profesional y al vecino.",
+      "Para qué sirve: es uno de los tres ejes del portal. Presenta lo que la Dirección propone sumar y que todavía no está vigente: la consulta técnica barrial y el soporte técnico al profesional y al vecino.",
       "Cómo se usa: 1. Cada propuesta lleva la etiqueta «Propuesta · todavía no vigente». 2. El soporte técnico tendría dos modalidades: digital para profesionales y personal para vecinos, pensada para quienes no usan la web. 3. Mientras tanto, «Preguntarle a Migue» abre el asistente y «Atención y contacto» muestra cómo llegar a la Dirección.",
       "Tené en cuenta: estas propuestas todavía no se pueden pedir; cuando se aprueben, la página va a explicar cómo hacerlo.",
     ],
-    claves: "propuestas consulta tecnica barrial barrio soporte tecnico profesional vecino no vigente",
+    claves: "asesoramiento tecnico barrial propuestas consulta tecnica barrial barrio soporte tecnico profesional vecino no vigente",
+  },
+  {
+    id: "proyectos",
+    rutas: ["/proyectos"],
+    titulo: "Proyectos de gestión municipal",
+    texto: [
+      "Para qué sirve: es uno de los tres ejes del portal. Agrupa los proyectos de la Dirección en cuatro categorías: plazas, proyectos urbanos, edificios y proyectos participativos.",
+      "Cómo se usa: cada categoría tiene su tarjeta. Por ahora todas dicen «Pendiente de carga por la Dirección»; para consultar por un proyecto, «acercate a la Dirección» lleva a Atención y contacto.",
+      "Tené en cuenta: todavía no hay proyectos cargados.",
+    ],
+    claves: "proyectos gestion municipal plazas proyectos urbanos edificios participativos",
+  },
+  {
+    id: "factibilidad-proyectos",
+    rutas: ["/tramites/factibilidad-proyectos"],
+    titulo: "Factibilidad de proyectos",
+    texto: [
+      "Para qué sirve: es la página de la factibilidad de proyectos, dentro de Factibilidades.",
+      "Cómo se usa: mientras la Dirección no cargue los requisitos, la página ofrece «Ver el distrito en el mapa», «Indicadores de edificación» y «Usos del suelo» para revisar qué permite el Código en un terreno.",
+      "Tené en cuenta: la documentación de este trámite está pendiente de carga por la Dirección.",
+    ],
+    claves: "factibilidad de proyectos proyecto obra construir terreno",
   },
   {
     id: "contacto",

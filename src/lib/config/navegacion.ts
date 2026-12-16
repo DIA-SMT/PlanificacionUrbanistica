@@ -1,43 +1,47 @@
+// Las pestañas siguen los ejes de funciones de la Dirección: normativa según el Código de
+// Planeamiento (consultas y factibilidades), proyectos de gestión municipal y asesoramiento
+// técnico barrial.
+
 export const NAV_PRINCIPAL = [
+  { href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?" },
   { href: "/mapa", label: "Mapa" },
   { href: "/uso-del-suelo", label: "Usos del suelo" },
   { href: "/edificacion", label: "Edificación" },
-  { href: "/distritos", label: "Distritos" },
-  { href: "/nomenclador", label: "Calles" },
-  { href: "/normativa", label: "Normativa" },
-  { href: "/tramites", label: "Trámites" },
+  { href: "/tramites", label: "Factibilidades" },
+  { href: "/proyectos", label: "Proyectos municipales" },
+  { href: "/asesoramiento-barrial", label: "Asesoramiento barrial" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
-/** Navegación agrupada del encabezado. Incluye todos los destinos de NAV_PRINCIPAL. */
-export type EntradaNav = { href: string; label: string; detalle?: string } | { grupo: string; items: { href: string; label: string; detalle?: string }[] };
+export type ItemNav = { href: string; label: string; detalle?: string; /** Columna dentro del menú desplegable. */ seccion?: string };
+
+/** Navegación agrupada del encabezado. */
+export type EntradaNav = { href: string; label: string; detalle?: string } | { grupo: string; titulo?: string; items: ItemNav[] };
 
 export const NAV_GRUPOS: EntradaNav[] = [
   {
-    grupo: "Territorio",
+    grupo: "Normativa",
+    titulo: "Normativa según el Código de Planeamiento",
     items: [
-      { href: "/mapa", label: "Mapa urbanístico", detalle: "Plano de la ciudad con distritos y buscador de direcciones" },
-      { href: "/distritos", label: "Distritos", detalle: "Qué es cada distrito y sus planillas" },
-      { href: "/nomenclador", label: "Nomenclador de calles", detalle: "Calles, pasajes y avenidas con su código" },
+      { seccion: "Consultas de normativa", href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?", detalle: "Tu actividad en tu dirección, en tres pasos" },
+      { seccion: "Consultas de normativa", href: "/mapa", label: "Mapa de distritos", detalle: "Tocá una zona y mirá qué permite" },
+      { seccion: "Consultas de normativa", href: "/uso-del-suelo", label: "Usos del suelo", detalle: "Actividades por distrito" },
+      { seccion: "Consultas de normativa", href: "/edificacion", label: "Indicadores de edificación", detalle: "Alturas, retiros, tipologías y perfiles" },
+      { seccion: "Consultas de normativa", href: "/distritos", label: "Distritos" },
+      { seccion: "Consultas de normativa", href: "/nomenclador", label: "Calles" },
+      { seccion: "Consultas de normativa", href: "/normativa", label: "Código y documentos" },
+      { seccion: "Factibilidades", href: "/tramites/factibilidad-comercial", label: "Factibilidad de habilitación", detalle: "Documentación para habilitar una actividad comercial" },
+      { seccion: "Factibilidades", href: "/tramites/factibilidad-proyectos", label: "Factibilidad de proyectos", detalle: "Pendiente de carga por la Dirección" },
     ],
   },
-  {
-    grupo: "Consultas urbanísticas",
-    items: [
-      { href: "/uso-del-suelo", label: "Usos del suelo", detalle: "Actividades por distrito" },
-      { href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?", detalle: "Actividad, calle y distrito en tres pasos" },
-      { href: "/edificacion", label: "Indicadores de edificación", detalle: "Alturas, retiros, tipologías y perfiles" },
-      { href: "/consultas/propuestas", label: "Propuestas de la Dirección", detalle: "Consulta técnica barrial y soporte técnico (todavía no vigentes)" },
-    ],
-  },
-  { href: "/normativa", label: "Normativa" },
-  { href: "/tramites", label: "Trámites" },
+  { href: "/proyectos", label: "Proyectos municipales" },
+  { href: "/asesoramiento-barrial", label: "Asesoramiento barrial" },
   { href: "/contacto", label: "Contacto" },
 ];
 
 export const NAV_SECUNDARIA = [
   { href: "/consultas", label: "Consultas y preguntas frecuentes" },
   { href: "/institucional", label: "La Dirección" },
-  { href: "/tramites/factibilidad-comercial", label: "Factibilidad de uso permitido" },
+  { href: "/tramites", label: "Todas las factibilidades" },
   { href: "/normativa/codigo", label: "Código de Planeamiento Urbano" },
 ] as const;

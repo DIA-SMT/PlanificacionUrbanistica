@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Building2, Mail, MapPin, Navigation, Plus, Store } from "lucide-react";
+import { ArrowRight, Building2, Home, Mail, MapPin, Navigation, Plus } from "lucide-react";
 import { Buscador } from "@/components/busqueda/Buscador";
 import { EsquemaCapas, type CapaInfo } from "@/components/inicio/EsquemaCapas";
 import { HeroIlustracion } from "@/components/inicio/HeroIlustracion";
@@ -53,37 +53,39 @@ function EnlaceRegla({ href, children }: { href: string; children: ReactNode }) 
   );
 }
 
+// Los tres ejes de funciones de la Dirección.
 const PUERTAS = [
   {
     n: "01",
     icono: MapPin,
-    nombre: "Territorio",
-    titulo: "Explorá mapas, distritos y calles",
-    href: "/mapa",
-    accion: "Abrir el mapa urbanístico",
+    nombre: "Normativa según el Código",
+    titulo: "Consultas de normativa y factibilidades de habilitación y de proyectos",
+    href: "/uso-del-suelo/ubicacion",
+    accion: "¿Se permite en mi ubicación?",
     extra: [
-      { href: "/distritos", label: "Distritos" },
-      { href: "/nomenclador", label: "Calles" },
+      { href: "/mapa", label: "Mapa de distritos" },
+      { href: "/edificacion", label: "Edificación" },
+      { href: "/tramites", label: "Factibilidades" },
     ],
   },
   {
     n: "02",
     icono: Building2,
-    nombre: "Edificación",
-    titulo: "Consultá indicadores para tu proyecto",
-    href: "/edificacion",
-    accion: "Ver indicadores de edificación",
-    extra: [{ href: "/uso-del-suelo", label: "Usos del suelo" }],
+    nombre: "Proyectos de gestión municipal",
+    titulo: "Plazas, proyectos urbanos, edificios y proyectos participativos",
+    href: "/proyectos",
+    accion: "Ver los proyectos",
+    extra: [],
   },
   {
     n: "03",
-    icono: Store,
-    nombre: "Comercios",
-    titulo: "Conocé los requisitos para tu actividad",
-    href: "/tramites/factibilidad-comercial",
-    accion: "Factibilidad de uso permitido",
-    nota: "Es un paso previo: no reemplaza la habilitación comercial.",
-    extra: [{ href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?" }],
+    icono: Home,
+    nombre: "Asesoramiento técnico barrial",
+    titulo: "Acompañamiento técnico para los barrios, al profesional y al vecino",
+    href: "/asesoramiento-barrial",
+    accion: "Conocer la propuesta",
+    nota: "Propuesta: todavía no está vigente.",
+    extra: [],
   },
 ] as const;
 
@@ -208,6 +210,7 @@ export default async function Inicio() {
                   <Link href={p.href} className="font-bold text-accion after:absolute after:inset-0 after:rounded-lg">
                     <span className="eu-subrayado">{p.accion}</span>
                   </Link>
+                  {p.extra.length > 0 && (
                   <p className="relative z-10 mt-2 flex flex-wrap gap-x-4 text-sm text-ink-soft">
                     <span>También:</span>
                     {p.extra.map((e) => (
@@ -216,6 +219,7 @@ export default async function Inicio() {
                       </Link>
                     ))}
                   </p>
+                  )}
                 </div>
               </Revelar>
             ))}

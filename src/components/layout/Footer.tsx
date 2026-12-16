@@ -34,8 +34,8 @@ export async function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Trámites e institucional">
-          <h2 className="text-sm font-extrabold uppercase tracking-[0.12em] text-amarillo">Trámites e institucional</h2>
+        <nav aria-label="Factibilidades e institucional">
+          <h2 className="text-sm font-extrabold uppercase tracking-[0.12em] text-amarillo">Factibilidades e institucional</h2>
           <ul className="mt-3 grid gap-2">
             {NAV_SECUNDARIA.map((n) => (
               <li key={n.href}>

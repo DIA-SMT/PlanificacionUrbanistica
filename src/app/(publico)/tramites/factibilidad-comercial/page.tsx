@@ -12,7 +12,7 @@ export default async function FactibilidadPage() {
   const info = await getInfoInstitucional();
   return (
     <>
-      <PageHeader eyebrow="Trámites" title="Factibilidad de uso permitido para actividad comercial" description="Contanos tu caso y te decimos qué documentación tenés que llevar. No cargás ningún documento: todo queda en tu dispositivo." migas={[{ href: "/tramites", label: "Trámites" }]} />
+      <PageHeader eyebrow="Factibilidades" title="Factibilidad de uso permitido para actividad comercial" description="Contanos tu caso y te decimos qué documentación tenés que llevar. No cargás ningún documento: todo queda en tu dispositivo." migas={[{ href: "/tramites", label: "Factibilidades" }]} />
       <Container className="pt-8">
         <AsistenteFactibilidad autoridad={info.autoridadNota.valor ?? INFO_POR_DEFECTO.autoridadNota.valor!} diasAtencion={info.diasAtencion} zona={info.zona} aviso={AVISO_ORIENTATIVO} />
         <div className="mt-8 grid gap-3">

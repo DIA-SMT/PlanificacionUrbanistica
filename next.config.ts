@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // Las propuestas pasaron al eje «Asesoramiento técnico barrial».
+    return [{ source: "/consultas/propuestas", destination: "/asesoramiento-barrial", permanent: true }];
+  },
   async headers() {
     return [
       {

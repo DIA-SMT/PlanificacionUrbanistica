@@ -5,7 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
-import { NAV_GRUPOS, NAV_SECUNDARIA } from "@/lib/config/navegacion";
+import { NAV_GRUPOS, NAV_SECUNDARIA, type ItemNav } from "@/lib/config/navegacion";
+
+/** Items de un grupo agrupados por su sección (columna del menú). */
+function porSeccion(items: ItemNav[]) {
+  const m = new Map<string, ItemNav[]>();
+  for (const it of items) m.set(it.seccion ?? "", [...(m.get(it.seccion ?? "") ?? []), it]);
+  return [...m];
+}
 import { AbrirMigue } from "@/components/migue/AbrirMigue";
 import { MigueAvatar } from "@/components/migue/MigueAvatar";
 import { Buscador } from "@/components/busqueda/Buscador";
@@ -134,17 +141,25 @@ export function Header() {
                     <ChevronDown className={`size-4 transition-transform duration-200 ${abierto ? "rotate-180" : ""}`} aria-hidden />
                     {sel && <span className="absolute inset-x-2 bottom-1 h-0.5 bg-accion 2xl:inset-x-3" aria-hidden />}
                   </button>
-                  <div id={idGrupo(n.grupo)} hidden={!abierto} className="absolute left-0 top-full mt-2 w-80 rounded-md border border-trazo bg-surface p-2 shadow-[0_18px_40px_-22px_rgb(9_36_74/0.5)]">
-                    <ul>
-                      {n.items.map((it) => (
-                        <li key={it.href}>
-                          <Link href={it.href} aria-current={activo(it.href) ? "page" : undefined} onClick={() => setGrupo(null)} className="block rounded px-3 py-2.5 transition hover:bg-marfil">
-                            <span className={`block font-bold ${activo(it.href) ? "text-accion" : "text-tinta"}`}>{it.label}</span>
-                            {it.detalle && <span className="block text-sm text-ink-soft">{it.detalle}</span>}
-                          </Link>
-                        </li>
+                  <div id={idGrupo(n.grupo)} hidden={!abierto} className={`absolute left-0 top-full mt-2 rounded-md border border-trazo bg-surface p-2 shadow-[0_18px_40px_-22px_rgb(9_36_74/0.5)] ${porSeccion(n.items).length > 1 ? "w-[40rem]" : "w-80"}`}>
+                    {n.titulo && <p className="px-3 pb-1 pt-2 text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">{n.titulo}</p>}
+                    <div className={porSeccion(n.items).length > 1 ? "grid grid-cols-2 gap-2" : ""}>
+                      {porSeccion(n.items).map(([seccion, items]) => (
+                        <div key={seccion}>
+                          {seccion && <p className="px-3 pb-1 pt-2 text-sm font-extrabold text-accion">{seccion}</p>}
+                          <ul>
+                            {items.map((it) => (
+                              <li key={it.href}>
+                                <Link href={it.href} aria-current={activo(it.href) ? "page" : undefined} onClick={() => setGrupo(null)} className="block rounded px-3 py-2 transition hover:bg-marfil">
+                                  <span className={`block font-bold ${activo(it.href) ? "text-accion" : "text-tinta"}`}>{it.label}</span>
+                                  {it.detalle && <span className="block text-sm text-ink-soft">{it.detalle}</span>}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 </li>
               );
@@ -209,10 +224,11 @@ export function Header() {
                 </li>
               ) : (
                 <li key={n.grupo}>
-                  <p className="px-4 text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">{n.grupo}</p>
+                  <p className="px-4 text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">{n.titulo ?? n.grupo}</p>
                   <ul className="mt-1 grid gap-0.5">
                     {n.items.map((it, j) => (
                       <li key={it.href}>
+                        {it.seccion && it.seccion !== n.items[j - 1]?.seccion && <p className="px-4 pb-0.5 pt-2 text-sm font-extrabold text-accion">{it.seccion}</p>}
                         <Link ref={i === 0 && j === 0 ? primerLink : undefined} href={it.href} aria-current={activo(it.href) ? "page" : undefined} className={`flex min-h-12 items-center rounded-md px-4 text-lg font-bold ${activo(it.href) ? "bg-marfil text-accion" : "text-tinta hover:bg-marfil"}`}>
                           {it.label}
                         </Link>
