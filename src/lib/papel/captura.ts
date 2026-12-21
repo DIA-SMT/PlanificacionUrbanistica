@@ -83,7 +83,18 @@ function filtro(hoja: Element, arriba: number, alto: number, vaciar?: Element | 
  * entera (con la barra vacía, porque al bajar quedaría en otro lugar) y la barra se fotografía
  * aparte y se pega donde está en pantalla. Migue y el menú del celular no salen en la foto.
  */
-export async function capturarPapel(hoja: HTMLElement, barra: HTMLElement | null): Promise<CapturaPapel> {
+export function capturarPapel(hoja: HTMLElement, barra: HTMLElement | null): Promise<CapturaPapel> {
+  // De a una: cada foto escribe estilos en los SVG y los saca al terminar. Si dos se pisaban, la
+  // segunda tomaba como «original» lo que había escrito la primera y lo dejaba fijo para siempre
+  // (la ciudad del inicio quedaba con los colores del otro tema y ya no se podía pintar).
+  const foto = turno.then(() => fotografiar(hoja, barra));
+  turno = foto.catch(() => undefined);
+  return foto;
+}
+
+let turno: Promise<unknown> = Promise.resolve();
+
+async function fotografiar(hoja: HTMLElement, barra: HTMLElement | null): Promise<CapturaPapel> {
   const rect = hoja.getBoundingClientRect();
   const arriba = Math.max(0, rect.top);
   const alto = Math.min(window.innerHeight, rect.bottom) - arriba;
