@@ -264,6 +264,19 @@ export default async function UbicacionPage({ searchParams }: Props) {
                     <dd className="mt-1 text-ink">{actividad.observaciones || "Sin observaciones en la planilla."}</dd>
                   </div>
                 </dl>
+                {leyenda.length > 0 && (
+                  <div className="border-t border-trazo p-5 text-sm sm:p-6">
+                    <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft">Referencias de la planilla (texto original)</h3>
+                    <dl className="mt-3 grid gap-2">
+                      {leyenda.map((l, i) => (
+                        <div key={i} className="grid grid-cols-[5.5rem_1fr] gap-3">
+                          <dt className="font-extrabold text-ink">{l.simbolo === "" ? "(celda en blanco)" : l.simbolo}</dt>
+                          <dd className="text-ink-soft">{l.texto}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-3 border-t border-trazo p-5 sm:p-6">
                   {(resultado.estado === "permitido" || resultado.estado === "condicionado") && (
                     <Link href="/tramites/factibilidad-comercial" className={btn.primario}>

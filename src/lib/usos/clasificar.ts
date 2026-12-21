@@ -74,7 +74,8 @@ export function clasificarUso(valor: string | undefined, leyenda: EntradaLeyenda
 export function explicarRequerimiento(valor: string, leyenda: EntradaLeyenda[], tipo: "estacionamiento" | "carga"): string {
   const v = limpiar(valor);
   if (!v) return "La planilla no consigna requerimiento.";
-  if (/^N\.?O\.?$/i.test(v)) return "N.O.: no obligatorio.";
+  // La planilla lo escribe de varias formas (“N.O.”, “N.O:”, “N.O.-”, “N.O”): todas son la misma referencia.
+  if (/^N\.?\s*O[.:\-\s]*$/i.test(v)) return "N.O.: no obligatorio (según la referencia de la planilla).";
   if (tipo === "carga" && v.includes("#")) {
     const ref = leyenda.find((l) => l.simbolo === "#");
     return `#: ${ref ? ref.texto : "en el interior de la parcela, según Art. 21.º"}`;
