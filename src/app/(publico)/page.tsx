@@ -64,7 +64,7 @@ const EJES = [
   { rubro: "Gestión y obra pública", titulo: "Proyectos de gestión municipal", texto: "Plazas, proyectos urbanos y edificios de la Dirección.", href: "/proyectos", foto: "parque" },
   { rubro: "Normativa y parámetros", titulo: "¿Qué es factible construir? (Factibilidad)", texto: "Ingresá tu dirección y mirá qué actividades y qué edificación admite la zona.", href: "/uso-del-suelo/ubicacion", foto: "vista-aerea" },
   { rubro: "Acompañamiento territorial", titulo: "Asesoramiento barrial", texto: "Acompañamiento técnico para los barrios, al profesional y al vecino. Propuesta: todavía no está vigente.", href: "/asesoramiento-barrial", foto: "atardecer" },
-  { rubro: "Participación y comunidad", titulo: "Proyectos participativos", texto: "El avance de cada proyecto y la instancia en la que está.", href: "/proyectos#participativos", foto: "casa-historica" },
+  { rubro: "Participación y comunidad", titulo: "Proyectos participativos", texto: "Las obras del Presupuesto Participativo, distrito por distrito, con sus renders.", href: "/proyectos#participativos", foto: "casa-historica" },
   { rubro: "Reglamentación vigente", titulo: "Normativa urbana", texto: "Código de Planeamiento, ordenanzas, planillas de edificación y usos del suelo.", href: "/normativa", foto: "centro" },
 ] as const;
 
