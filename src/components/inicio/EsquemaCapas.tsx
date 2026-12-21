@@ -182,16 +182,16 @@ export function EsquemaCapas({ capas }: { capas: CapaInfo[] }) {
                 tabIndex={sel ? 0 : -1}
                 onClick={() => setActiva(c.id)}
                 onKeyDown={(e) => teclado(e, i)}
-                className={`min-h-11 rounded-md border px-4 text-sm font-bold transition ${sel ? "border-tinta bg-tinta text-sobre-solido" : "border-trazo bg-surface text-tinta hover:border-accion hover:text-accion"}`}
+                className={`min-h-11 rounded-full border px-5 text-sm font-bold transition ${sel ? "border-tinta bg-tinta text-sobre-solido" : "border-trazo bg-surface text-tinta hover:border-accion hover:text-accion"}`}
               >
-                <span className="mr-1.5 font-serif text-xs opacity-70">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mr-1.5 text-xs opacity-70">{String(i + 1).padStart(2, "0")}</span>
                 {c.nombre}
               </button>
             );
           })}
         </div>
         <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${capa.id}`} className="mt-6 border-l-2 border-amarillo-eu pl-5">
-          <h3 className="eu-titular text-2xl sm:text-[1.75rem]">{capa.titulo}</h3>
+          <h3 className="pt-titular text-2xl sm:text-[1.75rem]">{capa.titulo}</h3>
           <p className="mt-3 max-w-prose leading-relaxed text-ink-soft">{capa.texto}</p>
           <ul className="mt-5 grid gap-1">
             {capa.enlaces.map((e) => (

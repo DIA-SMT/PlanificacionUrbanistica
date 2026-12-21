@@ -664,3 +664,58 @@ body:has(.eu) {
 .globo-distrito button:hover {
   text-decoration: underline;
 }
+
+/* ── Portada con tarjetas de foto (diseño "Editorial claro" / "Showcase oscuro"): títulos en la
+   sans del portal, rótulos en mayúsculas, bandas de color y galerías que se deslizan en el celular. */
+:root {
+  --pt-rotulo: var(--eu-accion);
+  --pt-banda: #e6f0fd;
+  --pt-banda-suave: #f3f6fa;
+}
+:root[data-tema="oscuro"]:has(.eu) {
+  --pt-rotulo: #fbc02d;
+  --pt-banda: #09244a;
+  --pt-banda-suave: #0e1b30;
+}
+@layer components {
+  .pt-titular {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.032em;
+    line-height: 1.08;
+    color: var(--eu-tinta);
+  }
+  .pt-rotulo {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pt-rotulo);
+  }
+  .pt-banda { background: var(--pt-banda); }
+  .pt-banda-suave { background: var(--pt-banda-suave); }
+  .pt-galeria { scrollbar-width: none; }
+  .pt-galeria::-webkit-scrollbar { display: none; }
+  /* Tarjeta con foto: el degradé azul es el respaldo si la foto no está. */
+  .pt-tarjeta-foto {
+    background: linear-gradient(160deg, #0b377f, #09244a);
+    box-shadow: 0 18px 36px -22px rgb(9 36 74 / 0.7);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+  .pt-tarjeta-foto:hover,
+  .pt-tarjeta-foto:focus-visible {
+    transform: scale(1.02);
+    box-shadow: 0 24px 44px -22px rgb(9 36 74 / 0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-tarjeta-foto:hover,
+  .pt-tarjeta-foto:focus-visible { transform: none; }
+}
+
+/* Velo sobre la foto del hero: claro y lavado en el tema claro, azul profundo en el oscuro. */
+:root { --pt-velo: linear-gradient(rgb(250 249 246 / 0.8) 0%, rgb(250 249 246 / 0.86) 45%, var(--eu-marfil) 100%); }
+:root[data-tema="oscuro"]:has(.eu) { --pt-velo: linear-gradient(rgb(9 36 74 / 0.74) 0%, rgb(9 36 74 / 0.86) 55%, var(--eu-marfil) 100%); }
+@layer components {
+  .pt-velo { background: var(--pt-velo); }
+}

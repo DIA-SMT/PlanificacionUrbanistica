@@ -101,6 +101,9 @@ export async function capturarPapel(hoja: HTMLElement, barra: HTMLElement | null
       pixelRatio,
       fontEmbedCSS,
       imagePlaceholder: IMAGEN_FALLBACK,
+      // Las imágenes de next/image comparten ruta (/_next/image?url=…): sin los parámetros en la
+      // clave de caché, todas salían en la foto con la primera que se bajó.
+      includeQueryParams: true,
       filter: filtro(hoja, arriba, alto, barra),
       style: {
         width: `${rect.width}px`,
@@ -122,6 +125,7 @@ export async function capturarPapel(hoja: HTMLElement, barra: HTMLElement | null
           pixelRatio,
           fontEmbedCSS,
           imagePlaceholder: IMAGEN_FALLBACK,
+          includeQueryParams: true,
           filter: filtro(barra, cajaBarra.top, cajaBarra.height),
           style: { margin: "0", position: "static", animation: "none" },
         });

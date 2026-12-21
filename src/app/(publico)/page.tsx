@@ -1,10 +1,11 @@
-// Portada "Estudio urbano" (opción 04): estudio de arquitectura llevado a un portal municipal.
+// Portada del portal: tarjetas con foto, bandas y esquinas amplias (diseño "Editorial claro" en el
+// tema claro y "Showcase oscuro" en el oscuro), con el hero de la ciudad isométrica interactiva.
 // Todo lo que muestra sale de los datos del proyecto (inventario, documentos, FAQ, datos
 // institucionales): la ilustración y el esquema de capas son conceptuales, no mapas.
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Building2, Home, Mail, MapPin, Navigation, Plus } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { Buscador } from "@/components/busqueda/Buscador";
 import { EsquemaCapas, type CapaInfo } from "@/components/inicio/EsquemaCapas";
 import { HeroIlustracion } from "@/components/inicio/HeroIlustracion";
@@ -20,24 +21,22 @@ import { leerNovedades } from "@/lib/supabase/contenidos";
 
 export const revalidate = 300;
 
-const MARCO = "mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12 xl:px-16";
+const MARCO = "mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12 xl:px-16";
 const T = inventario.totales;
 
 const boton = {
-  accion: "group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md bg-accion px-3.5 py-3 text-[0.94rem] font-bold text-sobre-solido transition hover:bg-tinta sm:gap-2 sm:px-6 sm:text-base",
-  contorno: "inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md border border-tinta px-3.5 py-3 text-[0.94rem] font-bold text-tinta transition hover:bg-tinta hover:text-sobre-solido sm:gap-2 sm:px-6 sm:text-base",
+  accion: "group inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-tinta px-5 py-3 text-[0.94rem] font-bold text-sobre-solido transition hover:bg-accion sm:gap-2 sm:px-7 sm:text-base",
+  contorno: "inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border border-trazo-fuerte bg-surface px-5 py-3 text-[0.94rem] font-bold text-tinta transition hover:border-accion hover:text-accion sm:gap-2 sm:px-7 sm:text-base",
 };
 
-function Encabezado({ id, eyebrow, titulo, bajada, accion }: { id: string; eyebrow: string; titulo: ReactNode; bajada?: string; accion?: ReactNode }) {
+function Encabezado({ id, titulo, bajada, accion }: { id: string; titulo: ReactNode; bajada?: string; accion?: ReactNode }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-10">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-9">
       <div className="max-w-2xl">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-accion">{eyebrow}</p>
-        <h2 id={id} className="eu-titular mt-3 text-[2rem] sm:text-[2.6rem]">
+        <h2 id={id} className="pt-titular text-[1.9rem] sm:text-[2.35rem]">
           {titulo}
         </h2>
-        <span className="eu-regla mt-4" aria-hidden />
-        {bajada && <p className="mt-4 text-[1.02rem] leading-relaxed text-ink-soft">{bajada}</p>}
+        {bajada && <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">{bajada}</p>}
       </div>
       {accion}
     </div>
@@ -53,40 +52,20 @@ function EnlaceRegla({ href, children }: { href: string; children: ReactNode }) 
   );
 }
 
-// Los tres ejes de funciones de la Dirección.
-const PUERTAS = [
-  {
-    n: "01",
-    icono: MapPin,
-    nombre: "Normativa según el Código",
-    titulo: "Consultas de normativa y factibilidades de habilitación y de proyectos",
-    href: "/uso-del-suelo/ubicacion",
-    accion: "¿Se permite en mi ubicación?",
-    extra: [
-      { href: "/mapa", label: "Mapa de distritos" },
-      { href: "/edificacion", label: "Edificación" },
-      { href: "/tramites", label: "Factibilidades" },
-    ],
-  },
-  {
-    n: "02",
-    icono: Building2,
-    nombre: "Proyectos de gestión municipal",
-    titulo: "Plazas, proyectos urbanos, edificios y proyectos participativos",
-    href: "/proyectos",
-    accion: "Ver los proyectos",
-    extra: [],
-  },
-  {
-    n: "03",
-    icono: Home,
-    nombre: "Asesoramiento técnico barrial",
-    titulo: "Acompañamiento técnico para los barrios, al profesional y al vecino",
-    href: "/asesoramiento-barrial",
-    accion: "Conocer la propuesta",
-    nota: "Propuesta: todavía no está vigente.",
-    extra: [],
-  },
+/** Foto de fondo de una tarjeta. Va sobre el degradé azul de la tarjeta: si la foto falta, queda el azul. */
+function Foto({ nombre }: { nombre: string }) {
+  return <span aria-hidden className="absolute inset-0 -z-20 bg-cover bg-center transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" style={{ backgroundImage: `url(/images/portada/${nombre}.jpg)` }} />;
+}
+
+const TARJETA_FOTO = "pt-tarjeta-foto on-dark group relative isolate flex overflow-hidden rounded-[24px] text-white";
+
+// Lo que se genera en la Dirección: los ejes de funciones, cada uno con su entrada.
+const EJES = [
+  { rubro: "Gestión y obra pública", titulo: "Proyectos de gestión municipal", texto: "Plazas, proyectos urbanos y edificios de la Dirección.", href: "/proyectos", foto: "parque" },
+  { rubro: "Normativa y parámetros", titulo: "¿Qué es factible construir? (Factibilidad)", texto: "Ingresá tu dirección y mirá qué actividades y qué edificación admite la zona.", href: "/uso-del-suelo/ubicacion", foto: "vista-aerea" },
+  { rubro: "Acompañamiento territorial", titulo: "Asesoramiento barrial", texto: "Acompañamiento técnico para los barrios, al profesional y al vecino. Propuesta: todavía no está vigente.", href: "/asesoramiento-barrial", foto: "atardecer" },
+  { rubro: "Participación y comunidad", titulo: "Proyectos participativos", texto: "El avance de cada proyecto y la instancia en la que está.", href: "/proyectos#participativos", foto: "casa-historica" },
+  { rubro: "Reglamentación vigente", titulo: "Normativa urbana", texto: "Código de Planeamiento, ordenanzas, planillas de edificación y usos del suelo.", href: "/normativa", foto: "centro" },
 ] as const;
 
 const CAPAS: CapaInfo[] = [
@@ -123,13 +102,15 @@ const CAPAS: CapaInfo[] = [
   },
 ];
 
-const NOMBRE_CORTO: Record<string, { nombre: string; uso: string }> = {
-  "codigo-2017": { nombre: "Código de Planeamiento Urbano", uso: "Texto del Código, planillas de usos y de edificación, planos y calles." },
-  "plano-base-2023": { nombre: "Plano base", uso: "Lámina de la ciudad con manzanas, calles y códigos de distrito." },
-  "circular-01": { nombre: "Circular de factibilidad", uso: "Documentación para pedir la factibilidad de uso permitido." },
+const DOCUMENTO_CORTO: Record<string, { nombre: string; uso: string; foto: string }> = {
+  "codigo-2017": { nombre: "Código de Planeamiento Urbano", uso: "Texto del Código, planillas de usos y de edificación, planos y calles.", foto: "plaza-catedral" },
+  "plano-base-2023": { nombre: "Plano base de la ciudad", uso: "Lámina de la ciudad con manzanas, calles y códigos de distrito.", foto: "vista-aerea" },
+  "circular-01": { nombre: "Circular de factibilidad", uso: "Documentación para pedir la factibilidad de uso permitido.", foto: "centro" },
 };
 
 const PREGUNTAS_MIGUE = ["¿Qué significa FOS?", "¿Qué documentación necesito para abrir un comercio?", "¿Qué días atienden?"];
+
+const TARJETA_DATO = "flex flex-col rounded-[24px] border p-6";
 
 export default async function Inicio() {
   const [info, novedades] = await Promise.all([getInfoInstitucional(), leerNovedades(3)]);
@@ -138,33 +119,66 @@ export default async function Inicio() {
   const comoLlegar = enlaceComoLlegar(info);
 
   return (
-    <div className="eu bg-marfil text-tinta">
-      {/* ─────────────── 2. Hero arquitectónico */}
-      <section data-hero aria-labelledby="hero-titulo" className="relative isolate z-10">
-        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-          <Image src="/images/estudio-urbano/fondo-planos.png" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-90 oscuro:opacity-20 oscuro:invert oscuro:hue-rotate-180" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--eu-marfil)_18%,color-mix(in_srgb,var(--eu-marfil)_60%,transparent)_55%,color-mix(in_srgb,var(--eu-marfil)_15%,transparent)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,var(--eu-marfil),transparent)]" />
+    <div className="eu -mb-24 bg-marfil text-tinta sm:-mb-32">
+      {/* ─────────────── 1. Hero: foto de la ciudad, título y los botones principales */}
+      <section aria-labelledby="hero-titulo" className="relative isolate overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Image src="/images/portada/vista-aerea.jpg" alt="" fill priority sizes="100vw" className="object-cover oscuro:hidden" />
+          <Image src="/images/portada/atardecer.jpg" alt="" fill priority sizes="100vw" className="hidden object-cover oscuro:block" />
+          <div className="pt-velo absolute inset-0" />
         </div>
 
-        <div className={`${MARCO} grid items-center gap-6 pb-2 pt-7 sm:gap-8 sm:pb-4 sm:pt-12 lg:grid-cols-[46fr_54fr] lg:gap-6 lg:pb-2 lg:pt-14`}>
-          <div className="relative z-10">
-            <p className="eu-entrada flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.22em] text-accion" style={{ ["--i" as string]: 0 }}>
-              <span className="inline-block h-2.5 w-2.5 bg-amarillo-eu" aria-hidden />
-              Planificación Urbanística
+        <div className={`${MARCO} pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20`}>
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="pt-rotulo eu-entrada text-xs sm:text-sm" style={{ ["--i" as string]: 0 }}>
+              {info.nombre} · San Miguel de Tucumán
             </p>
-            <p className="eu-entrada mt-2 text-sm text-ink-soft" style={{ ["--i" as string]: 0 }}>
-              {info.nombre} · {info.municipio}
-            </p>
-            <h1 id="hero-titulo" className="eu-titular eu-entrada mt-5 text-[clamp(2.1rem,9.4vw,3.6rem)] lg:text-[clamp(2.6rem,4vw,3.6rem)] lg:[&>span]:whitespace-nowrap" style={{ ["--i" as string]: 1 }}>
+            <h1 id="hero-titulo" className="pt-titular eu-entrada mt-4 text-[clamp(2.1rem,5.8vw,4.25rem)]" style={{ ["--i" as string]: 1 }}>
               <span className="block">Pensar la ciudad.</span>
               <span className="block">Proyectar el futuro.</span>
             </h1>
-            <span className="eu-regla eu-entrada mt-6" style={{ ["--i" as string]: 2 }} aria-hidden />
-            <p className="eu-entrada mt-4 max-w-md text-[1.05rem] leading-relaxed text-ink-soft sm:mt-5 sm:text-[1.15rem]" style={{ ["--i" as string]: 2 }}>
-              Consultá usos del suelo, edificación y normativa de San Miguel de Tucumán.
-            </p>
-            <div className="eu-entrada mt-6 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3" style={{ ["--i" as string]: 3 }}>
+          </div>
+
+          <h2 id="ejes-titulo" className="pt-rotulo eu-entrada mb-6 mt-10 text-center text-base sm:mb-8 sm:mt-14 sm:text-xl lg:mt-16" style={{ ["--i" as string]: 2 }}>
+            Qué se genera en la Dirección
+          </h2>
+          <ul className="pt-galeria -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 xl:gap-6">
+            {EJES.map((e, i) => (
+              <li key={e.titulo} className="eu-entrada w-[76vw] max-w-[300px] shrink-0 snap-start sm:w-[44vw] sm:max-w-[340px] lg:w-auto lg:max-w-none" style={{ ["--i" as string]: 3 + i * 0.6 }}>
+                <Link href={e.href} className={`${TARJETA_FOTO} h-[400px] flex-col justify-between p-5 sm:h-[430px] lg:h-[470px] lg:p-6 xl:h-[520px]`}>
+                  <Foto nombre={e.foto} />
+                  <span aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(9_36_74/0.9)_0%,rgb(9_36_74/0.4)_52%,rgb(9_36_74/0.86)_100%)]" />
+                  <span>
+                    <span className="block text-xs font-medium text-[#dceeff]">{e.rubro}</span>
+                    <span className="mt-2 block text-[1.08rem] font-extrabold uppercase leading-snug tracking-tight xl:text-[1.16rem]">{e.titulo}</span>
+                    <span className="mt-2.5 block text-[0.86rem] leading-relaxed text-white/90">{e.texto}</span>
+                  </span>
+                  <span aria-hidden className="grid size-10 place-items-center self-end rounded-full bg-white text-tinta-fija shadow-md transition-colors group-hover:bg-[#fbc02d]">
+                    <ArrowRight className="size-5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ─────────────── 2. Buscador y ciudad isométrica interactiva */}
+      <section data-hero aria-labelledby="buscar-titulo" className="relative isolate z-10">
+        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+          <Image src="/images/estudio-urbano/fondo-planos.png" alt="" fill sizes="100vw" className="object-cover object-right-bottom opacity-90 oscuro:opacity-20 oscuro:invert oscuro:hue-rotate-180" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--eu-marfil)_18%,color-mix(in_srgb,var(--eu-marfil)_60%,transparent)_55%,color-mix(in_srgb,var(--eu-marfil)_15%,transparent)_100%)]" />
+        </div>
+        <div className={`${MARCO} grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[46fr_54fr] lg:gap-6`}>
+          <div className="relative z-10">
+            <h2 id="buscar-titulo" className="pt-titular text-[1.9rem] sm:text-[2.35rem]">
+              Consultá la ciudad.
+            </h2>
+            <p className="mt-3 max-w-md text-[1.05rem] leading-relaxed text-ink-soft">Usos del suelo, edificación y normativa de San Miguel de Tucumán.</p>
+            <div className="mt-6">
+              <Buscador variante="estudio" />
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3">
               <Link href="/mapa" className={boton.accion}>
                 Explorar mapa
                 <ArrowRight className="eu-flecha size-5" aria-hidden />
@@ -176,145 +190,83 @@ export default async function Inicio() {
           </div>
           <HeroIlustracion />
         </div>
-
-        <div className={`${MARCO} relative z-20 pb-10 pt-4 sm:pb-12`}>
-          <div className="eu-entrada" style={{ ["--i" as string]: 4 }}>
-            <Buscador variante="estudio" />
-          </div>
-        </div>
       </section>
 
-      {/* ─────────────── 3. Tres puertas de entrada */}
-      <section aria-labelledby="puertas-titulo" className="pt-4 sm:pt-6">
-        <div className={MARCO}>
-          <h2 id="puertas-titulo" className="sr-only">
-            Por dónde empezar
-          </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PUERTAS.map((p, i) => (
-              <Revelar as="li" key={p.n} i={i} className={`eu-tarjeta relative flex flex-col rounded-lg border border-trazo bg-surface p-6 shadow-eu ${i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
-                <div className="flex items-start justify-between">
-                  <span className="font-serif text-sm font-semibold text-ink-soft">{p.n}</span>
-                  <ArrowRight className="eu-flecha-tarjeta eu-flecha size-5 text-accion" aria-hidden />
-                </div>
-                <div className="mt-4 flex gap-4">
-                  <p.icono className="mt-1 size-9 shrink-0 text-tinta" strokeWidth={1.4} aria-hidden />
-                  <div className="border-l border-trazo pl-4">
-                    <h3 className="eu-titular text-[1.45rem]">{p.nombre}</h3>
-                    <p className="mt-1 leading-snug text-ink-soft">{p.titulo}</p>
-                  </div>
-                </div>
-                {"nota" in p && <p className="mt-4 text-sm text-ink-soft">{p.nota}</p>}
-                <div className="mt-auto pt-5">
-                  {/* El enlace principal cubre toda la tarjeta; los secundarios quedan por encima. */}
-                  <Link href={p.href} className="font-bold text-accion after:absolute after:inset-0 after:rounded-lg">
-                    <span className="eu-subrayado">{p.accion}</span>
-                  </Link>
-                  {p.extra.length > 0 && (
-                  <p className="relative z-10 mt-2 flex flex-wrap gap-x-4 text-sm text-ink-soft">
-                    <span>También:</span>
-                    {p.extra.map((e) => (
-                      <Link key={e.href} href={e.href} className="eu-subrayado font-semibold text-tinta hover:text-accion">
-                        {e.label}
-                      </Link>
-                    ))}
-                  </p>
-                  )}
-                </div>
-              </Revelar>
-            ))}
-          </ul>
+      {/* ─────────────── 3. Documentos de origen y Migue */}
+      <section aria-labelledby="docs-titulo" className="pt-banda-suave border-y border-trazo py-16 sm:py-24">
+        <div className={`${MARCO} grid items-start gap-10 lg:grid-cols-12 lg:gap-12`}>
+          <div className="lg:col-span-7">
+            <Revelar>
+              <Encabezado id="docs-titulo" titulo="Cada dato remite a su documento de origen." accion={<EnlaceRegla href="/normativa">Ir a la biblioteca</EnlaceRegla>} />
+            </Revelar>
+            <ul className="pt-galeria -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+              {DOCUMENTOS.map((d, i) => {
+                const corto = DOCUMENTO_CORTO[d.id] ?? { nombre: d.titulo, uso: d.descripcion, foto: "plaza-catedral" };
+                return (
+                  <Revelar as="li" key={d.id} i={i} className="w-[74vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none">
+                    <Link href={`/normativa/documentos/${d.id}`} className={`${TARJETA_FOTO} h-72 flex-col justify-end p-5 sm:h-80 lg:h-[340px]`}>
+                      <Foto nombre={corto.foto} />
+                      <span aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(9_36_74/0.3)_0%,rgb(9_36_74/0.62)_45%,rgb(9_36_74/0.96)_100%)]" />
+                      <span className="text-[0.66rem] font-bold uppercase tracking-wider text-[#5cc8ff]">{d.tipo}</span>
+                      <span className="mt-1 block text-lg font-extrabold leading-snug">{corto.nombre}</span>
+                      <span className="mt-2 block text-[0.82rem] leading-relaxed text-white/90">{corto.uso}</span>
+                      <span className="mt-4 inline-flex items-center gap-1 text-[0.82rem] font-bold text-[#fbc02d]">
+                        Ver ficha completa
+                        <ArrowRight className="eu-flecha-tarjeta eu-flecha size-4" aria-hidden />
+                      </span>
+                    </Link>
+                  </Revelar>
+                );
+              })}
+            </ul>
+          </div>
+
+          <Revelar className="on-dark rounded-[28px] border border-white/10 bg-panel p-6 text-white shadow-eu sm:p-8 lg:col-span-5">
+            <div className="flex items-center gap-4">
+              <MigueAvatar tamano={64} className="ring-2 ring-[#fbc02d]" />
+              <p className="text-xs font-bold uppercase tracking-wider text-[#5cc8ff]">Asistente virtual · Documentación oficial</p>
+            </div>
+            <h2 id="migue-titulo" className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Migue te orienta
+            </h2>
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-white/80">Responde con la documentación de la Dirección y te muestra de qué artículo, planilla o documento sale cada respuesta.</p>
+            <ul className="mt-6 flex flex-col items-start gap-2.5">
+              {PREGUNTAS_MIGUE.map((p) => (
+                <li key={p}>
+                  <AbrirMigue pregunta={p} className="group inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-left text-[0.92rem] font-semibold text-white transition hover:bg-[#fbc02d] hover:text-tinta-fija">
+                    <span>{p}</span>
+                    <ArrowRight className="eu-flecha size-4 shrink-0" aria-hidden />
+                  </AbrirMigue>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t border-white/15 pt-4 text-xs leading-relaxed text-white/70">{AVISO_ORIENTATIVO}</p>
+          </Revelar>
         </div>
       </section>
 
       {/* ─────────────── 4. Capas de información */}
-      <section aria-labelledby="capas-titulo" className="pt-20 sm:pt-28">
+      <section aria-labelledby="capas-titulo" className="pt-banda py-16 sm:py-24">
         <div className={MARCO}>
-          <Revelar>
-            <Encabezado id="capas-titulo" eyebrow="Información de la ciudad" titulo="Tres capas, una misma ciudad" bajada="El territorio, lo que se puede construir y lo que se puede hacer en cada lugar están conectados. Elegí una capa para ver qué información hay y dónde encontrarla." />
-          </Revelar>
-          <EsquemaCapas capas={CAPAS} />
+          <div className="rounded-[28px] bg-surface p-6 shadow-eu sm:p-10 lg:p-12">
+            <Revelar>
+              <Encabezado id="capas-titulo" titulo="Tres capas, una misma ciudad." bajada="El territorio, lo que se puede construir y lo que se puede hacer en cada lugar están conectados. Elegí una capa para ver qué información hay y dónde encontrarla." />
+            </Revelar>
+            <EsquemaCapas capas={CAPAS} />
+          </div>
         </div>
       </section>
 
-      {/* ─────────────── 5. Migue */}
-      <section aria-labelledby="migue-titulo" className="pt-20 sm:pt-28">
-        <div className={MARCO}>
-          <Revelar className="on-dark relative overflow-hidden rounded-lg bg-panel text-white">
-            <svg aria-hidden focusable="false" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]" preserveAspectRatio="none">
-              <defs>
-                <pattern id="migue-grilla" width="36" height="36" patternUnits="userSpaceOnUse">
-                  <path d="M36 0H0V36" fill="none" stroke="#fff" strokeWidth="0.6" />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#migue-grilla)" />
-            </svg>
-            <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-12 lg:p-14">
-              <div className="flex items-center gap-5 lg:block">
-                <MigueAvatar tamano={128} className="hidden ring-4 ring-amarillo-eu sm:inline-block" />
-                <MigueAvatar tamano={80} className="ring-4 ring-amarillo-eu sm:hidden" />
-                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amarillo-eu lg:mt-5">Asistente virtual</p>
-              </div>
-              <div>
-                <h2 id="migue-titulo" className="font-serif text-[2rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
-                  Migue te orienta
-                </h2>
-                <p className="mt-3 max-w-xl text-[1.05rem] leading-relaxed text-white/85">Responde con la documentación de la Dirección y te muestra de qué artículo, planilla o documento sale cada respuesta.</p>
-                <ul className="mt-6 grid gap-2 sm:grid-cols-3">
-                  {PREGUNTAS_MIGUE.map((p) => (
-                    <li key={p}>
-                      <AbrirMigue pregunta={p} className="group flex h-full min-h-14 w-full items-center justify-between gap-3 rounded-md border border-white/30 px-4 py-3 text-left font-semibold text-white transition hover:border-white hover:bg-white hover:text-tinta-fija">
-                        <span>{p}</span>
-                        <ArrowRight className="eu-flecha size-4 shrink-0" aria-hidden />
-                      </AbrirMigue>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 max-w-2xl text-xs leading-relaxed text-white/70">{AVISO_ORIENTATIVO}</p>
-              </div>
-            </div>
-          </Revelar>
-        </div>
-      </section>
-
-      {/* ─────────────── 6. Documentación */}
-      <section aria-labelledby="docs-titulo" className="pt-20 sm:pt-28">
-        <div className={MARCO}>
-          <Revelar>
-            <Encabezado id="docs-titulo" eyebrow="Documentación" titulo="Los documentos de origen" bajada="Cada dato del portal remite al documento, la hoja o la diapositiva de donde sale." accion={<EnlaceRegla href="/normativa">Ir a la biblioteca</EnlaceRegla>} />
-          </Revelar>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {DOCUMENTOS.map((d, i) => {
-              const corto = NOMBRE_CORTO[d.id] ?? { nombre: d.titulo, uso: d.descripcion };
-              return (
-                <Revelar as="li" key={d.id} i={i} className="eu-tarjeta relative flex flex-col rounded-lg border border-trazo bg-surface p-5 shadow-eu">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">{d.tipo}</p>
-                  <h3 className="eu-titular mt-2 text-xl">{corto.nombre}</h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-soft">{corto.uso}</p>
-                  <p className="mt-3 text-xs text-ink-soft">{d.version}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
-                    <Link href={`/normativa/documentos/${d.id}`} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-accion after:absolute after:inset-0 after:rounded-lg">
-                      Ver ficha
-                      <ArrowRight className="eu-flecha-tarjeta eu-flecha size-4" aria-hidden />
-                    </Link>
-                  </div>
-                </Revelar>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* ─────────────── 7. Preguntas frecuentes y novedades */}
-      <section aria-labelledby="faq-titulo" className="pt-20 sm:pt-28">
+      {/* ─────────────── 5. Preguntas frecuentes y novedades */}
+      <section aria-labelledby="faq-titulo" className="py-16 sm:py-24">
         <div className={`${MARCO} grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
           <Revelar>
-            <Encabezado id="faq-titulo" eyebrow="Preguntas frecuentes" titulo="Lo que más se consulta" accion={<EnlaceRegla href="/consultas">Ver todas las preguntas</EnlaceRegla>} />
+            <Encabezado id="faq-titulo" titulo="Lo que más se consulta." accion={<EnlaceRegla href="/consultas">Ver todas las preguntas</EnlaceRegla>} />
           </Revelar>
-          <Revelar className="border-t border-trazo-fuerte">
+          <Revelar className="overflow-hidden rounded-[24px] border border-trazo bg-surface px-5 shadow-eu sm:px-7">
             {FAQ_INICIALES.slice(0, 5).map((f) => (
-              <details key={f.id} className="group border-b border-trazo-fuerte">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.05rem] font-bold text-tinta hover:text-accion [&::-webkit-details-marker]:hidden">
+              <details key={f.id} className="group border-b border-trazo last:border-b-0">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.02rem] font-bold text-tinta hover:text-accion [&::-webkit-details-marker]:hidden">
                   {f.pregunta}
                   <Plus className="size-5 shrink-0 text-accion transition-transform duration-300 group-open:rotate-45" aria-hidden />
                 </summary>
@@ -329,10 +281,10 @@ export default async function Inicio() {
 
         {novedades.length > 0 && (
           <div className={`${MARCO} pt-16`}>
-            <h2 className="eu-titular text-[1.75rem]">Novedades de la Dirección</h2>
+            <h2 className="pt-titular text-[1.75rem]">Novedades de la Dirección.</h2>
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {novedades.map((n) => (
-                <li key={n.id} className="rounded-lg border border-trazo bg-surface p-5">
+                <li key={n.id} className="rounded-[24px] border border-trazo bg-surface p-6 shadow-eu">
                   <p className="text-xs font-bold uppercase tracking-wide text-accion">{new Date(n.publicado_el).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" })}</p>
                   <h3 className="mt-2 text-lg font-extrabold">{n.titulo}</h3>
                   <p className="mt-2 whitespace-pre-line text-[0.95rem] leading-relaxed text-ink-soft">{n.cuerpo}</p>
@@ -343,56 +295,49 @@ export default async function Inicio() {
         )}
       </section>
 
-      {/* ─────────────── 8. Atención */}
-      <section aria-labelledby="atencion-titulo" className="pt-20 sm:pt-28">
+      {/* ─────────────── 6. Atención */}
+      <section aria-labelledby="atencion-titulo" className="pt-banda-suave border-t border-trazo py-16 sm:py-24">
         <div className={MARCO}>
-          <Revelar className="grid gap-8 border-y border-trazo-fuerte py-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16 lg:py-14">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-accion">Atención presencial</p>
-              <h2 id="atencion-titulo" className="eu-titular mt-3 text-[2rem] sm:text-[2.6rem]">
-                Consultas los {info.diasAtencion}
-              </h2>
-              <span className="eu-regla mt-4" aria-hidden />
-              <p className="mt-4 text-ink-soft">
-                {info.nombre}, {info.dependencia}.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                {comoLlegar && (
-                  <a href={comoLlegar} target="_blank" rel="noopener noreferrer" className={boton.accion}>
-                    <Navigation className="size-4" aria-hidden /> Cómo llegar
-                  </a>
-                )}
-                {info.email.valor && (
-                  <a href={`mailto:${info.email.valor}`} className={boton.contorno}>
-                    <Mail className="size-4" aria-hidden /> Escribir un correo
-                  </a>
-                )}
-              </div>
-            </div>
-            <dl className="grid content-start gap-6 sm:grid-cols-2">
-              <div>
-                <dt className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">Dirección</dt>
-                <dd className="mt-1.5 text-lg font-bold">{direccion ?? <Pendiente>Dirección exacta: pendiente de confirmación</Pendiente>}</dd>
-                <dd className="text-sm text-ink-soft">{info.zona}</dd>
-              </div>
-              <div>
-                <dt className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">Días y horarios</dt>
-                <dd className="mt-1.5 text-lg font-bold first-letter:uppercase">{info.diasAtencion}</dd>
-                <dd className="mt-1 text-sm">{horarios ?? <Pendiente>Horarios: pendientes de confirmación</Pendiente>}</dd>
-              </div>
-              <div>
-                <dt className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">Correo electrónico</dt>
-                <dd className="mt-1.5 break-words text-lg font-bold">{info.email.valor ?? "—"}</dd>
-              </div>
-              <div>
-                <dt className="text-xs font-extrabold uppercase tracking-[0.16em] text-ink-soft">Teléfono</dt>
-                <dd className="mt-1.5 text-lg font-bold">{info.telefono.valor ?? <Pendiente>Todavía no hay un teléfono habilitado</Pendiente>}</dd>
-              </div>
-              <div className="sm:col-span-2">
-                <EnlaceRegla href="/contacto">Más sobre la atención y el contacto</EnlaceRegla>
-              </div>
-            </dl>
+          <Revelar>
+            <Encabezado id="atencion-titulo" titulo="Atención presencial y contacto." bajada={`${info.nombre}, ${info.dependencia}. Consultas presenciales los ${info.diasAtencion}.`} />
           </Revelar>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Revelar as="li" i={0} className={`${TARJETA_DATO} border-tono-azul-fg/20 bg-tono-azul`}>
+              <h3 className="text-lg font-extrabold">Dirección</h3>
+              <p className="mt-2 leading-relaxed">{direccion ?? <Pendiente>Dirección exacta: pendiente de confirmación</Pendiente>}</p>
+              <p className="mt-1 text-sm text-ink-soft">{info.zona}</p>
+              {comoLlegar && (
+                <a href={comoLlegar} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[0.92rem] font-bold text-accion">
+                  <span className="eu-subrayado">Cómo llegar</span>
+                  <ArrowRight className="eu-flecha size-4" aria-hidden />
+                </a>
+              )}
+            </Revelar>
+            <Revelar as="li" i={1} className={`${TARJETA_DATO} border-tono-verde-fg/20 bg-tono-verde`}>
+              <h3 className="text-lg font-extrabold">Días y horarios</h3>
+              <p className="mt-2 font-semibold leading-relaxed first-letter:uppercase">{info.diasAtencion}</p>
+              <p className="mt-1 text-sm">{horarios ?? <Pendiente>Horarios: pendientes de confirmación</Pendiente>}</p>
+            </Revelar>
+            <Revelar as="li" i={2} className={`${TARJETA_DATO} border-tono-amarillo-fg/20 bg-tono-amarillo`}>
+              <h3 className="text-lg font-extrabold">Correo y teléfono</h3>
+              <p className="mt-2 break-words font-semibold leading-relaxed">{info.email.valor ?? "—"}</p>
+              <p className="mt-1 text-sm">{info.telefono.valor ?? <Pendiente>Todavía no hay un teléfono habilitado</Pendiente>}</p>
+              {info.email.valor && (
+                <a href={`mailto:${info.email.valor}`} className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[0.92rem] font-bold text-tinta">
+                  <span className="eu-subrayado">Escribir un correo</span>
+                  <ArrowRight className="eu-flecha size-4" aria-hidden />
+                </a>
+              )}
+            </Revelar>
+            <Revelar as="li" i={3} className={`${TARJETA_DATO} on-dark border-white/10 bg-panel text-white shadow-eu`}>
+              <h3 className="text-lg font-extrabold">Más sobre la atención</h3>
+              <p className="mt-2 leading-relaxed text-white/80">Cómo consultar, qué traer y por qué canales se comunica la Dirección.</p>
+              <Link href="/contacto" className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[0.92rem] font-bold text-[#fbc02d]">
+                <span className="eu-subrayado">Ir a contacto</span>
+                <ArrowRight className="eu-flecha size-4" aria-hidden />
+              </Link>
+            </Revelar>
+          </ul>
         </div>
       </section>
     </div>
