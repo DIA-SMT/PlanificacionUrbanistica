@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download } from "lucide-react";
+import { Download, Maximize2 } from "lucide-react";
+import { PlanoCiudad } from "@/components/mapa/PlanoCiudad";
 import { VigenciaBadge } from "@/components/normativa/TextoOficial";
 import { Aviso, btn, Container, PageHeader, tarjeta } from "@/components/ui/primitivas";
 import { circular, inventario } from "@/lib/data";
 import { DOCUMENTOS, getDocumento } from "@/lib/data/fuentes";
+import { resumenDistritosPlano } from "@/lib/mapa/resumen-distritos";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -26,7 +28,10 @@ const ENLACES: Record<string, { href: string; label: string }[]> = {
     { href: "/mapa", label: "Planos de distritos" },
     { href: "/nomenclador", label: "Nomenclador de calles" },
   ],
-  "plano-base-2023": [{ href: "/mapa", label: "Abrir en el visor de planos" }],
+  "plano-base-2023": [
+    { href: "/mapa", label: "Abrir el plano en pantalla grande" },
+    { href: "/uso-del-suelo/ubicacion", label: "¿Se permite en mi ubicación?" },
+  ],
   "circular-01": [{ href: "/tramites/factibilidad-comercial", label: "Asistente de factibilidad de uso permitido" }],
 };
 
@@ -46,7 +51,19 @@ export default async function DocumentoPage({ params }: Props) {
       </PageHeader>
       <Container className="grid gap-6 pt-8 lg:grid-cols-[1fr_20rem]">
         <div className="grid content-start gap-6">
-          {esPdf ? (
+          {d.id === "plano-base-2023" ? (
+            // El PDF entero no se lee en el navegador (es una lámina enorme): se muestra el mismo
+            // plano en mosaicos, con zoom, buscador y distritos. El original sigue para descargar.
+            <div className="isolate overflow-hidden rounded-lg border border-trazo bg-surface shadow-eu">
+              <PlanoCiudad alto="h-[75vh] min-h-[28rem]" rueda={false} distritos={resumenDistritosPlano()} />
+              <p className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm text-ink-soft">
+                <span>Es el mismo plano del PDF, listo para acercar: usá + y − para leer calles y numeración.</span>
+                <Link href="/mapa" className={btn.texto}>
+                  <Maximize2 className="size-4" aria-hidden /> Pantalla grande
+                </Link>
+              </p>
+            </div>
+          ) : esPdf ? (
             <div className="overflow-hidden rounded-lg bg-surface shadow-eu border border-trazo">
               <iframe src={`${d.descarga}?ver=1`} title={`Visor del documento: ${d.titulo}`} className="h-[75vh] w-full" loading="lazy" />
               <p className="border-t border-line px-4 py-3 text-sm text-ink-soft">

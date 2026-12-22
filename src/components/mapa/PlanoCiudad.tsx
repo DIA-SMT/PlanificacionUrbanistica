@@ -380,7 +380,7 @@ export function PlanoCiudad({
           </span>
         </div>
       )}
-      <div ref={cont} role="application" aria-label={`Plano de la ciudad. Usá ${rueda ? "la rueda del mouse o " : ""}las teclas + y − para acercar y las flechas para desplazarte.${distritos ? " Tocá una zona para ver su distrito." : ""}`} className={`w-full bg-white ${alto}`} />
+      <div ref={cont} role="application" aria-label={`Plano de la ciudad. Usá ${rueda ? "la rueda del mouse o " : ""}las teclas + y − para acercar y las flechas para desplazarte.${distritos ? " Tocá una zona para ver su distrito." : ""}`} className={`plano-ciudad w-full bg-white ${alto}`} />
       {distritos && (
         <div ref={ficha} role="status" aria-live="polite" className={tocado ? "scroll-mt-24 border-t border-line" : "sr-only"}>
           {tocado && !tocado.distrito && (

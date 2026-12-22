@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Maximize2 } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { PlanoCiudad } from "@/components/mapa/PlanoCiudad";
 import { SelectorConsulta, type OpcionConsulta } from "@/components/usos/SelectorConsulta";
-import { COLOR_USO, MARCADOR_USO, PastillaUso } from "@/components/usos/PastillaUso";
-import { Aviso, btn, Container, Fuente, PageHeader } from "@/components/ui/primitivas";
+import { COLOR_USO, MARCADOR_USO } from "@/components/usos/PastillaUso";
+import { conEspacios, ResultadoConsulta } from "@/components/usos/ResultadoConsulta";
+import { Aviso, btn, Container, PageHeader } from "@/components/ui/primitivas";
 import { AVISO_ORIENTATIVO } from "@/lib/config/institucional";
 import { calles, distritos, getActividad, getDistrito, gruposDistritos, usos } from "@/lib/data";
 import { nombreNatural } from "@/lib/data/calles";
-import { explicarRequerimiento } from "@/lib/usos/clasificar";
 import { agruparPorEstado, usoPorDistrito } from "@/lib/usos/ubicacion";
 import { resumenDistritosPlano } from "@/lib/mapa/resumen-distritos";
 
@@ -98,7 +98,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
               <>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-lg font-bold text-ink">{actividad.nombre}</p>
+                    <p className="text-lg font-bold text-ink">{conEspacios(actividad.nombre)}</p>
                     <p className="text-sm text-ink-soft">{[actividad.categoria, actividad.rubro].filter(Boolean).join(" · ")}</p>
                   </div>
                   <Link href={enlace({ actividad: undefined }, "paso-actividad")} className={btn.neutro}>
@@ -237,66 +237,7 @@ export default async function UbicacionPage({ searchParams }: Props) {
         {distrito && (
           <section id="resultado" aria-labelledby="resultado-title" className="mt-8 scroll-mt-28">
             {actividad && resultado ? (
-              <div className="rounded-lg border border-trazo bg-surface shadow-eu">
-                <div className="border-b border-trazo p-5 sm:p-6">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-accion">Resultado</p>
-                  <h2 id="resultado-title" className="eu-titular mt-2 text-[1.6rem] text-ink sm:text-[1.9rem]">
-                    {actividad.nombre} en el distrito {distrito.codigo}
-                  </h2>
-                  <p className="mt-1 text-sm text-ink-soft">{distrito.nombre}</p>
-                  <div className="mt-4">
-                    <PastillaUso estado={resultado.estado}>{resultado.estado === "condicionado" ? `${resultado.etiqueta}: ${resultado.valor}` : resultado.etiqueta}</PastillaUso>
-                  </div>
-                  <p className="mt-3 text-[0.98rem] leading-relaxed text-ink">{resultado.explicacion}</p>
-                  {distrito.notaUsos && <p className="mt-2 text-sm text-ink-soft">{distrito.notaUsos}</p>}
-                </div>
-                <dl className="grid gap-4 p-5 text-sm sm:grid-cols-3 sm:p-6">
-                  <div>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">Estacionamiento</dt>
-                    <dd className="mt-1 text-ink">{explicarRequerimiento(actividad.estacionamiento, leyenda, "estacionamiento")}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">Carga y descarga</dt>
-                    <dd className="mt-1 text-ink">{explicarRequerimiento(actividad.carga, leyenda, "carga")}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">Observaciones</dt>
-                    <dd className="mt-1 text-ink">{actividad.observaciones || "Sin observaciones en la planilla."}</dd>
-                  </div>
-                </dl>
-                {leyenda.length > 0 && (
-                  <div className="border-t border-trazo p-5 text-sm sm:p-6">
-                    <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft">Referencias de la planilla (texto original)</h3>
-                    <dl className="mt-3 grid gap-2">
-                      {leyenda.map((l, i) => (
-                        <div key={i} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                          <dt className="font-extrabold text-ink">{l.simbolo === "" ? "(celda en blanco)" : l.simbolo}</dt>
-                          <dd className="text-ink-soft">{l.texto}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-                <div className="flex flex-wrap gap-3 border-t border-trazo p-5 sm:p-6">
-                  {(resultado.estado === "permitido" || resultado.estado === "condicionado") && (
-                    <Link href="/tramites/factibilidad-comercial" className={btn.primario}>
-                      Armá la documentación de la factibilidad <ArrowRight className="eu-flecha size-4" aria-hidden />
-                    </Link>
-                  )}
-                  <Link href={`/distritos/${distrito.codigo}`} className={btn.suave}>
-                    Ficha del distrito {distrito.codigo}
-                  </Link>
-                  <Link href={`/uso-del-suelo/hoja/${actividad.hoja}`} className={btn.suave}>
-                    Hoja {actividad.hoja}/63 de la planilla
-                  </Link>
-                  <Link href="/contacto" className={btn.suave}>
-                    Consultar a la Dirección
-                  </Link>
-                </div>
-                <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                  <Fuente slide={actividad.slide}>Planillas de usos del suelo, hoja {actividad.hoja}/63 — Código de Planeamiento Urbano, Ordenanza N.º 2648/98</Fuente>
-                </div>
-              </div>
+              <ResultadoConsulta actividad={actividad} distrito={distrito} resultado={resultado} leyenda={leyenda} color={color(distrito.codigo)} />
             ) : (
               <Aviso>
                 <strong id="resultado-title">Distrito {distrito.codigo}.</strong> Elegí la actividad en el{" "}

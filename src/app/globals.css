@@ -727,3 +727,7 @@ body:has(.eu) {
 @layer components {
   .pt-velo { background: var(--pt-velo); }
 }
+/* Alrededor de la lámina, blanco como el papel (Leaflet trae gris). */
+.plano-ciudad.leaflet-container {
+  background: #fff;
+}
