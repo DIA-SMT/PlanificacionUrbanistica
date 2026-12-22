@@ -53,7 +53,7 @@ export default async function ConsultasPage() {
         <section aria-labelledby="migue-title" className="pt-14">
           <div className="on-dark grid items-center gap-6 rounded-lg bg-panel p-6 text-white sm:p-9 lg:grid-cols-[1fr_auto]">
             <div>
-              <h2 id="migue-title" className="flex items-center gap-3 font-serif text-2xl font-semibold tracking-[-0.02em] text-white sm:text-[2rem]">
+              <h2 id="migue-title" className="flex items-center gap-3 text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-[2rem]">
                 <MigueAvatar tamano={52} /> Preguntale a Migue
               </h2>
               <p className="mt-2 max-w-2xl leading-relaxed text-white/85">El asistente del portal busca en el Código, las planillas, el nomenclador y la circular, y siempre te muestra de dónde sale cada respuesta. No aprueba trámites ni reemplaza a la Dirección.</p>

@@ -358,10 +358,11 @@ body:has(.eu) {
    todo queda visible. */
 @layer components {
   .eu-titular {
-    font-family: var(--font-serif);
-    font-weight: 650;
-    letter-spacing: -0.022em;
-    line-height: 1.04;
+    /* Mismo titular que la portada (pt-titular): la sans del portal, sin serifa. */
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.032em;
+    line-height: 1.08;
     color: var(--eu-tinta);
   }
   .eu-regla {
@@ -676,6 +677,13 @@ body:has(.eu) {
   --pt-rotulo: #fbc02d;
   --pt-banda: #09244a;
   --pt-banda-suave: #0e1b30;
+}
+/* Las pantallas interiores usan las esquinas amplias de la portada: adentro de .eu, los radios de
+   Tailwind (rounded-md, rounded-lg, rounded-xl) son más grandes. El panel de administración no cambia. */
+.eu {
+  --radius-md: 0.8rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 1.75rem;
 }
 @layer components {
   .pt-titular {

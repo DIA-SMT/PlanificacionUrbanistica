@@ -6,16 +6,15 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-10 ${className}`}>{children}</div>;
 }
 
-/** Encabezado de sección con el estilo "Estudio urbano": antetítulo, titular con serifa y regla azul. */
+/** Encabezado de sección con el estilo de la portada: rótulo en mayúsculas y titular en la sans del portal. */
 export function SectionHeading({ id, eyebrow, title, description, action, as: Tag = "h2" }: { id?: string; eyebrow?: string; title: string; description?: ReactNode; action?: ReactNode; as?: "h1" | "h2" }) {
   return (
     <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
-        {eyebrow && <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-accion">{eyebrow}</p>}
-        <Tag id={id} className={`eu-titular text-balance ${Tag === "h1" ? "text-[2.1rem] sm:text-[2.9rem]" : "text-[1.9rem] sm:text-[2.4rem]"}`}>
+        {eyebrow && <p className="pt-rotulo mb-3 text-[0.8rem] sm:text-sm">{eyebrow}</p>}
+        <Tag id={id} className={`eu-titular text-balance ${Tag === "h1" ? "text-[2.1rem] sm:text-[3rem]" : "text-[1.9rem] sm:text-[2.35rem]"}`}>
           {title}
         </Tag>
-        <span className="eu-regla mt-4" aria-hidden />
         {description && <div className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">{description}</div>}
       </div>
       {action}
@@ -23,11 +22,11 @@ export function SectionHeading({ id, eyebrow, title, description, action, as: Ta
   );
 }
 
-/** Encabezado de página interior: migas, título y bajada sobre el fondo marfil con textura de plano. */
+/** Encabezado de página interior: migas, título y bajada sobre la banda suave de la portada. */
 export function PageHeader({ eyebrow, title, description, children, migas = [] }: { eyebrow: string; title: string; description?: ReactNode; children?: ReactNode; migas?: { href: string; label: string }[] }) {
   return (
-    <div className="textura-plano border-b border-trazo">
-      <Container className="pb-8 pt-6 sm:pb-10 sm:pt-8">
+    <div className="pt-banda-suave border-b border-trazo">
+      <Container className="pb-9 pt-6 sm:pb-12 sm:pt-9">
         <nav aria-label="Ruta de navegación" className="mb-5 text-sm text-ink-soft">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
@@ -54,7 +53,7 @@ export function PageHeader({ eyebrow, title, description, children, migas = [] }
 
 export function Pendiente({ children = "Pendiente de confirmación" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-ejecucion-bg px-2.5 py-1 text-xs font-bold text-ejecucion">
+    <span className="inline-flex items-center gap-1.5 rounded-[0.9rem] bg-ejecucion-bg px-2.5 py-1 text-xs font-bold text-ejecucion">
       <span className="size-1.5 rounded-full bg-current" aria-hidden />
       {children}
     </span>
@@ -98,19 +97,19 @@ export function Fuente({ children, slide, className = "" }: { children?: ReactNo
   );
 }
 
-// Botones del estilo "Estudio urbano": rectángulos de esquina suave, acción en azul y contornos finos.
+// Botones como los de la portada: píldoras, la acción principal en tinta y los demás con contorno fino.
 export const btn = {
-  primario: "group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accion px-6 py-3 font-bold text-sobre-solido transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
-  sobreOscuro: "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/85 px-6 py-3 font-bold text-white transition hover:bg-white hover:text-tinta-fija",
-  secundario: "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-tinta px-5 py-2 font-bold text-tinta transition hover:bg-tinta hover:text-sobre-solido disabled:cursor-not-allowed disabled:opacity-50",
-  azul: "inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accion px-5 font-bold text-sobre-solido transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
-  suave: "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-trazo bg-surface px-4 text-sm font-bold text-accion transition hover:border-accion",
-  neutro: "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-trazo bg-surface px-4 text-sm font-bold text-tinta transition hover:border-tinta",
+  primario: "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-tinta px-7 py-3 font-bold text-sobre-solido transition hover:bg-accion disabled:cursor-not-allowed disabled:opacity-50",
+  sobreOscuro: "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/85 px-7 py-3 font-bold text-white transition hover:bg-white hover:text-tinta-fija",
+  secundario: "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-trazo-fuerte bg-surface px-6 py-2 font-bold text-tinta transition hover:border-accion hover:text-accion disabled:cursor-not-allowed disabled:opacity-50",
+  azul: "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accion px-6 font-bold text-sobre-solido transition hover:bg-tinta disabled:cursor-not-allowed disabled:opacity-50",
+  suave: "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-trazo bg-surface px-5 text-sm font-bold text-accion transition hover:border-accion",
+  neutro: "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-trazo bg-surface px-5 text-sm font-bold text-tinta transition hover:border-tinta",
   texto: "inline-flex items-center gap-1.5 font-bold text-accion hover:underline",
 };
 
 export const campo = "h-11 w-full rounded-md border border-trazo-fuerte bg-surface px-3 text-[0.95rem] text-ink placeholder:text-ink-soft/70 focus:border-accion focus:outline-none focus:ring-2 focus:ring-accion/25 disabled:bg-marfil";
-export const tarjeta = "rounded-lg border border-trazo bg-surface p-5 shadow-eu sm:p-6";
+export const tarjeta = "rounded-[24px] border border-trazo bg-surface p-5 shadow-eu sm:p-7";
 
 export function EnlaceFlecha({ href, children }: { href: string; children: ReactNode }) {
   return (

@@ -15,7 +15,7 @@ export async function TarjetaAtencion({ enlaceContacto = true }: { enlaceContact
         <p className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-amarillo-eu">
           Atención presencial
         </p>
-        <p className="mt-5 flex items-start gap-3 font-serif text-[1.8rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[2.2rem]">
+        <p className="mt-5 flex items-start gap-3 text-[1.8rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-[2.2rem]">
           <CalendarDays className="mt-1 size-8 shrink-0 text-amarillo-eu" aria-hidden />
           <span>
             Consultas presenciales: <span className="text-amarillo-eu">{info.diasAtencion}</span>

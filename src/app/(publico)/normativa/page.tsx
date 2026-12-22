@@ -124,7 +124,7 @@ export default async function NormativaPage({ searchParams }: Props) {
             {codigo.capitulos.map((c) => (
               <li key={c.numero}>
                 <Link href={`/normativa/codigo#capitulo-${c.numero}`} className="flex h-full gap-3 rounded-md bg-surface p-4 border border-trazo eu-tarjeta">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-md border border-trazo bg-marfil font-serif text-base font-semibold text-tinta">{c.numero}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md border border-trazo bg-marfil text-base font-extrabold text-tinta">{c.numero}</span>
                   <span className="text-sm font-bold leading-snug text-ink">{c.titulo}</span>
                 </Link>
               </li>

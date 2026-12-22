@@ -37,7 +37,7 @@ function Paso({ n, id, titulo, children }: { n: number; id: string; titulo: stri
   return (
     <li id={id} className="scroll-mt-28 rounded-lg border border-trazo bg-surface p-5 shadow-eu sm:p-6">
       <div className="flex items-baseline gap-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-tinta font-serif text-base font-semibold text-sobre-solido" aria-hidden>
+        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-tinta text-base font-extrabold text-sobre-solido" aria-hidden>
           {n}
         </span>
         <h2 className="eu-titular text-[1.35rem] text-ink">
